@@ -17,6 +17,7 @@ tags:
 - conformer
 - ctc
 - constrained-decoding
+- onnx
 - business
 - voice-input
 metrics:
@@ -48,6 +49,7 @@ and is released under **Apache-2.0**.
 | Vocab | 2,566 BPE syllables; decoding masked to **21 token ids** (blank + digit syllables + 7/0 variants + `ဆယ်`/`ရာ`/`ထောင်` + `လုံး`/`ခါ` + `ဝ` + `နစ်`) |
 | Training data | 3,823 synthetic Burmese clips (edge-tts 1,386 · nara-mini 1,433 · howard-0.6b 1,004; a 577-clip gTTS pilot was excluded) — [dataset](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts) |
 | Hardware | Apple Silicon M4, 16 GB, PyTorch 2.16 MPS; ~30–100 ms per clip at inference |
+| ONNX build | `onnx/myanmar_phone_asr_v3.onnx` — opset 17, 77.5 MB, dynamic time axis; input `features [batch, time, 80]` (log-mel + CMVN), output `logits [batch, enc_time, 2566]`; 10/10 held-out clips decode identically to PyTorch, **97.91%** on the full val split via `predict_onnx.py` (~11 ms/clip on CPU) |
 
 ## Intended use
 
@@ -92,6 +94,42 @@ res = p.predict_file("my_clip.wav")
 The validator accepts `^09\d{7,9}$`; anything else returns `valid: false` with a `reason`
 (`no_digits`, `non_digit`, `missing_09_prefix`, `too_short`, `too_long`, `bad_format`,
 `audio_too_short`).
+
+### ONNX runtime (no PyTorch)
+
+For devices without PyTorch (Windows/Linux CPU, mobile via ONNX Runtime), download the exported
+graph and run it with the standalone script:
+
+```bash
+curl -L -o myanmar_phone_asr_v3.onnx \
+  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/onnx/myanmar_phone_asr_v3.onnx
+curl -L -o predict_onnx.py \
+  https://raw.githubusercontent.com/kowinhtike/myanmar-phone-number-asr/main/predict_onnx.py
+pip install onnxruntime numpy soundfile      # no torch / torchaudio needed
+python predict_onnx.py my_clip.wav
+```
+
+```python
+from predict_onnx import OnnxPhonePredictor
+
+p = OnnxPhonePredictor("myanmar_phone_asr_v3.onnx")
+res = p.predict_file("my_clip.wav")          # same JSON keys as PhonePredictor (+ "backend": "onnxruntime")
+```
+
+- **Input** `features` float32 `[batch, time, 80]`: 80-dim log-mel (16 kHz, n_fft 400, win 400,
+  hop 160, HTK mel, reflect padding, periodic Hann, power 2) → `log(clamp(min=1e-5))` → CMVN from
+  `cmvn.json`, transposed to `(batch, time, 80)`. `time` is dynamic; the graph subsamples it 4×.
+- **Output** `logits` float32 `[batch, enc_time, 2566]`: raw CTC logits. Apply the 21-token mask,
+  softmax, argmax and repeat/blank collapse from `predict_onnx.py` (blank id 0).
+- Feature extraction is deliberately **outside** the graph; `predict_onnx.py` contains a
+  numpy port that matches torchaudio to ≤ 4.2e-05 (max abs diff) and the full
+  `PhonePredictor` decode pipeline. `onnx/myanmar_phone_asr_v3.meta.json` records SHA-256,
+  graph signature, allowed token ids and per-clip verification numbers.
+- Parity: ONNX Runtime vs PyTorch logits max abs diff 3.6e-05 (cosine 1.000000); decoded phone,
+  syllables and confidence identical on 10/10 held-out validation clips; the complete 382-clip
+  validation split scores 97.91% (374/382) through `predict_onnx.py`.
+- Tested with `onnxruntime` 1.32.0 CPUExecutionProvider (opset 17, IR 8); other execution
+  providers and quantized builds are untested.
 
 ### Supported spoken forms
 
@@ -153,6 +191,9 @@ TTS self-repetition (2). Raw numbers: `logs/eval_base_vs_v3.json` in the GitHub 
   is not supported.
 - Rare final-syllable ambiguity (`ဆယ်` vs `တစ်`) can flip the last digit on real microphone
   audio.
+- **ONNX build:** feature extraction (log-mel + CMVN) is not part of the graph and must be
+  reproduced on the target device (numpy reference in `predict_onnx.py`); only the CPU execution
+  provider was tested — no CoreML / NNAPI / XNNPACK / int8-quantized build yet.
 
 ## Ethical & privacy notes
 

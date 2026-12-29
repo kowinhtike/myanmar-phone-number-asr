@@ -7,6 +7,7 @@ Fine-tuned from `freococo/myanmar_asr` for 09xxxxxxxxx (Myanmar mobile) numbers.
 [![License: MIT](https://img.shields.io/badge/code%20license-MIT-green.svg)](LICENSE)
 [![Weights: Apache-2.0](https://img.shields.io/badge/weights%20license-Apache--2.0-blue.svg)](NOTICE.md)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](requirements.txt)
+[![ONNX](https://img.shields.io/badge/ONNX-opset%2017-005CED.svg)](https://huggingface.co/winhtike/myanmar-phone-number-asr/tree/main/onnx)
 [![Base model](https://img.shields.io/badge/base-freococo%2Fmyanmar__asr-orange.svg)](https://huggingface.co/freococo/myanmar_asr)
 [![HF Model](https://img.shields.io/badge/%F0%9F%A4%97%20model-myanmar--phone--number--asr-yellow.svg)](https://huggingface.co/winhtike/myanmar-phone-number-asr)
 [![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-myanmar--phone--number--tts-yellow.svg)](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts)
@@ -115,12 +116,15 @@ with a machine-readable `reason` (`no_digits`, `non_digit`, `missing_09_prefix`,
 
 ```
 myanmar-phone-number-asr/
-├── asr_utils.py               # shared: audio, log-mel+CMVN features, model load, digit rules
+├── phone_rules.py             # torch-free digit rules, 21-token CTC set, parser, phone validator
+├── asr_utils.py               # shared: audio, log-mel+CMVN features, model load (re-exports phone_rules)
 ├── setup_base.py              # Phase 1 — download & verify base model (freococo/myanmar_asr)
 ├── generate_tts_dataset.py    # Phase 2 — multi-engine TTS dataset generator (edge/nara/gtts/howard)
 ├── howard_tts.py              # Howard-0.6B TTS wrapper (MLX, Apple Silicon)
 ├── train.py                   # Phase 4 — fine-tune + evaluation (engine/voice/pattern breakdowns)
 ├── predict.py                 # Phase 5 — CLI predictor + phone-number validator
+├── export_onnx.py             # export best.pt -> ONNX (opset 17, dynamic time) + verification
+├── predict_onnx.py            # standalone ONNX runtime (onnxruntime + numpy + soundfile, no torch)
 ├── web_app.py                 # local web server (stdlib http.server, 127.0.0.1:8765)
 ├── web/index.html             # mic / file demo UI (dark, Burmese labels)
 ├── docs/demo.png              # demo screenshot
@@ -156,6 +160,10 @@ python setup_base.py
 mkdir -p checkpoints
 curl -L -o checkpoints/best.pt \
   https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/best.pt
+
+# 3) optional: ONNX model (opset 17, ~74 MB) -> checkpoints/myanmar_phone_asr_v3.onnx
+curl -L -o checkpoints/myanmar_phone_asr_v3.onnx \
+  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/onnx/myanmar_phone_asr_v3.onnx
 ```
 
 ### Predict a single clip
@@ -208,6 +216,57 @@ python web_app.py --port 8765        # http://127.0.0.1:8765/
 
 The web UI is a **demo / testing tool only** — no auth, no rate limiting, uploads are written
 to `.cache/web_upload/`.
+
+### ONNX runtime (no PyTorch)
+
+`checkpoints/myanmar_phone_asr_v3.onnx` is the same v3 model exported with opset 17 and a dynamic
+time axis. `predict_onnx.py` runs it with only `onnxruntime`, `numpy` and `soundfile` — no
+PyTorch, no torchaudio, no repo modules: the mel filterbank + CMVN, the 21-token constrained CTC
+decoder and the Myanmar phone-number parser are all inline in that single file.
+
+```bash
+pip install onnxruntime numpy soundfile        # the only requirements on the target device
+python predict_onnx.py clip.wav
+python predict_onnx.py a.wav b.mp3 --json      # same JSON keys as predict.py (+ "backend": "onnxruntime")
+```
+
+```python
+from predict_onnx import OnnxPhonePredictor
+
+p = OnnxPhonePredictor("checkpoints/myanmar_phone_asr_v3.onnx")
+res = p.predict_file("clip.wav")
+if res["valid"]:
+    print(res["phone"], res["confidence"])
+```
+
+Graph contract: input `features` float32 `[batch, time, 80]` (CMVN-normalized log-mel, `time`
+dynamic), output `logits` float32 `[batch, enc_time, 2566]` (raw CTC logits, `enc_time = ceil(time / 4)`).
+Audio decoding uses `soundfile` for 16 kHz wav/flac/ogg and falls back to the `ffmpeg` CLI for
+mp3/m4a/webm or other sample rates. Mel+CMVN stay outside the graph on purpose — the numpy port
+in `predict_onnx.py` is ~40 lines and avoids exporting STFT ops that mobile runtimes handle poorly.
+
+| Check | Result |
+|---|---|
+| Export | opset 17, IR 8, 77.5 MB, `onnx.checker` OK; dynamic `time` tested 0.3 s → 9.4 s |
+| Features: numpy port vs torchaudio | max abs diff 4.2e-05 |
+| Logits: ONNX Runtime vs PyTorch | max abs diff 3.6e-05, cosine 1.000000 |
+| Decoded phone / syllables / confidence | **10 / 10 identical** on held-out validation clips |
+| Full validation split through `predict_onnx.py` | **97.91%** exact (374/382) — same as PyTorch, ~11 ms/clip on CPU |
+
+Re-export and re-verify after any checkpoint change (`onnx` + `onnxscript` are only needed for
+the export step):
+
+```bash
+pip install onnx onnxscript onnxruntime
+python export_onnx.py                  # -> checkpoints/myanmar_phone_asr_v3.onnx + .meta.json
+python export_onnx.py --skip-export    # re-verify an existing .onnx (default: 10 val clips)
+```
+
+`export_onnx.py` exits non-zero unless all checks pass: embedded constants in `predict_onnx.py`
+match `base_model/vocab.json` + `cmvn.json` + `phone_rules.py`, features match torchaudio,
+logits match PyTorch within tolerance, and every verified clip decodes to the identical phone
+number, syllable string and confidence. The `.meta.json` records the SHA-256, graph signature,
+allowed token ids, checkpoint metrics and per-clip verification numbers.
 
 ## Dataset
 
@@ -271,6 +330,9 @@ clips), so it is the fair benchmark; v2's 100% was on an easier edge/nara-only s
   vocab; English "zero" is not supported.
 - One real microphone clip flips between `…140` and `…141` because of a final-syllable
   `ဆယ်`/`တစ်` ambiguity.
+- **ONNX build:** only the Conformer graph is exported; feature extraction (log-mel + CMVN) must
+  be reproduced on the target device (numpy reference in `predict_onnx.py`). Only the CPU
+  execution provider was tested (no CoreML / NNAPI / XNNPACK / int8-quantized build yet).
 
 ## License
 

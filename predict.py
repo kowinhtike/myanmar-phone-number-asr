@@ -13,7 +13,6 @@
 # ==============================================================================
 import argparse
 import json
-import re
 import sys
 import time
 from pathlib import Path
@@ -25,29 +24,9 @@ import numpy as np
 import torch
 
 import asr_utils as U
+from phone_rules import PHONE_RE, validate_phone  # noqa: F401  (re-exported for callers)
 
 DEFAULT_CKPT = ROOT / "checkpoints" / "best.pt"
-PHONE_RE = re.compile(r"^09\d{7,9}$")     # 09 + 7..9 digits => 9..11 digits total
-
-
-# ==============================================================================
-# Phone-number validator
-# ==============================================================================
-def validate_phone(digits: str) -> tuple:
-    """Validate a Myanmar mobile number (09xxxxxxxxx, 9-11 digits). Returns (valid, reason)."""
-    if not digits:
-        return False, "no_digits"
-    if not digits.isdigit():
-        return False, "non_digit"
-    if not digits.startswith("09"):
-        return False, "missing_09_prefix"
-    if len(digits) < 9:
-        return False, "too_short"
-    if len(digits) > 11:
-        return False, "too_long"
-    if not PHONE_RE.match(digits):
-        return False, "bad_format"
-    return True, "ok"
 
 
 # ==============================================================================

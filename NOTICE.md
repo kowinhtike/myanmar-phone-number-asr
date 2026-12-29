@@ -7,7 +7,9 @@ weights used for training are Apache-2.0.
 
 - **Source code** in this repository (`*.py`, `web/index.html`): MIT — see `LICENSE`.
 - **Fine-tuned model weights** (`checkpoints/best.pt`, published on Hugging Face): Apache-2.0,
-  because they are a derivative of `freococo/myanmar_asr` (Apache-2.0).
+  because they are a derivative of `freococo/myanmar_asr` (Apache-2.0). The exported ONNX graph
+  (`onnx/myanmar_phone_asr_v3.onnx` on Hugging Face) contains the same weights and is
+  Apache-2.0 as well.
 
 ## Base ASR model
 
@@ -34,7 +36,8 @@ weights used for training are Apache-2.0.
 - PyTorch / torchaudio (BSD-3-Clause), NumPy (BSD-3-Clause), SciPy (BSD-3-Clause),
   soundfile / libsndfile (BSD-3-Clause / LGPL-2.1), safetensors (Apache-2.0).
 - mlx / mlx-audio (MIT) — Apple Silicon only, optional, needed for Howard TTS.
-- onnxruntime (MIT) — optional, needed for Nara Mini TTS.
+- onnxruntime (MIT) — standalone ONNX inference (`predict_onnx.py`) and Nara Mini TTS.
+- onnx (Apache-2.0) + onnxscript (MIT) — export-time only (`export_onnx.py`), not redistributed.
 - ffmpeg (system binary; LGPL/GPL depending on build) — audio decode / atempo.
 
 ## Assets

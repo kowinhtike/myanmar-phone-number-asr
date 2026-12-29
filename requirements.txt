@@ -6,10 +6,16 @@ soundfile>=0.12
 safetensors>=0.4
 scipy>=1.11
 
+# Standalone ONNX runtime (predict_onnx.py) — no PyTorch needed on the target device
+onnxruntime>=1.20
+
+# ONNX export + verification (export_onnx.py) — optional, export machine only
+# onnx>=1.16
+# onnxscript>=0.1
+
 # Dataset generation (generate_tts_dataset.py) — optional
 edge-tts>=7.0
 gTTS>=2.5
-onnxruntime>=1.20
 
 # Howard-0.6B TTS (howard_tts.py) — optional, Apple Silicon only
 # mlx-audio==0.6.12
@@ -17,4 +23,5 @@ onnxruntime>=1.20
 # System requirement: ffmpeg (audio decode + atempo speed perturbation)
 # Tested with Python 3.13.12, torch 2.16.0, torchaudio 2.11.1, numpy 2.6.0,
 # soundfile 0.14.0, scipy 1.18.1, edge-tts 7.4.3, gTTS 2.5.4, onnxruntime 1.32.0,
-# mlx-audio 0.6.12, mlx 0.33.0, ffmpeg 9.0.1 on macOS (Apple Silicon M4).
+# onnx 1.24.0, onnxscript 0.7.2, mlx-audio 0.6.12, mlx 0.33.0, ffmpeg 9.0.1
+# on macOS (Apple Silicon M4).
