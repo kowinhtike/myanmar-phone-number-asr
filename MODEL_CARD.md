@@ -6,7 +6,7 @@ library_name: pytorch
 pipeline_tag: automatic-speech-recognition
 base_model: freococo/myanmar_asr
 datasets:
-- kowinhtike/myanmar-phone-number-tts
+- winhtike/myanmar-phone-number-tts
 tags:
 - speech
 - audio
@@ -31,6 +31,8 @@ This is the **v3** checkpoint (`best.pt`, epoch 14) of the
 It is a derivative of [`freococo/myanmar_asr`](https://huggingface.co/freococo/myanmar_asr)
 and is released under **Apache-2.0**.
 
+**Links:** [GitHub (code, web demo, training scripts)](https://github.com/kowinhtike/myanmar-phone-number-asr) · [🤗 Dataset](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts) · [Base model](https://huggingface.co/freococo/myanmar_asr)
+
 ![demo](https://raw.githubusercontent.com/kowinhtike/myanmar-phone-number-asr/main/docs/demo.png)
 
 ## Model details
@@ -43,7 +45,7 @@ and is released under **Apache-2.0**.
 | Input | 16 kHz mono audio (wav / mp3 / m4a / webm / flac via ffmpeg), 80-dim log-mel (n_fft 400, win 400, hop 160), CMVN from `cmvn.json` |
 | Output | Digit string `09xxxxxxxxx` (9–11 digits), with confidence and syllable breakdown |
 | Vocab | 2,566 BPE syllables; decoding masked to **21 token ids** (blank + digit syllables + 7/0 variants + `ဆယ်`/`ရာ`/`ထောင်` + `လုံး`/`ခါ` + `ဝ` + `နစ်`) |
-| Training data | 3,823 synthetic Burmese clips (edge-tts 1,386 · nara-mini 1,433 · howard-0.6b 1,004; gTTS excluded) — [dataset](https://huggingface.co/datasets/kowinhtike/myanmar-phone-number-tts) |
+| Training data | 3,823 synthetic Burmese clips (edge-tts 1,386 · nara-mini 1,433 · howard-0.6b 1,004; gTTS excluded) — [dataset](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts) |
 | Hardware | Apple Silicon M4, 16 GB, PyTorch 2.16 MPS; ~30–100 ms per clip at inference |
 
 ## Intended use
@@ -68,7 +70,7 @@ pip install -r requirements.txt
 python setup_base.py                       # downloads freococo/myanmar_asr into base_model/
 mkdir -p checkpoints
 curl -L -o checkpoints/best.pt \
-  https://huggingface.co/kowinhtike/myanmar-phone-number-asr/resolve/main/best.pt
+  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/best.pt
 
 python predict.py my_clip.wav
 # or: python web_app.py --port 8765  ->  http://127.0.0.1:8765/

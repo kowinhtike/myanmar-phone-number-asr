@@ -24,8 +24,10 @@ tags:
 evaluating spoken Myanmar mobile-number recognition (`09xxxxxxxxx`).
 
 Companion dataset of the model
-[`kowinhtike/myanmar-phone-number-asr`](https://huggingface.co/kowinhtike/myanmar-phone-number-asr)
+[`winhtike/myanmar-phone-number-asr`](https://huggingface.co/winhtike/myanmar-phone-number-asr)
 and the code at [github.com/kowinhtike/myanmar-phone-number-asr](https://github.com/kowinhtike/myanmar-phone-number-asr).
+
+**Links:** [GitHub (generator + training code)](https://github.com/kowinhtike/myanmar-phone-number-asr) · [🤗 Model](https://huggingface.co/winhtike/myanmar-phone-number-asr)
 
 ## Dataset summary
 
@@ -77,7 +79,7 @@ tts_wavs/<id>.wav         audio (16 kHz mono PCM_16)
 | Column | Meaning |
 |---|---|
 | `id` | clip id (`tts_00000`, `howard_00000`, `rep_00000`, …) |
-| `wav` | relative path `data/tts_wavs/<id>.wav` |
+| `wav` | relative path `data/tts_wavs/<id>.wav` in the source project; on Hugging Face the same file is `tts_wavs/<id>.wav` (strip the `data/` prefix) |
 | `phone` | ground-truth digits (11 digits, starts with `09`) |
 | `syllables` | Burmese syllable tokens exactly as synthesized (space-separated) |
 | `engine` | `edge` · `nara` · `gtts` · `howard` |
@@ -131,6 +133,6 @@ used for training the companion model.
   title  = {myanmar-phone-number-tts: synthetic Burmese phone-number speech dataset},
   author = {Win Htike},
   year   = {2026},
-  url    = {https://huggingface.co/datasets/kowinhtike/myanmar-phone-number-tts}
+  url    = {https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts}
 }
 ```

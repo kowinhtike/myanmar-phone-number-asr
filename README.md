@@ -6,8 +6,10 @@
 [![Weights: Apache-2.0](https://img.shields.io/badge/weights%20license-Apache--2.0-blue.svg)](NOTICE.md)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](requirements.txt)
 [![Base model](https://img.shields.io/badge/base-freococo%2Fmyanmar__asr-orange.svg)](https://huggingface.co/freococo/myanmar_asr)
-[![HF Model](https://img.shields.io/badge/%F0%9F%A4%97%20model-myanmar--phone--number--asr-yellow.svg)](https://huggingface.co/kowinhtike/myanmar-phone-number-asr)
-[![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-myanmar--phone--number--tts-yellow.svg)](https://huggingface.co/datasets/kowinhtike/myanmar-phone-number-tts)
+[![HF Model](https://img.shields.io/badge/%F0%9F%A4%97%20model-myanmar--phone--number--asr-yellow.svg)](https://huggingface.co/winhtike/myanmar-phone-number-asr)
+[![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-myanmar--phone--number--tts-yellow.svg)](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts)
+
+**Links:** [GitHub](https://github.com/kowinhtike/myanmar-phone-number-asr) · [🤗 Model](https://huggingface.co/winhtike/myanmar-phone-number-asr) · [🤗 Dataset](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts) · [Base model](https://huggingface.co/freococo/myanmar_asr)
 
 > **မြန်မာလို အကျဉ်းချုပ်** — မြန်မာလူမျိုးတွေ ဖုန်းနံပါတ် (`09xxxxxxxxx`) ကို နေ့စဉ်ပြောသလို
 > (ဂဏန်းတစ်လုံးချင်း၊ `ခွင်`/`ခွန်`/`ဝ`/`နစ်` အသံထွက်မျိုးစုံ၊ `ငါးနှစ်လုံး`/`ကိုးသုံးခါ` ထပ်ပြောပုံ၊
@@ -122,10 +124,10 @@ pip install -r requirements.txt
 python setup_base.py
 
 # 2) fine-tuned checkpoint -> checkpoints/best.pt  (~91 MB)
-#    download from https://huggingface.co/kowinhtike/myanmar-phone-number-asr
+#    download from https://huggingface.co/winhtike/myanmar-phone-number-asr
 mkdir -p checkpoints
 curl -L -o checkpoints/best.pt \
-  https://huggingface.co/kowinhtike/myanmar-phone-number-asr/resolve/main/best.pt
+  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/best.pt
 ```
 
 ### Predict a single clip
@@ -193,7 +195,7 @@ noise (SNR 20–35 dB) and random gain:
 
 3,823 clips are used for training (gTTS dropped — its `တစ်`/`နှစ်` label noise caused 6/6 of
 the v1 errors). Metadata manifest: [`data/tts_metadata.csv`](data/tts_metadata.csv).
-Audio + manifest: [🤗 kowinhtike/myanmar-phone-number-tts](https://huggingface.co/datasets/kowinhtike/myanmar-phone-number-tts).
+Audio + manifest: [🤗 winhtike/myanmar-phone-number-tts](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts).
 See [DATASET_CARD.md](DATASET_CARD.md).
 
 ## Training
