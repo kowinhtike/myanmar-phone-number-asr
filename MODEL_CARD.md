@@ -46,7 +46,7 @@ and is released under **Apache-2.0**.
 | Input | 16 kHz mono audio (wav / mp3 / m4a / webm / flac via ffmpeg), 80-dim log-mel (n_fft 400, win 400, hop 160), CMVN from `cmvn.json` |
 | Output | Digit string `09xxxxxxxxx` (9–11 digits), with confidence and syllable breakdown |
 | Vocab | 2,566 BPE syllables; decoding masked to **21 token ids** (blank + digit syllables + 7/0 variants + `ဆယ်`/`ရာ`/`ထောင်` + `လုံး`/`ခါ` + `ဝ` + `နစ်`) |
-| Training data | 3,823 synthetic Burmese clips (edge-tts 1,386 · nara-mini 1,433 · howard-0.6b 1,004; gTTS excluded) — [dataset](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts) |
+| Training data | 3,823 synthetic Burmese clips (edge-tts 1,386 · nara-mini 1,433 · howard-0.6b 1,004; a 577-clip gTTS pilot was excluded) — [dataset](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts) |
 | Hardware | Apple Silicon M4, 16 GB, PyTorch 2.16 MPS; ~30–100 ms per clip at inference |
 
 ## Intended use
@@ -164,7 +164,7 @@ TTS self-repetition (2). Raw numbers: `logs/eval_base_vs_v3.json` in the GitHub 
 ## License & attribution
 
 - Model weights: **Apache-2.0**, as a derivative of `freococo/myanmar_asr` (Apache-2.0).
-- Training-data TTS engines: edge-tts, gTTS (tools only), Nara Mini v1 (Apache-2.0),
+- Training-data TTS engines: edge-tts (tool only), Nara Mini v1 (Apache-2.0),
   aungzaythant/Howard-0.6B (Apache-2.0).
 - Code: MIT © 2026 Win Htike (IT By Win Htike) — https://github.com/kowinhtike/myanmar-phone-number-asr
 - Full third-party notice: `NOTICE.md` in the GitHub repo.

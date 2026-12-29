@@ -25,7 +25,7 @@ weights used for training are Apache-2.0.
 | Engine | Source | License | Notes |
 |---|---|---|---|
 | **edge-tts** | https://github.com/rany2/edge-tts (Microsoft Edge voices `my-MM-NilarNeural`, `my-MM-ThihaNeural`) | GPL-3.0 (tool); voice output subject to Microsoft's terms | Used as a generation tool only — not vendored. Output audio is not part of the code license. |
-| **gTTS** | https://github.com/pndurette/gTTS (Google Translate TTS) | LGPL-3.0 (tool); output subject to Google's terms | 577 clips remain in `data/tts_metadata.csv` but are **excluded from training** (`--exclude-engines gtts`). |
+| **gTTS** | https://github.com/pndurette/gTTS (Google Translate TTS) | LGPL-3.0 (tool); output subject to Google's terms | 577 clips were generated for the v1 pilot; they were excluded from training and **removed from the dataset** (local + Hugging Face) on 2026-12-30. Not redistributed. |
 | **Nara Mini v1** | https://naraaudio.app — `models/nara-mini-v1/` (Apache-2.0, see its `LICENSE` / `NOTICE`) | Apache-2.0 | Local ONNX TTS, 4 Burmese voices (shoon, thazin, ko-banyar, htet-myat). Adapted from Kokoro-82M (hexgrad, Apache-2.0) and VoxCPM2 (OpenBMB, Apache-2.0). |
 | **Howard-0.6B** | https://huggingface.co/aungzaythant/Howard-0.6B — `models/howard-0.6b/` | Apache-2.0 | Local MLX TTS (Apple Silicon), zero-shot voice clone with `assets/voice-reference.wav`; wrapper `howard_tts.py`. |
 

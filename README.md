@@ -129,7 +129,7 @@ myanmar-phone-number-asr/
 ├── NOTICE.md                  # third-party components & licenses
 ├── LICENSE                    # MIT (code); weights are Apache-2.0
 ├── requirements.txt
-└── data/tts_metadata.csv      # 4,400-clip dataset manifest (audio not committed)
+└── data/tts_metadata.csv      # 3,823-clip dataset manifest (audio not committed)
 ```
 
 Not in git (see `.gitignore`): `base_model/`, `models/`, `checkpoints/`, `data/tts_wavs/`,
@@ -211,18 +211,20 @@ to `.cache/web_upload/`.
 
 ## Dataset
 
-4,400 synthetic Burmese phone-number clips (16 kHz mono PCM_16 wav, mean 3.07 s), generated
-by `generate_tts_dataset.py` with four TTS engines, speed perturbation 0.85–1.35×, light
+3,823 synthetic Burmese phone-number clips (16 kHz mono PCM_16 wav, mean 2.98 s), generated
+by `generate_tts_dataset.py` with three TTS engines, speed perturbation 0.85–1.35×, light
 noise (SNR 20–35 dB) and random gain:
 
 | Batch | Clips | Engines | Purpose |
 |---|---|---|---|
-| `tts_00000–02999` | 3,000 | edge 1,184 · nara 1,239 · gtts 577 | base dataset (gTTS excluded from training) |
+| `tts_00000–02999` | 2,423 | edge 1,184 · nara 1,239 | base dataset |
 | `howard_00000–00799` | 800 | Howard-0.6B reference voice | natural-voice coverage |
 | `rep_00000–00599` | 600 | edge 202 · nara 194 · howard 204 | repetition patterns `လုံး` / `ခါ`, `ဝ`, `နစ်` |
 
-3,823 clips are used for training (gTTS dropped — its `တစ်`/`နှစ်` label noise caused 6/6 of
-the v1 errors). Metadata manifest: [`data/tts_metadata.csv`](data/tts_metadata.csv).
+A 577-clip gTTS pilot was generated for the first experiment but is **not** part of the
+dataset: its `တစ်`/`နှစ်` label noise caused 6/6 of the v1 errors, so it was dropped from
+training and later removed from the published dataset as well.
+Metadata manifest: [`data/tts_metadata.csv`](data/tts_metadata.csv) (3,823 rows).
 Audio + manifest: [🤗 winhtike/myanmar-phone-number-tts](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts).
 See [DATASET_CARD.md](DATASET_CARD.md).
 
@@ -237,11 +239,11 @@ light SpecAugment, 10% stratified validation, model selection by exact phone mat
 # regenerate the dataset (optional)
 python generate_tts_dataset.py --num-clips 3000 --seed 42 --workers 3 --no-download
 
-# train (3,823 clips, gTTS excluded) — ~10 min on M4
-python train.py --epochs 25 --exclude-engines gtts
+# train (3,823 clips) — ~10 min on M4
+python train.py --epochs 25
 
 # evaluate a checkpoint
-python train.py --eval-only checkpoints/best.pt --exclude-engines gtts
+python train.py --eval-only checkpoints/best.pt
 ```
 
 | Version | Training data | Val exact | SER | Best epoch |
