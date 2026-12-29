@@ -17,7 +17,8 @@ tags:
 - conformer
 - ctc
 - constrained-decoding
-- kpay
+- business
+- voice-input
 metrics:
 - ser
 ---
@@ -50,9 +51,12 @@ and is released under **Apache-2.0**.
 
 ## Intended use
 
-- Transcribing a spoken Myanmar mobile number into digits for a form or a money-transfer
-  workflow (the project was built for a KPay transfer automation use case).
+- Turning a customer's spoken Myanmar mobile number (`09xxxxxxxxx`) into clean digits for a
+  Myanmar business workflow — phone orders, delivery, bookings and appointments, customer
+  registration, front-desk / call-centre notes, or any voice-first form field.
 - Local / offline inference on a laptop (Apple Silicon MPS or CPU).
+- **Not** a payment, wallet or transaction service — the model only converts speech to digits
+  and is not affiliated with or endorsed by any payment/wallet provider.
 - **Not** intended for: general Burmese speech transcription (use the base model), speaker
   identification, or any surveillance / profiling use. The model does not store or send audio;
   callers are responsible for consent and data-protection rules in their own deployment.

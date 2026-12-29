@@ -45,5 +45,5 @@ weights used for training are Apache-2.0.
 
 - No real human voice recordings are published (Phase 3 was never recorded).
 - No scraped or third-party audio other than the synthetic TTS clips listed above.
-- The KPay name is mentioned only to describe the intended use case; this project is
-  not affiliated with or endorsed by KPay.
+- No payment, wallet or transaction functionality: this project only converts speech to digits
+  and is not affiliated with or endorsed by any payment or wallet provider.

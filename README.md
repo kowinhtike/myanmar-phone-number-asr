@@ -1,6 +1,8 @@
 # myanmar-phone-number-asr
 
-**Burmese spoken phone-number recognition — fine-tuned from `freococo/myanmar_asr` for 09xxxxxxxxx (Myanmar mobile) numbers.**
+**Turn a customer's spoken phone number into digits — on-device Burmese ASR for Myanmar businesses.**
+
+Fine-tuned from `freococo/myanmar_asr` for 09xxxxxxxxx (Myanmar mobile) numbers.
 
 [![License: MIT](https://img.shields.io/badge/code%20license-MIT-green.svg)](LICENSE)
 [![Weights: Apache-2.0](https://img.shields.io/badge/weights%20license-Apache--2.0-blue.svg)](NOTICE.md)
@@ -11,7 +13,9 @@
 
 **Links:** [GitHub](https://github.com/kowinhtike/myanmar-phone-number-asr) · [🤗 Model](https://huggingface.co/winhtike/myanmar-phone-number-asr) · [🤗 Dataset](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts) · [Base model](https://huggingface.co/freococo/myanmar_asr)
 
-> **မြန်မာလို အကျဉ်းချုပ်** — မြန်မာလူမျိုးတွေ ဖုန်းနံပါတ် (`09xxxxxxxxx`) ကို နေ့စဉ်ပြောသလို
+> **မြန်မာလို အကျဉ်းချုပ်** — မြန်မာစီးပွားရေးလုပ်ငန်းတွေမှာ customer ဆီက ဖုန်းနံပါတ်ကို အသံနဲ့
+> လက်ခံရတဲ့အခါ (ဖုန်းနဲ့ မှာယူတာ၊ booking၊ delivery၊ customer record) သုံးဖို့ ASR model ပါ။
+> မြန်မာလူမျိုးတွေ ဖုန်းနံပါတ် (`09xxxxxxxxx`) ကို နေ့စဉ်ပြောသလို
 > (ဂဏန်းတစ်လုံးချင်း၊ `ခွင်`/`ခွန်`/`ဝ`/`နစ်` အသံထွက်မျိုးစုံ၊ `ငါးနှစ်လုံး`/`ကိုးသုံးခါ` ထပ်ပြောပုံ၊
 > `ကိုးငါးဆယ်`/`နှစ်ရာ`/`ကိုးထောင်` နေရာတန်ဖိုးပုံစံ) ပြောတာကို နားထောင်ပြီး ဂဏန်း ၁၁ လုံးအဖြစ်
 > ပြန်ထုတ်ပေးတဲ့ ASR model ပါ။ Base model ထက် exact accuracy **73.82% → 97.91%** တက်လာပါတယ်။
@@ -25,12 +29,36 @@
 
 ## Why this exists
 
+Myanmar businesses take a customer's phone number by voice every day — a phone order, a
+booking, a delivery, a new customer record — and then someone types the 11 digits into a
+form. Typing a number you just heard is slow and easy to get wrong.
+
 The original `freococo/myanmar_asr` model transcribes general Burmese speech well (9.42% SER),
 but on a phone number read out loud it drops or confuses digits (73.82% exact match on our
 validation set). Myanmar speakers also say numbers in many colloquial ways that a generic ASR
 does not handle. This project fine-tunes the model with a constrained digit vocabulary and a
-rule-based normalizer so a spoken 11-digit phone number comes out as exactly the digits that
-were spoken — ready for a KPay money-transfer workflow or any form that needs a phone number.
+rule-based normalizer so a spoken `09xxxxxxxxx` number comes out as exactly the digits that
+were spoken — ready to drop into any form, POS, CRM, booking sheet or order note.
+
+## Use cases
+
+| Scenario | What it does |
+|---|---|
+| Phone orders & delivery | Customer reads their number; the order form gets clean digits, no typo |
+| Bookings & appointments | Clinics, salons, hotels, restaurants taking a number over the phone |
+| Customer registration | Membership / loyalty lists, repair tickets, service requests |
+| Call centre & front desk | Staff capture the number in one pass instead of typing it |
+| Field sales / door-to-door | Runs offline on a laptop (Apple Silicon MPS or CPU) |
+| Voice-first forms | Any web form or internal tool that needs a phone-number field by voice |
+
+### What it is not
+
+- **Not a payment, wallet or transaction service.** It only converts speech to digits; it does
+  not initiate payments, check accounts or connect to any payment/wallet provider, and it is
+  not affiliated with or endorsed by any such provider.
+- **Not a general Burmese transcription model** — use the base model for that.
+- **Not a cloud service.** Everything runs locally; the demo UI keeps uploads in
+  `.cache/web_upload/` on the same machine and sends nothing to a third party.
 
 ## Results
 
@@ -92,7 +120,7 @@ myanmar-phone-number-asr/
 ├── generate_tts_dataset.py    # Phase 2 — multi-engine TTS dataset generator (edge/nara/gtts/howard)
 ├── howard_tts.py              # Howard-0.6B TTS wrapper (MLX, Apple Silicon)
 ├── train.py                   # Phase 4 — fine-tune + evaluation (engine/voice/pattern breakdowns)
-├── predict.py                 # Phase 5 — CLI predictor + KPay phone validator
+├── predict.py                 # Phase 5 — CLI predictor + phone-number validator
 ├── web_app.py                 # local web server (stdlib http.server, 127.0.0.1:8765)
 ├── web/index.html             # mic / file demo UI (dark, Burmese labels)
 ├── docs/demo.png              # demo screenshot

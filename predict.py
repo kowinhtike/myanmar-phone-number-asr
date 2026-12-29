@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # ==============================================================================
 # predict.py — Phase 5
-# Inference + KPay phone-number validator for the fine-tuned Myanmar digit ASR.
+# Inference + Myanmar phone-number validator for the fine-tuned digit ASR.
 #
 #   audio file -> 16 kHz mono -> log-mel+CMVN -> ConformerASR ->
 #   constrained CTC greedy decode (blank + digit syllables only) ->
-#   syllable tokens -> digits -> KPay validation -> JSON
+#   syllable tokens -> digits -> phone-number validation -> JSON
 #
 # Usage:
 #   .venv/bin/python predict.py clip.wav
@@ -31,10 +31,10 @@ PHONE_RE = re.compile(r"^09\d{7,9}$")     # 09 + 7..9 digits => 9..11 digits tot
 
 
 # ==============================================================================
-# KPay validator
+# Phone-number validator
 # ==============================================================================
 def validate_phone(digits: str) -> tuple:
-    """Validate a Myanmar mobile number for KPay transfer. Returns (valid, reason)."""
+    """Validate a Myanmar mobile number (09xxxxxxxxx, 9-11 digits). Returns (valid, reason)."""
     if not digits:
         return False, "no_digits"
     if not digits.isdigit():
