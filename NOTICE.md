@@ -3,6 +3,12 @@
 `myanmar-phone-number-asr` builds on the following open-source works. All model
 weights used for training are Apache-2.0.
 
+## License split
+
+- **Source code** in this repository (`*.py`, `web/index.html`): MIT — see `LICENSE`.
+- **Fine-tuned model weights** (`checkpoints/best.pt`, published on Hugging Face): Apache-2.0,
+  because they are a derivative of `freococo/myanmar_asr` (Apache-2.0).
+
 ## Base ASR model
 
 - **freococo/myanmar_asr** — https://huggingface.co/freococo/myanmar_asr
