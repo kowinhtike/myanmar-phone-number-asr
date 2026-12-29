@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>myanmar-phone-number-asr — Mic Test</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#111a2e; --card2:#16223a; --line:#22314f;
+    --text:#e8eefc; --muted:#8ea2c4; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b; --accent:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; background:radial-gradient(1200px 600px at 50% -100px, #16294a 0%, var(--bg) 60%);
+    color:var(--text); font-family:"Noto Sans Myanmar","Padauk","Myanmar Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  .app{max-width:640px; margin:0 auto; padding:28px 18px 60px}
+  header{display:flex; align-items:center; gap:14px; margin-bottom:22px}
+  .logo{width:52px; height:52px; border-radius:16px; background:linear-gradient(135deg,#0ea5e9,#6366f1);
+    display:flex; align-items:center; justify-content:center; font-size:26px; box-shadow:0 8px 24px rgba(14,165,233,.35)}
+  h1{font-size:20px; margin:0; line-height:1.3}
+  .sub{margin:3px 0 0; color:var(--muted); font-size:13px; letter-spacing:.2px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; margin-top:16px}
+  .recorder{display:flex; flex-direction:column; align-items:center; gap:12px; padding:8px 0 4px}
+  .mic-btn{
+    display:flex; align-items:center; gap:12px; border:none; cursor:pointer; color:#fff;
+    background:linear-gradient(135deg,#0ea5e9,#2563eb); padding:18px 34px; border-radius:999px;
+    font-size:18px; font-family:inherit; font-weight:600; box-shadow:0 10px 30px rgba(37,99,235,.35);
+    transition:transform .12s ease, box-shadow .2s ease;
+  }
+  .mic-btn:hover{transform:translateY(-1px)}
+  .mic-btn:active{transform:scale(.98)}
+  .mic-btn:disabled{opacity:.6; cursor:wait}
+  .mic-btn .dot{width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:0 0 0 0 rgba(255,255,255,.6)}
+  .mic-btn.recording{background:linear-gradient(135deg,#ef4444,#b91c1c); box-shadow:0 10px 30px rgba(239,68,68,.4)}
+  .mic-btn.recording .dot{animation:pulse 1s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+  .timer{font-variant-numeric:tabular-nums; font-size:15px; color:var(--muted); letter-spacing:1px}
+  .timer.near{color:var(--warn)}
+  .hint{font-size:12.5px; color:var(--muted); text-align:center; line-height:1.6}
+  .or{font-size:12px; color:var(--muted); opacity:.8}
+  .file-btn{
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; color:var(--text);
+    background:var(--card2); border:1px dashed var(--line); padding:10px 18px; border-radius:12px;
+    transition:border-color .15s ease;
+  }
+  .file-btn:hover{border-color:var(--accent)}
+  .player{width:100%; margin-top:6px; height:38px}
+  .status{min-height:22px; margin-top:12px; text-align:center; font-size:14px; color:var(--accent)}
+  .status.err{color:var(--bad)}
+  .hidden{display:none}
+  .result-head{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px}
+  .badge{font-size:12.5px; font-weight:700; letter-spacing:.6px; padding:5px 12px; border-radius:999px}
+  .badge.ok{background:rgba(34,197,94,.15); color:var(--ok); border:1px solid rgba(34,197,94,.4)}
+  .badge.bad{background:rgba(239,68,68,.15); color:var(--bad); border:1px solid rgba(239,68,68,.4)}
+  .badge.warn{background:rgba(245,158,11,.15); color:var(--warn); border:1px solid rgba(245,158,11,.45)}
+  .meta{font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+  .phone-row{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .phone{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:36px; font-weight:700;
+    letter-spacing:2px; color:var(--ok); word-break:break-all; line-height:1.25; flex:1; min-width:0}
+  .phone.bad{color:var(--bad)}
+  .copy-btn{
+    flex:none; cursor:pointer; font-family:inherit; font-size:13px; color:var(--text);
+    background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:8px 14px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .copy-btn:hover{border-color:var(--accent)}
+  .copy-btn.copied{color:var(--ok); border-color:rgba(34,197,94,.5)}
+  .copy-btn:disabled{opacity:.45; cursor:default}
+  .reason{font-size:13.5px; color:var(--bad); margin-top:6px; line-height:1.6}
+  .warn{font-size:13px; color:var(--warn); margin-top:4px; line-height:1.6}
+  .conf-row{display:flex; align-items:center; gap:12px; margin-top:16px; font-size:13px; color:var(--muted)}
+  .bar{flex:1; height:8px; border-radius:999px; background:var(--card2); overflow:hidden}
+  .bar-fill{height:100%; width:0%; border-radius:999px; transition:width .35s ease; background:var(--ok)}
+  .bar-fill.warn{background:var(--warn)} .bar-fill.bad{background:var(--bad)}
+  #confVal{width:52px; text-align:right; font-variant-numeric:tabular-nums}
+  .raw{margin-top:18px; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
+  .raw-label{font-size:11.5px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
+  .syllables{font-size:17px; line-height:1.9; word-spacing:4px}
+  .unknown{margin-top:6px; font-size:12.5px; color:var(--warn)}
+  .history{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px}
+  .history li{display:flex; align-items:center; gap:10px; font-size:14px; padding:8px 10px; background:var(--card2);
+    border:1px solid var(--line); border-radius:10px}
+  .h-dot{width:9px; height:9px; border-radius:50%; flex:none}
+  .h-dot.ok{background:var(--ok)} .h-dot.bad{background:var(--bad)}
+  .h-phone{font-family:"SF Mono",ui-monospace,Menlo,monospace; font-size:15px; letter-spacing:1px; flex:1}
+  .h-meta{font-size:12px; color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="app">
+  <header>
+    <div class="logo">🎙</div>
+    <div>
+      <h1>မြန်မာဖုန်းနံပါတ် အသံဖမ်း စမ်းသပ်မှု</h1>
+      <p class="sub">Myanmar phone-number ASR · KPay validator (local, MPS)</p>
+    </div>
+  </header>
+
+  <section class="recorder">
+    <button id="recBtn" class="mic-btn" type="button">
+      <span class="dot"></span>
+      <span id="recLabel">မှတ်ရန် နှိပ်ပါ</span>
+    </button>
+    <div id="timer" class="timer">00:00 / 00:15</div>
+    <div class="hint">နံပါတ်ကို ပုံမှန် / မြန်မြန် ဖတ်ပြီး ရပ်ရန် ထပ်နှိပ်ပါ · အများဆုံး ၁၅ စက္ကန့်</div>
+    <div class="or">— သို့မဟုတ် —</div>
+    <label class="file-btn">
+      <input type="file" id="fileInput" accept="audio/*" hidden>
+      🎧 အသံဖိုင် ရွေးမယ် (wav / mp3 / m4a / webm)
+    </label>
+    <audio id="player" class="player hidden" controls></audio>
+  </section>
+
+  <div id="status" class="status"></div>
+
+  <section id="result" class="card hidden">
+    <div class="result-head">
+      <span id="badge" class="badge"></span>
+      <span id="meta" class="meta"></span>
+    </div>
+    <div class="phone-row">
+      <div id="phone" class="phone">—</div>
+      <button id="copyBtn" class="copy-btn" type="button">Copy</button>
+    </div>
+    <div id="warn" class="warn"></div>
+    <div id="reason" class="reason"></div>
+    <div class="conf-row">
+      <span>Confidence</span>
+      <div class="bar"><div id="confBar" class="bar-fill"></div></div>
+      <span id="confVal">0%</span>
+    </div>
+    <div class="raw">
+      <div class="raw-label">Syllables</div>
+      <div id="syllables" class="syllables"></div>
+      <div id="unknown" class="unknown"></div>
+    </div>
+  </section>
+
+  <section id="historySec" class="card hidden">
+    <div class="raw-label">မှတ်တမ်း (recent)</div>
+    <ul id="history" class="history"></ul>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const MAX_REC_MS = 15000;
+let mediaRecorder = null, stream = null, chunks = [], recording = false, tStart = 0, timerId = null;
+let autoStopId = null, audioUrl = null, lastCopyText = '', copyTimer = null;
+
+const REASON_MY = {
+  no_digits: 'ဂဏန်း မထွက်ပါ — ပြန်ရွတ်ပေးပါ',
+  non_digit: 'ဂဏန်း မဟုတ်တာ ပါနေတယ် — ပြန်ရွတ်ပေးပါ',
+  missing_09_prefix: '09 မပါဘူး — "သုညကိုး" ကနေ စရွတ်ပေးပါ',
+  too_short: 'ဂဏန်း တိုနေတယ် — အစအဆုံး ပြန်ရွတ်ပေးပါ',
+  too_long: 'ဂဏန်း ပိုရှည်နေတယ် — ပြန်ရွတ်ပေးပါ',
+  bad_format: 'ဖုန်းနံပါတ် ပုံစံ မမှန်ပါ — ပြန်ရွတ်ပေးပါ',
+  audio_too_short: 'အသံ တိုလွန်းတယ် — ထပ်ရွတ်ပေးပါ',
+};
+
+function setStatus(msg, isErr) {
+  const el = $('status');
+  el.textContent = msg || '';
+  el.className = 'status' + (isErr ? ' err' : '');
+}
+
+function fmt(ms) {
+  const s = Math.floor(ms / 1000);
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function setPlayer(blobOrUrl) {
+  if (audioUrl) URL.revokeObjectURL(audioUrl);
+  audioUrl = URL.createObjectURL(blobOrUrl);
+  const p = $('player');
+  p.src = audioUrl;
+  p.classList.remove('hidden');
+}
+
+async function startRec() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    setStatus('ဒီ browser မှာ mic မရပါ — http://127.0.0.1:8765/ ကနေ ဖွင့်ပါ (localhost/HTTPS လိုတယ်)', true);
+    return;
+  }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    });
+  } catch (e) {
+    setStatus('Mic permission မရပါ / mic မတွေ့ပါ: ' + e.message, true);
+    return;
+  }
+  const mimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+  const mime = mimes.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+  mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+  chunks = [];
+  mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+  mediaRecorder.onstop = async (ev) => {
+    stopStream();
+    const blob = new Blob(chunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+    if (blob.size < 800) { setStatus('အသံ မရဘူး — ပြန်စမ်းပါ', true); return; }
+    setPlayer(blob);
+    await sendAudio(blob, 'mic');
+  };
+  mediaRecorder.start();
+  recording = true;
+  tStart = Date.now();
+  $('recBtn').classList.add('recording');
+  $('recLabel').textContent = 'ရပ်ရန် နှိပ်ပါ';
+  $('timer').textContent = '00:00 / ' + fmt(MAX_REC_MS);
+  $('timer').classList.remove('near');
+  timerId = setInterval(() => {
+    const el = Date.now() - tStart;
+    $('timer').textContent = fmt(el) + ' / ' + fmt(MAX_REC_MS);
+    if (el >= MAX_REC_MS - 3000) $('timer').classList.add('near');
+  }, 200);
+  autoStopId = setTimeout(() => {
+    if (recording) {
+      stopRec();
+      setStatus('⏱ ၁၅ စက္ကန့် ပြည့်လို့ အလိုလိုရပ်လိုက်တယ်');
+    }
+  }, MAX_REC_MS);
+  setStatus('🔴 မှတ်နေပါတယ်… ဖုန်းနံပါတ်ကို ဖတ်ပါ');
+}
+
+function stopRec() {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+  recording = false;
+  clearInterval(timerId);
+  clearTimeout(autoStopId);
+  $('recBtn').classList.remove('recording');
+  $('recLabel').textContent = 'မှတ်ရန် နှိပ်ပါ';
+  $('timer').classList.remove('near');
+}
+
+function stopStream() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+}
+
+async function sendAudio(blob, source) {
+  setStatus('⏳ စစ်ဆေးနေပါတယ်…');
+  try {
+    const res = await fetch('/api/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': blob.type || 'audio/webm' },
+      body: blob
+    });
+    const data = await res.json();
+    render(data, source);
+  } catch (e) {
+    setStatus('Server error: ' + e.message, true);
+  }
+}
+
+function render(d, source) {
+  $('result').classList.remove('hidden');
+  if (d.error) { setStatus('❌ ' + d.error, true); return; }
+  const ok = !!d.valid;
+  const c = Math.max(0, Math.min(1, d.confidence || 0));
+  const lowConf = ok && c < 0.9;
+  const badge = $('badge');
+  badge.textContent = ok ? (lowConf ? '⚠ VALID · စစ်ဆေးပါ' : '✓ VALID') : '✗ INVALID';
+  badge.className = 'badge ' + (ok ? (lowConf ? 'warn' : 'ok') : 'bad');
+  const shown = ok ? d.phone : (d.raw_digits || '—');
+  $('phone').textContent = shown;
+  $('phone').className = 'phone' + (ok ? '' : ' bad');
+  lastCopyText = ok ? d.phone : (d.raw_digits || '');
+  $('copyBtn').disabled = !lastCopyText;
+  $('copyBtn').textContent = 'Copy';
+  $('copyBtn').classList.remove('copied');
+  $('warn').textContent = lowConf ? '⚠ Confidence နည်းတယ် (' + (c * 100).toFixed(0) + '%) — နံပါတ်ကို ပြန်စစ်ဆေးပါ' : '';
+  $('reason').textContent = ok ? '' : (REASON_MY[d.reason] || REASON_MY[d.status] || 'ဖုန်းနံပါတ် မမှန်ပါ — ပြန်ရွတ်ပေးပါ');
+  $('confBar').style.width = (c * 100).toFixed(1) + '%';
+  $('confBar').className = 'bar-fill ' + (c >= 0.9 ? 'ok' : c >= 0.7 ? 'warn' : 'bad');
+  $('confVal').textContent = (c * 100).toFixed(1) + '%';
+  $('syllables').textContent = d.raw_syllables || '(none)';
+  $('unknown').textContent = (d.unknown_tokens && d.unknown_tokens.length)
+    ? ('unknown: ' + d.unknown_tokens.join(' ')) : '';
+  $('meta').textContent = (d.duration_s ?? '?') + 's · ' + (d.latency_ms ?? '?') + ' ms · ' + source;
+  setStatus('');
+  addHistory(d, source);
+}
+
+async function copyPhone() {
+  if (!lastCopyText) return;
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(lastCopyText);
+      ok = true;
+    }
+  } catch (e) { ok = false; }
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = lastCopyText;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+  }
+  const btn = $('copyBtn');
+  btn.textContent = ok ? 'Copied ✓' : 'Copy failed';
+  btn.classList.toggle('copied', ok);
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+}
+
+function addHistory(d, source) {
+  const ul = $('history');
+  $('historySec').classList.remove('hidden');
+  const li = document.createElement('li');
+  const dot = document.createElement('span');
+  dot.className = 'h-dot ' + (d.valid ? 'ok' : 'bad');
+  const ph = document.createElement('span');
+  ph.className = 'h-phone';
+  ph.textContent = d.valid ? d.phone : (d.raw_digits || '—');
+  const meta = document.createElement('span');
+  meta.className = 'h-meta';
+  meta.textContent = ((d.confidence || 0) * 100).toFixed(0) + '% · ' + source;
+  li.append(dot, ph, meta);
+  ul.prepend(li);
+  while (ul.children.length > 6) ul.removeChild(ul.lastChild);
+}
+
+$('recBtn').addEventListener('click', () => { recording ? stopRec() : startRec(); });
+$('copyBtn').addEventListener('click', copyPhone);
+$('fileInput').addEventListener('change', async (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  setPlayer(f);
+  await sendAudio(f, 'file');
+  e.target.value = '';
+});
+</script>
+</body>
+</html>

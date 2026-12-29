@@ -1,0 +1,256 @@
+# myanmar-phone-number-asr
+
+**Burmese spoken phone-number recognition — fine-tuned from `freococo/myanmar_asr` for 09xxxxxxxxx (Myanmar mobile) numbers.**
+
+[![License: MIT](https://img.shields.io/badge/code%20license-MIT-green.svg)](LICENSE)
+[![Weights: Apache-2.0](https://img.shields.io/badge/weights%20license-Apache--2.0-blue.svg)](NOTICE.md)
+[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](requirements.txt)
+[![Base model](https://img.shields.io/badge/base-freococo%2Fmyanmar__asr-orange.svg)](https://huggingface.co/freococo/myanmar_asr)
+[![HF Model](https://img.shields.io/badge/%F0%9F%A4%97%20model-myanmar--phone--number--asr-yellow.svg)](https://huggingface.co/kowinhtike/myanmar-phone-number-asr)
+[![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-myanmar--phone--number--tts-yellow.svg)](https://huggingface.co/datasets/kowinhtike/myanmar-phone-number-tts)
+
+> **မြန်မာလို အကျဉ်းချုပ်** — မြန်မာလူမျိုးတွေ ဖုန်းနံပါတ် (`09xxxxxxxxx`) ကို နေ့စဉ်ပြောသလို
+> (ဂဏန်းတစ်လုံးချင်း၊ `ခွင်`/`ခွန်`/`ဝ`/`နစ်` အသံထွက်မျိုးစုံ၊ `ငါးနှစ်လုံး`/`ကိုးသုံးခါ` ထပ်ပြောပုံ၊
+> `ကိုးငါးဆယ်`/`နှစ်ရာ`/`ကိုးထောင်` နေရာတန်ဖိုးပုံစံ) ပြောတာကို နားထောင်ပြီး ဂဏန်း ၁၁ လုံးအဖြစ်
+> ပြန်ထုတ်ပေးတဲ့ ASR model ပါ။ Base model ထက် exact accuracy **73.82% → 97.91%** တက်လာပါတယ်။
+> Local (Apple Silicon MPS / CPU) မှာ အလုပ်လုပ်ပြီး web demo UI (`http://127.0.0.1:8765/`) ပါပါတယ်။
+
+![myanmar-phone-number-asr — web demo](docs/demo.png)
+
+*Live demo (mic test): `09123456789` → **VALID**, confidence 98.7%, 4.92 s clip, 29.7 ms inference on M4 (MPS).*
+
+---
+
+## Why this exists
+
+The original `freococo/myanmar_asr` model transcribes general Burmese speech well (9.42% SER),
+but on a phone number read out loud it drops or confuses digits (73.82% exact match on our
+validation set). Myanmar speakers also say numbers in many colloquial ways that a generic ASR
+does not handle. This project fine-tunes the model with a constrained digit vocabulary and a
+rule-based normalizer so a spoken 11-digit phone number comes out as exactly the digits that
+were spoken — ready for a KPay money-transfer workflow or any form that needs a phone number.
+
+## Results
+
+Same validation set (382 clips: edge-tts 139 · nara-mini 143 · howard-0.6b 100), same
+constrained CTC decode (21 allowed token ids).
+
+| Metric | Base (zero-shot) | **Fine-tuned (v3)** | Gain |
+|---|---|---|---|
+| **Exact phone match** | 73.82% | **97.91%** | **+24.09 pts** (errors 100 → 8, 12.5× fewer wrong numbers) |
+| Digit error rate (Levenshtein / digit) | 3.88% | **0.38%** | −3.50 pts (≈10× fewer digit errors) |
+| Syllable error rate (SER) | 3.10% | **0.25%** | −2.85 pts |
+| Exact match, unconstrained decode (no token masking) | 21.20% | **97.64%** | +76.44 pts |
+
+Per TTS engine (constrained decode):
+
+| Engine | Base | Fine-tuned |
+|---|---|---|
+| edge-tts (n=139) | 84.2% | **100.0%** |
+| nara-mini-v1 (n=143) | 71.3% | **100.0%** |
+| howard-0.6b (n=100) | 63.0% | **92.0%** |
+
+Per spoken pattern (constrained decode):
+
+| Pattern | Example | Base | Fine-tuned |
+|---|---|---|---|
+| Repetition `လုံး` / `ခါ` (n=56) | `ငါးနှစ်လုံး` → 55 · `ကိုးသုံးခါ` → 999 | 66.1% | **96.4%** |
+| `ဝ` for zero (n=27) | `သု ည ကိုး ဝ ဝ …` | 63.0% | **96.3%** |
+| Formal 7 `ခု နစ်` (n=8) | `ခု နစ်` → 7 | 75.0% | **100.0%** |
+
+The 8 remaining errors are all from the Howard voice (syllable swallowed at utterance edges
+or Howard TTS self-repetition), not from the edge/nara voices (both 100%).
+Decoding rules alone also lift the base model from 21.20% → 73.82% (+52.6 pts) before any
+fine-tuning — the constrained vocabulary is doing real work.
+
+## Supported speech patterns
+
+The decoder masks CTC logits to **21 token ids** (blank + digits + variants + place/repeat
+markers), then `asr_utils.tokens_to_digits()` applies these rules:
+
+| Spoken form | Example | Output |
+|---|---|---|
+| Digit by digit | `သု ည ကိုး ငါး ဆယ် …` | `09…` |
+| 7 variants | `ခု နှစ်` · `ခွင်` · `ခွန်` · `ခု နစ်` | `7` |
+| 0 variants | `သု ည` · `ဝ` | `0` |
+| Place suffix (colloquial, appends zeros) | `ကိုးငါးဆယ်` · `နှစ်ရာ` · `ကိုးထောင်` | `950` · `200` · `9000` |
+| Repetition (digit, count + marker) | `ငါးနှစ်လုံး` · `ကိုးသုံးလုံး` · `သုညသုံးလုံး` · `ခြောက်လေးလုံး` · `သုံးငါးလုံး` · `ကိုးသုံးခါ` | `55` · `999` · `000` · `6666` · `33333` · `999` |
+| Marker without valid context | `လုံး` alone, count `0` | unknown → ignored |
+
+Output is validated as `^09\d{7,9}$` (9–11 digits). Anything else is reported `INVALID`
+with a machine-readable `reason` (`no_digits`, `non_digit`, `missing_09_prefix`,
+`too_short`, `too_long`, `bad_format`, `audio_too_short`).
+
+## Repository layout
+
+```
+myanmar-phone-number-asr/
+├── asr_utils.py               # shared: audio, log-mel+CMVN features, model load, digit rules
+├── setup_base.py              # Phase 1 — download & verify base model (freococo/myanmar_asr)
+├── generate_tts_dataset.py    # Phase 2 — multi-engine TTS dataset generator (edge/nara/gtts/howard)
+├── howard_tts.py              # Howard-0.6B TTS wrapper (MLX, Apple Silicon)
+├── train.py                   # Phase 4 — fine-tune + evaluation (engine/voice/pattern breakdowns)
+├── predict.py                 # Phase 5 — CLI predictor + KPay phone validator
+├── web_app.py                 # local web server (stdlib http.server, 127.0.0.1:8765)
+├── web/index.html             # mic / file demo UI (dark, Burmese labels)
+├── docs/demo.png              # demo screenshot
+├── MODEL_CARD.md              # Hugging Face model card
+├── DATASET_CARD.md            # Hugging Face dataset card
+├── NOTICE.md                  # third-party components & licenses
+├── LICENSE                    # MIT (code); weights are Apache-2.0
+├── requirements.txt
+└── data/tts_metadata.csv      # 4,400-clip dataset manifest (audio not committed)
+```
+
+Not in git (see `.gitignore`): `base_model/`, `models/`, `checkpoints/`, `data/tts_wavs/`,
+`data/features_tts.pt`, `.cache/`, `logs/` — weights live on Hugging Face, audio on the
+dataset repo.
+
+## Quick start
+
+Requirements: Python 3.10+ (tested on 3.13), `ffmpeg` on PATH. Apple Silicon recommended
+(MPS); CPU works too.
+
+```bash
+git clone https://github.com/kowinhtike/myanmar-phone-number-asr.git
+cd myanmar-phone-number-asr
+
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# 1) base model (freococo/myanmar_asr) -> base_model/  (~97 MB)
+python setup_base.py
+
+# 2) fine-tuned checkpoint -> checkpoints/best.pt  (~91 MB)
+#    download from https://huggingface.co/kowinhtike/myanmar-phone-number-asr
+mkdir -p checkpoints
+curl -L -o checkpoints/best.pt \
+  https://huggingface.co/kowinhtike/myanmar-phone-number-asr/resolve/main/best.pt
+```
+
+### Predict a single clip
+
+```bash
+python predict.py clip.wav
+python predict.py clip.wav --json          # one compact JSON line
+python predict.py a.wav b.m4a --device cpu
+```
+
+```json
+{
+  "file": "clip.wav",
+  "valid": true,
+  "phone": "09123456789",
+  "raw_digits": "09123456789",
+  "raw_syllables": "သု ည ကိုး တစ် နှစ် သုံး လေး ငါး ခြောက် ခု နှစ် ရှစ် ကိုး",
+  "unknown_tokens": [],
+  "confidence": 0.987,
+  "token_confidences": [0.99, ...],
+  "n_tokens": 11,
+  "duration_s": 4.92,
+  "latency_ms": 29.7,
+  "reason": "ok",
+  "status": "ok"
+}
+```
+
+### Python API
+
+```python
+from predict import PhonePredictor
+
+p = PhonePredictor("checkpoints/best.pt", device="auto")   # mps / cuda / cpu
+res = p.predict_file("clip.wav")
+if res["valid"]:
+    print(res["phone"], res["confidence"])
+```
+
+### Web demo (mic + file upload)
+
+```bash
+python web_app.py --port 8765        # http://127.0.0.1:8765/
+```
+
+- `GET  /` → `web/index.html` (mic recording max 15 s, file upload, playback, Copy button,
+  low-confidence warning)
+- `GET  /api/health` → `{"status": "ok", "ckpt": ..., "device": "mps", "epoch": 14}`
+- `POST /api/predict` (multipart field `file`, ≤ 40 MB) → same JSON as above
+
+The web UI is a **demo / testing tool only** — no auth, no rate limiting, uploads are written
+to `.cache/web_upload/`.
+
+## Dataset
+
+4,400 synthetic Burmese phone-number clips (16 kHz mono PCM_16 wav, mean 3.07 s), generated
+by `generate_tts_dataset.py` with four TTS engines, speed perturbation 0.85–1.35×, light
+noise (SNR 20–35 dB) and random gain:
+
+| Batch | Clips | Engines | Purpose |
+|---|---|---|---|
+| `tts_00000–02999` | 3,000 | edge 1,184 · nara 1,239 · gtts 577 | base dataset (gTTS excluded from training) |
+| `howard_00000–00799` | 800 | Howard-0.6B reference voice | natural-voice coverage |
+| `rep_00000–00599` | 600 | edge 202 · nara 194 · howard 204 | repetition patterns `လုံး` / `ခါ`, `ဝ`, `နစ်` |
+
+3,823 clips are used for training (gTTS dropped — its `တစ်`/`နှစ်` label noise caused 6/6 of
+the v1 errors). Metadata manifest: [`data/tts_metadata.csv`](data/tts_metadata.csv).
+Audio + manifest: [🤗 kowinhtike/myanmar-phone-number-tts](https://huggingface.co/datasets/kowinhtike/myanmar-phone-number-tts).
+See [DATASET_CARD.md](DATASET_CARD.md).
+
+## Training
+
+The fine-tune freezes the frontend, Conformer blocks 0–7 and the attention decoder, and
+trains blocks 8–11 + encoder norm + CTC head — 6.75M of 23.75M params (28.4%). CTC loss on
+CPU, AdamW (lr 1e-4, wd 0.01, 50-step warmup, cosine, grad clip 1.0), batch 16 length-bucketed,
+light SpecAugment, 10% stratified validation, model selection by exact phone match.
+
+```bash
+# regenerate the dataset (optional)
+python generate_tts_dataset.py --num-clips 3000 --seed 42 --workers 3 --no-download
+
+# train (3,823 clips, gTTS excluded) — ~10 min on M4
+python train.py --epochs 25 --exclude-engines gtts
+
+# evaluate a checkpoint
+python train.py --eval-only checkpoints/best.pt --exclude-engines gtts
+```
+
+| Version | Training data | Val exact | SER | Best epoch |
+|---|---|---|---|---|
+| v1 | 3,000 (with gTTS) | 98.00% (n=300) | 0.15% | 13 |
+| v2 | 2,423 (edge+nara) | 100.00% (n=242) | 0.00% | 8 |
+| **v3** | **3,823 (edge+nara+howard)** | **97.91% (n=382)** | **0.25%** | **14** |
+
+v3's validation set is larger and harder (includes Howard's natural voice and repeat-pattern
+clips), so it is the fair benchmark; v2's 100% was on an easier edge/nara-only split.
+
+## Limitations
+
+- **Carrier words are not supported.** The decoder only emits the 21 digit tokens, so extra
+  speech like "ဖုန်းနံပါတ်က ၀၉… ပါ/နော်/ဗျ" is forced into digits and can add spurious ones.
+  Ask the caller to read digits only. A mitigation (unconstrained decode + digits-only +
+  `09`-anchored window filter + a carrier-phrase batch) is designed but not implemented.
+- **No `09` spoken → `INVALID` (`missing_09_prefix`)**. Auto-prepending `09` is a product
+  decision and is not implemented.
+- **Formal linking forms** (`ဆယ့်` / `ရာ့` / `ထောင့်`, e.g. `ကိုးရာ့ငါးဆယ်`) are not
+  handled — only the colloquial suffix rule.
+- **All training audio is synthetic TTS.** No real human voices (Phase 3) were recorded;
+  accent/dialect robustness is unknown. The Howard voice is the closest to natural (92%).
+- **Vocabulary gaps:** `နံပါတ်`, `အစ်ကို`, `ခင်ဗျာ`, `သုည` are not single tokens in the base
+  vocab; English "zero" is not supported.
+- One real microphone clip flips between `…140` and `…141` because of a final-syllable
+  `ဆယ်`/`တစ်` ambiguity.
+
+## License
+
+- **Code:** [MIT](LICENSE) © 2026 Win Htike (IT By Win Htike)
+- **Model weights:** Apache-2.0 (derivative of `freococo/myanmar_asr`)
+- Third-party components and TTS provenance: [NOTICE.md](NOTICE.md)
+
+## Acknowledgements
+
+- [`freococo/myanmar_asr`](https://huggingface.co/freococo/myanmar_asr) — base Conformer-CTC model (Apache-2.0)
+- [`aungzaythant/Howard-0.6B`](https://huggingface.co/aungzaythant/Howard-0.6B) — natural Burmese TTS voice (Apache-2.0)
+- [Nara Mini v1](https://naraaudio.app) — local Burmese ONNX TTS (Apache-2.0)
+- Microsoft Edge TTS voices & Google Translate TTS — used as data-generation tools only
+
+*Made in Myanmar 🇲🇲 — questions and issues are welcome.*

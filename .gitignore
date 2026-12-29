@@ -1,0 +1,28 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.DS_Store
+
+# --- Model weights & base model (downloaded / published on Hugging Face) ---
+base_model/
+models/
+checkpoints/
+*.pt
+*.safetensors
+*.onnx
+
+# --- Dataset binaries, feature cache, scratch ---
+data/tts_wavs/
+data/features_tts.pt
+.cache/
+logs/
+*.log
+*.tmp
+
+# --- Internal working notes (kept local only) ---
+AgentsGoals.md
+PROJECT_STATUS.md
+.workbuddy-ai/
