@@ -33,9 +33,11 @@ This is the **v3** checkpoint (`best.pt`, epoch 14) of the
 It is a derivative of [`freococo/myanmar_asr`](https://huggingface.co/freococo/myanmar_asr)
 and is released under **Apache-2.0**.
 
-**Links:** [GitHub (code, web demo, training scripts)](https://github.com/kowinhtike/myanmar-phone-number-asr) · [🤗 Dataset](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts) · [Base model](https://huggingface.co/freococo/myanmar_asr)
+**Links:** [GitHub (code, web demo, training scripts)](https://github.com/kowinhtike/myanmar-phone-number-asr) · [🤗 Live demo (Space)](https://huggingface.co/spaces/winhtike/myanmar-phone-number-asr-demo) · [🤗 Dataset](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts) · [Base model](https://huggingface.co/freococo/myanmar_asr)
 
 ![demo](https://raw.githubusercontent.com/kowinhtike/myanmar-phone-number-asr/main/docs/demo.png)
+
+**Try it live in your browser (no install): [🤗 Space — myanmar-phone-number-asr-demo](https://huggingface.co/spaces/winhtike/myanmar-phone-number-asr-demo)** — static Space, the ONNX model runs in-browser with ONNX Runtime Web (WASM); audio never leaves the device.
 
 ## Model details
 

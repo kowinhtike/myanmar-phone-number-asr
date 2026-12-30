@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myanmar Phone Number ASR — voice-to-digits demo</title>
+<meta name="description" content="Turn a spoken Burmese phone number into digits — runs in your browser with ONNX Runtime (WASM).">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --panel2: #1c2330; --line: #2b3442;
+    --text: #e6edf3; --muted: #8b98a9; --accent: #4f8cff; --ok: #3ddc97; --warn: #f5b942; --err: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Myanmar", "Padauk", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 48px; }
+  header h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.2px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px; margin-top: 18px;
+  }
+  .status { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+  .dot.ok { background: var(--ok); } .dot.busy { background: var(--warn); } .dot.err { background: var(--err); }
+  .bar { height: 4px; background: var(--panel2); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+  .bar > i { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .15s; }
+  .howto { font-size: 14px; color: var(--muted); }
+  .howto code {
+    background: var(--panel2); border-radius: 6px; padding: 2px 6px; color: var(--text);
+    font-family: "Noto Sans Myanmar", "Padauk", ui-monospace, monospace;
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button, .filebtn {
+    font: inherit; font-size: 14px; cursor: pointer; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel2); color: var(--text); padding: 10px 14px; transition: filter .15s, border-color .15s;
+  }
+  button:hover, .filebtn:hover { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #06101f; font-weight: 600; }
+  button.rec { background: #b3261e; border-color: #b3261e; color: #fff; font-weight: 600; }
+  button.rec.on { background: var(--panel2); border-color: var(--warn); color: var(--warn); }
+  .filebtn { position: relative; overflow: hidden; display: inline-block; }
+  .filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .examples { margin-top: 12px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .examples button { padding: 6px 10px; font-size: 13px; }
+  .result { display: grid; gap: 14px; }
+  .phone-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
+  .phone {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 34px; font-weight: 700;
+    letter-spacing: 1px; word-break: break-all;
+  }
+  .badge { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .badge.ok { color: var(--ok); border-color: rgba(61,220,151,.45); background: rgba(61,220,151,.08); }
+  .badge.warn { color: var(--warn); border-color: rgba(245,185,66,.45); background: rgba(245,185,66,.08); }
+  .badge.err { color: var(--err); border-color: rgba(255,107,107,.45); background: rgba(255,107,107,.08); }
+  .conf { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .conf .track { flex: 1; height: 8px; border-radius: 8px; background: var(--panel2); overflow: hidden; }
+  .conf .track > i { display: block; height: 100%; width: 0%; background: var(--ok); transition: width .25s; }
+  .details { font-size: 13px; color: var(--muted); display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; }
+  .details b { color: var(--text); font-weight: 500; }
+  .syllables { font-family: "Noto Sans Myanmar", "Padauk", sans-serif; font-size: 15px; color: var(--text); }
+  .msg { font-size: 14px; }
+  .msg.warn { color: var(--warn); } .msg.err { color: var(--err); } .msg.ok { color: var(--ok); }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); }
+  footer a { color: var(--accent); text-decoration: none; }
+  .hidden { display: none !important; }
+  @media (max-width: 520px) { .phone { font-size: 27px; } .details { grid-template-columns: 105px 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📞 Myanmar Phone Number ASR</h1>
+    <p><strong>မြန်မာလို ပြောထားတဲ့ ဖုန်းနံပါတ်ကို ဂဏန်းအဖြစ် ပြောင်းပေးတယ်</strong> · voice-to-digits for business · model runs in your browser (ONNX Runtime WASM)</p>
+    <div class="status">
+      <span id="dot" class="dot"></span>
+      <span id="statusText">Model ဖွင့်နေတယ်…</span>
+    </div>
+    <div class="bar"><i id="loadBar"></i></div>
+  </header>
+
+  <section class="card">
+    <div class="howto">
+      🎙️ <b>Record</b> နှိပ်ပြီး ဖုန်းနံပါတ်ကို မြန်မာလို ပြောပါ — ဥပမာ
+      <code>သု ည ကိုး တစ် နှစ် သုံး လေး ငါး ခြောက် ခု နှစ် ရှစ် ကိုး</code> (09xxxxxxxxx)။
+      ဒါမှမဟုတ် ဖိုင် (wav / mp3 / m4a / webm / flac / ogg) တင်ပါ။
+    </div>
+    <div class="controls" style="margin-top:14px">
+      <button id="recBtn" class="rec" disabled>🎙️ Record</button>
+      <label class="filebtn">📁 ဖိုင်တင်မယ် / Upload
+        <input id="fileInput" type="file" accept="audio/*" disabled>
+      </label>
+      <span id="timer" class="status" style="margin:0"></span>
+    </div>
+    <div class="examples">
+      နမူနာများ / Examples:
+      <button class="ex" data-src="examples/sample_1.wav" disabled>နမူနာ ၁</button>
+      <button class="ex" data-src="examples/sample_2.wav" disabled>နမူနာ ၂</button>
+      <button class="ex" data-src="examples/sample_3.wav" disabled>နမူနာ ၃</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultCard">
+    <div class="result">
+      <div class="phone-row">
+        <div class="phone" id="phone">—</div>
+        <div class="badge" id="badge">မစမ်းရသေးပါ</div>
+      </div>
+      <div class="conf">
+        <span>confidence</span>
+        <div class="track"><i id="confBar"></i></div>
+        <span id="confText">—</span>
+      </div>
+      <div class="msg" id="msg"></div>
+      <div class="details" id="details" style="display:none">
+        <span>ဖတ်ရရှိတဲ့ ဂဏန်း / raw digits</span><b id="dRaw">—</b>
+        <span>syllables</span><b id="dSyl" class="syllables">—</b>
+        <span>duration</span><b id="dDur">—</b>
+        <span>latency (inference)</span><b id="dLat">—</b>
+        <span>unknown tokens</span><b id="dUnk">—</b>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Demo only</b> — speech → digits; no payment/wallet functionality, no login, no data stored.
+    Everything runs in your browser: the audio you record or upload is <b>not sent to any server</b>
+    (the 28.5 MB ONNX model is downloaded once and cached by your browser).</p>
+    <p>
+      Model: <a href="https://huggingface.co/winhtike/myanmar-phone-number-asr">winhtike/myanmar-phone-number-asr</a> (Apache-2.0) ·
+      Dataset: <a href="https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts">winhtike/myanmar-phone-number-tts</a> ·
+      Code: <a href="https://github.com/kowinhtike/myanmar-phone-number-asr">kowinhtike/myanmar-phone-number-asr</a> (MIT) ·
+      Val 97.91% exact (382 clips)
+    </p>
+  </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

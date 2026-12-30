@@ -11,8 +11,9 @@ Fine-tuned from `freococo/myanmar_asr` for 09xxxxxxxxx (Myanmar mobile) numbers.
 [![Base model](https://img.shields.io/badge/base-freococo%2Fmyanmar__asr-orange.svg)](https://huggingface.co/freococo/myanmar_asr)
 [![HF Model](https://img.shields.io/badge/%F0%9F%A4%97%20model-myanmar--phone--number--asr-yellow.svg)](https://huggingface.co/winhtike/myanmar-phone-number-asr)
 [![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-myanmar--phone--number--tts-yellow.svg)](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts)
+[![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20space-live%20demo-orange.svg)](https://huggingface.co/spaces/winhtike/myanmar-phone-number-asr-demo)
 
-**Links:** [GitHub](https://github.com/kowinhtike/myanmar-phone-number-asr) · [🤗 Model](https://huggingface.co/winhtike/myanmar-phone-number-asr) · [🤗 Dataset](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts) · [Base model](https://huggingface.co/freococo/myanmar_asr)
+**Links:** [GitHub](https://github.com/kowinhtike/myanmar-phone-number-asr) · [🤗 Model](https://huggingface.co/winhtike/myanmar-phone-number-asr) · [🤗 Dataset](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts) · [🤗 Live demo (Space)](https://huggingface.co/spaces/winhtike/myanmar-phone-number-asr-demo) · [Base model](https://huggingface.co/freococo/myanmar_asr)
 
 > **မြန်မာလို အကျဉ်းချုပ်** — မြန်မာစီးပွားရေးလုပ်ငန်းတွေမှာ customer ဆီက ဖုန်းနံပါတ်ကို အသံနဲ့
 > လက်ခံရတဲ့အခါ (ဖုန်းနဲ့ မှာယူတာ၊ booking၊ delivery၊ customer record) သုံးဖို့ ASR model ပါ။
@@ -25,6 +26,8 @@ Fine-tuned from `freococo/myanmar_asr` for 09xxxxxxxxx (Myanmar mobile) numbers.
 ![myanmar-phone-number-asr — web demo](docs/demo.png)
 
 *Live demo (mic test): `09123456789` → **VALID**, confidence 98.7%, 4.92 s clip, 29.7 ms inference on M4 (MPS).*
+
+**▶️ Try it live in your browser (no install): [huggingface.co/spaces/winhtike/myanmar-phone-number-asr-demo](https://huggingface.co/spaces/winhtike/myanmar-phone-number-asr-demo)** — a static Space that runs the ONNX model on-device in your browser (WASM); audio never leaves your device.
 
 ---
 
@@ -125,6 +128,7 @@ myanmar-phone-number-asr/
 ├── predict.py                 # Phase 5 — CLI predictor + phone-number validator
 ├── export_onnx.py             # export best.pt -> 4 ONNX builds (fp32/int8 x features/raw-audio) + verification
 ├── predict_onnx.py            # standalone ONNX runtime (onnxruntime + numpy + soundfile, no torch)
+├── space/                     # static Hugging Face Space (in-browser ONNX demo: index.html, app.js, examples/)
 ├── web_app.py                 # local web server (stdlib http.server, 127.0.0.1:8765)
 ├── web/index.html             # mic / file demo UI (dark, Burmese labels)
 ├── docs/demo.png              # demo screenshot
@@ -216,6 +220,18 @@ python web_app.py --port 8765        # http://127.0.0.1:8765/
 
 The web UI is a **demo / testing tool only** — no auth, no rate limiting, uploads are written
 to `.cache/web_upload/`.
+
+### Live demo — Hugging Face Space (static, in-browser)
+
+**https://huggingface.co/spaces/winhtike/myanmar-phone-number-asr-demo** ·
+[direct app](https://winhtike-myanmar-phone-number-asr-demo.static.hf.space)
+
+A **static** Space (no server, no Gradio backend — free on Hugging Face): the browser downloads
+`audio.int8.onnx` (28.5 MB, cached) from the model repo, runs it with ONNX Runtime Web (WASM,
+single thread), and decodes with a JavaScript port of `predict_onnx.py` (same 21 allowed token
+ids, token table, `tokens_to_digits()` parser and `09xxxxxxxxx` validator). Recordings and
+uploads never leave the device. Source: `space/` (`index.html`, `app.js`, `examples/`).
+Measured: ~70–150 ms inference per clip in desktop Chromium; first load ~15–20 s (model download).
 
 ### ONNX runtime (no PyTorch)
 
