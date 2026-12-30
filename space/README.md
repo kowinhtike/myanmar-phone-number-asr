@@ -40,13 +40,17 @@ mic / file -> Web Audio API -> 16 kHz mono float32
 ```
 
 - Model: [`winhtike/myanmar-phone-number-asr`](https://huggingface.co/winhtike/myanmar-phone-number-asr)
-  (`onnx/myanmar_phone_asr_v3.audio.int8.onnx`, fine-tuned from `freococo/myanmar_asr`, Apache-2.0)
-  — 97.91% exact on the held-out validation split (374/382).
+  (`onnx/myanmar_phone_asr_v4.audio.int8.onnx`, fine-tuned from `freococo/myanmar_asr`, Apache-2.0)
+  — **v4**: 97.91% exact on the TTS validation split (374/382) and 98.5% exact / 99.5% valid on
+  200 self-recorded real-voice clips (held-out test 40: 95.0% exact, 100% valid; place-value
+  `ဆယ်/ရာ/ထောင်` readings 98.8% vs 61.2% for v3).
 - Browser runtime: ONNX Runtime Web 1.31.1 (WASM, single thread) from jsDelivr;
   `app.js` is a JS port of [`predict_onnx.py`](https://github.com/kowinhtike/myanmar-phone-number-asr/blob/main/predict_onnx.py)
   (same allowed token ids, token table, `tokens_to_digits()` parser and validator).
 - Dataset: [`winhtike/myanmar-phone-number-tts`](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts)
-  — 3,823 synthetic Burmese clips.
+  — 3,823 synthetic Burmese clips. v4 training additionally used 450 synthetic place-value clips
+  (`generate_tts_place.py`) and 136 real-voice clips recorded by the project author (local, not
+  published; 40 further real clips are held out for evaluation).
 - Code: [`kowinhtike/myanmar-phone-number-asr`](https://github.com/kowinhtike/myanmar-phone-number-asr) (MIT).
 
 ## Notes & limitations
@@ -54,7 +58,8 @@ mic / file -> Web Audio API -> 16 kHz mono float32
 - First visit downloads the 28.5 MB model once (progress bar shown); after that it
   is cached by the browser. Inference takes roughly 0.1–0.5 s per clip on a laptop
   (CPU, single-threaded WASM), longer on phones.
-- Synthetic-TTS training data; best with clear speech. Rare final-syllable
-  `ဆယ်`/`တစ်` ambiguity can flip the last digit.
+- Trained on synthetic TTS + one speaker's real recordings; best with clear speech. Rare
+  final-syllable `ဆယ်`/`တစ်` ambiguity can flip the last digit. Place-value forms
+  (`ကိုးဆယ်` 90 · `ရှစ်ရာ` 800 · `ကိုးထောင်` 9000) are supported.
 - Runs in current Chrome / Edge / Firefox / Safari. Microphone requires HTTPS
   (this Space is HTTPS).

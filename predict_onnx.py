@@ -26,7 +26,7 @@
 # Usage:
 #   python predict_onnx.py clip.wav
 #   python predict_onnx.py clip1.wav clip2.mp3 --json
-#   python predict_onnx.py clip.wav --model checkpoints/myanmar_phone_asr_v3.audio.int8.onnx
+#   python predict_onnx.py clip.wav --model checkpoints/myanmar_phone_asr_v4.audio.int8.onnx
 # ==============================================================================
 import argparse
 import json
@@ -40,16 +40,23 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 ONNX_DIR = ROOT / "checkpoints"
-FEATURES_ONNX = ONNX_DIR / "myanmar_phone_asr_v3.onnx"
-AUDIO_ONNX = ONNX_DIR / "myanmar_phone_asr_v3.audio.onnx"
-FEATURES_INT8_ONNX = ONNX_DIR / "myanmar_phone_asr_v3.int8.onnx"
-AUDIO_INT8_ONNX = ONNX_DIR / "myanmar_phone_asr_v3.audio.int8.onnx"
+# v4 (real-voice + place-value) is preferred; v3 (TTS-only) stays as a fallback
+FEATURES_ONNX = ONNX_DIR / "myanmar_phone_asr_v4.onnx"
+AUDIO_ONNX = ONNX_DIR / "myanmar_phone_asr_v4.audio.onnx"
+FEATURES_INT8_ONNX = ONNX_DIR / "myanmar_phone_asr_v4.int8.onnx"
+AUDIO_INT8_ONNX = ONNX_DIR / "myanmar_phone_asr_v4.audio.int8.onnx"
+_V3_FALLBACKS = [
+    ONNX_DIR / "myanmar_phone_asr_v3.audio.int8.onnx",
+    ONNX_DIR / "myanmar_phone_asr_v3.audio.onnx",
+    ONNX_DIR / "myanmar_phone_asr_v3.int8.onnx",
+    ONNX_DIR / "myanmar_phone_asr_v3.onnx",
+]
 DEFAULT_ONNX = FEATURES_ONNX
 
 
 def default_model_path() -> Path:
-    """Pick the most convenient local model: raw-audio int8 -> raw-audio fp32 -> features int8 -> features fp32."""
-    for p in (AUDIO_INT8_ONNX, AUDIO_ONNX, FEATURES_INT8_ONNX, FEATURES_ONNX):
+    """Pick the most convenient local model: v4 raw-audio int8 -> ... -> v3 fallback."""
+    for p in (AUDIO_INT8_ONNX, AUDIO_ONNX, FEATURES_INT8_ONNX, FEATURES_ONNX, *_V3_FALLBACKS):
         if p.exists():
             return p
     return FEATURES_ONNX

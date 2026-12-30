@@ -12,7 +12,7 @@
 "use strict";
 
 const MODEL_URL =
-  "https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/onnx/myanmar_phone_asr_v3.audio.int8.onnx";
+  "https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/onnx/myanmar_phone_asr_v4.audio.int8.onnx";
 const ORT_VERSION = "1.31.1";
 const SAMPLE_RATE = 16000;
 const MIN_SAMPLES = Math.round(0.3 * SAMPLE_RATE); // 4800

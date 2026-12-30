@@ -20,7 +20,9 @@ Fine-tuned from `freococo/myanmar_asr` for 09xxxxxxxxx (Myanmar mobile) numbers.
 > မြန်မာလူမျိုးတွေ ဖုန်းနံပါတ် (`09xxxxxxxxx`) ကို နေ့စဉ်ပြောသလို
 > (ဂဏန်းတစ်လုံးချင်း၊ `ခွင်`/`ခွန်`/`ဝ`/`နစ်` အသံထွက်မျိုးစုံ၊ `ငါးနှစ်လုံး`/`ကိုးသုံးခါ` ထပ်ပြောပုံ၊
 > `ကိုးငါးဆယ်`/`နှစ်ရာ`/`ကိုးထောင်` နေရာတန်ဖိုးပုံစံ) ပြောတာကို နားထောင်ပြီး ဂဏန်း ၁၁ လုံးအဖြစ်
-> ပြန်ထုတ်ပေးတဲ့ ASR model ပါ။ Base model ထက် exact accuracy **73.82% → 97.91%** တက်လာပါတယ်။
+> ပြန်ထုတ်ပေးတဲ့ ASR model ပါ။ Base model ထက် exact accuracy **73.82% → 97.91%** (TTS val) တက်လာပါတယ်။
+> နောက်ဆုံး **v4** မှာ လူအသံအစစ်နဲ့ ဆက်သင်ထားပြီး **real-voice 98.5% exact** (held-out test 40: 95.0%)၊
+> `ဆယ်/ရာ/ထောင်` အခေါ်အဝေါ် 98.8% (v3 က 61.2%) ရပါတယ်။
 > Local (Apple Silicon MPS / CPU) မှာ အလုပ်လုပ်ပြီး web demo UI (`http://127.0.0.1:8765/`) ပါပါတယ်။
 
 ![myanmar-phone-number-asr — web demo](docs/demo.png)
@@ -66,10 +68,12 @@ were spoken — ready to drop into any form, POS, CRM, booking sheet or order no
 
 ## Results
 
-Same validation set (382 clips: edge-tts 139 · nara-mini 143 · howard-0.6b 100), same
-constrained CTC decode (21 allowed token ids).
+### TTS validation (382 clips: edge-tts 139 · nara-mini 143 · howard-0.6b 100)
 
-| Metric | Base (zero-shot) | **Fine-tuned (v3)** | Gain |
+Same constrained CTC decode (21 allowed token ids). **v4** keeps the same TTS score as v3 and
+adds real-voice + place-value data.
+
+| Metric | Base (zero-shot) | **Fine-tuned (v3 / v4)** | Gain |
 |---|---|---|---|
 | **Exact phone match** | 73.82% | **97.91%** | **+24.09 pts** (errors 100 → 8, 12.5× fewer wrong numbers) |
 | Digit error rate (Levenshtein / digit) | 3.88% | **0.38%** | −3.50 pts (≈10× fewer digit errors) |
@@ -96,6 +100,27 @@ The 8 remaining errors are all from the Howard voice (syllable swallowed at utte
 or Howard TTS self-repetition), not from the edge/nara voices (both 100%).
 Decoding rules alone also lift the base model from 21.20% → 73.82% (+52.6 pts) before any
 fine-tuning — the constrained vocabulary is doing real work.
+
+### Real-voice evaluation (v4)
+
+200 clips self-recorded by one speaker (winhtike) across 7 reading styles (normal, slow, fast,
+repetition `လုံး/ခါ`, grouped 3/4 digits, place-value `ဆယ်/ရာ/ထောင်`), 16 kHz mono; 40 clips are
+strictly held out (`split=test`, never trained on, never used for checkpoint selection). Decoded
+with `onnx/myanmar_phone_asr_v4.audio.int8.onnx`:
+
+| Set | n | v3 exact | **v4 exact** | v4 valid | v4 SER |
+|---|---|---|---|---|---|
+| All recorded clips | 200 | 80.5% | **98.5%** | 99.5% | 0.4% |
+| Held-out test | 40 | 77.5% | **95.0%** | 100.0% | 0.5% |
+| Place-value `ဆယ်/ရာ/ထောင်` | 80 | 61.2% | **98.8%** | 100.0% | 0.1% |
+| Normal / slow / fast | 65 | 93.8% | **100.0%** | 100.0% | 0.0% |
+| Grouped 3 / 4 digits | 38 | 92.1% | **97.4%** | 100.0% | 0.2% |
+| Repetition `လုံး/ခါ` | 17 | 94.1% | **94.1%** | 94.1% | 3.2% |
+
+v3 failed place-value readings mostly by dropping the final `ဆယ်`/`ရာ`/`ထောင်` (21 of 31 misses)
+because the TTS dataset had zero place-value clips. v4 adds 450 synthetic place-value clips
+(`generate_tts_place.py`) + 136 real-voice clips × 4 oversample (`train_v4.py`, continuing from
+the v3 checkpoint); TTS place-value validation is 100% (45/45).
 
 ## Supported speech patterns
 
@@ -134,13 +159,16 @@ myanmar-phone-number-asr/
 ├── record_real_voices.py      # real-voice dataset recorder (localhost:8766, prompts + wav + CSV)
 ├── web/recorder.html          # recorder UI (one prompt at a time, Burmese spoken guide)
 ├── eval_real.py               # real-voice accuracy report on recorded clips (ONNX, no torch)
+├── generate_tts_place.py      # place-value TTS augmentation (edge-tts, 450 clips) for v4
+├── train_v4.py                # v4 training: v3 ckpt + real-voice (x4) + place-value TTS
 ├── docs/demo.png              # demo screenshot
 ├── MODEL_CARD.md              # Hugging Face model card
 ├── DATASET_CARD.md            # Hugging Face dataset card
 ├── NOTICE.md                  # third-party components & licenses
 ├── LICENSE                    # MIT (code); weights are Apache-2.0
 ├── requirements.txt
-└── data/tts_metadata.csv      # 3,823-clip dataset manifest (audio not committed)
+├── data/tts_metadata.csv      # 3,823-clip dataset manifest (audio not committed)
+└── data/tts_place_metadata.csv # 450-clip place-value TTS manifest (v4, audio not committed)
 ```
 
 Not in git (see `.gitignore`): `base_model/`, `models/`, `checkpoints/`, `data/tts_wavs/`,
@@ -162,15 +190,16 @@ pip install -r requirements.txt
 # 1) base model (freococo/myanmar_asr) -> base_model/  (~97 MB)
 python setup_base.py
 
-# 2) fine-tuned checkpoint -> checkpoints/best.pt  (~91 MB)
+# 2) fine-tuned checkpoint -> checkpoints/best_v4.pt  (~91 MB, v4 = real-voice + place-value)
 #    download from https://huggingface.co/winhtike/myanmar-phone-number-asr
 mkdir -p checkpoints
-curl -L -o checkpoints/best.pt \
-  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/best.pt
+curl -L -o checkpoints/best_v4.pt \
+  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/best_v4.pt
+#    (v3 TTS-only checkpoint is still available as best.pt)
 
 # 3) optional: ONNX builds -> checkpoints/  (see "ONNX runtime" below; recommended single file, 28.5 MB)
-curl -L -o checkpoints/myanmar_phone_asr_v3.audio.int8.onnx \
-  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/onnx/myanmar_phone_asr_v3.audio.int8.onnx
+curl -L -o checkpoints/myanmar_phone_asr_v4.audio.int8.onnx \
+  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/onnx/myanmar_phone_asr_v4.audio.int8.onnx
 ```
 
 ### Predict a single clip
@@ -238,23 +267,25 @@ Measured: ~70–150 ms inference per clip in desktop Chromium; first load ~15–
 
 ### ONNX runtime (no PyTorch)
 
-Four ONNX builds of the same v3 model (opset 17, dynamic time axis) are published in
-[🤗 `onnx/`](https://huggingface.co/winhtike/myanmar-phone-number-asr/tree/main/onnx). `predict_onnx.py`
+Four ONNX builds of the **v4** model (opset 17, dynamic time axis) are published in
+[🤗 `onnx/`](https://huggingface.co/winhtike/myanmar-phone-number-asr/tree/main/onnx) (the v3 builds
+are kept alongside). `predict_onnx.py`
 runs any of them with only `onnxruntime`, `numpy` and `soundfile` — no PyTorch, no torchaudio, no
 repo modules: the 21-token constrained CTC decoder and the Myanmar phone-number parser are inline in
 that single file, and the graph variant (raw audio vs features) is auto-detected from the input name.
 
 | File | Input | Size | Best for |
 |---|---|---|---|
-| `myanmar_phone_asr_v3.audio.int8.onnx` | raw audio `[1, samples]` | **28.5 MB** | mobile / edge — **recommended**: one file, no feature code |
-| `myanmar_phone_asr_v3.audio.onnx` | raw audio `[1, samples]` | 78.2 MB | mobile / edge when you want full fp32 precision |
-| `myanmar_phone_asr_v3.int8.onnx` | features `[1, time, 80]` | 27.8 MB | server / desktop with your own log-mel frontend |
-| `myanmar_phone_asr_v3.onnx` | features `[1, time, 80]` | 77.5 MB | reference fp32 graph |
+| `myanmar_phone_asr_v4.audio.int8.onnx` | raw audio `[1, samples]` | **28.5 MB** | mobile / edge — **recommended**: v4, one file, no feature code |
+| `myanmar_phone_asr_v4.audio.onnx` | raw audio `[1, samples]` | 78.2 MB | v4, when you want full fp32 precision |
+| `myanmar_phone_asr_v4.int8.onnx` | features `[1, time, 80]` | 27.8 MB | v4, server / desktop with your own log-mel frontend |
+| `myanmar_phone_asr_v4.onnx` | features `[1, time, 80]` | 77.5 MB | v4 reference fp32 graph |
+| `myanmar_phone_asr_v3*.onnx` | same four variants | same sizes | previous TTS-only model (kept for comparison) |
 
 ```bash
 # download the recommended single-file build
-curl -L -o checkpoints/myanmar_phone_asr_v3.audio.int8.onnx \
-  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/onnx/myanmar_phone_asr_v3.audio.int8.onnx
+curl -L -o checkpoints/myanmar_phone_asr_v4.audio.int8.onnx \
+  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/onnx/myanmar_phone_asr_v4.audio.int8.onnx
 pip install onnxruntime numpy soundfile        # the only requirements on the target device
 
 python predict_onnx.py clip.wav                # auto-picks the best model present in checkpoints/
@@ -265,7 +296,7 @@ python predict_onnx.py clip.wav --model path/to/any_of_the_four.onnx
 ```python
 from predict_onnx import OnnxPhonePredictor
 
-p = OnnxPhonePredictor()                       # or OnnxPhonePredictor("myanmar_phone_asr_v3.audio.int8.onnx")
+p = OnnxPhonePredictor()                       # or OnnxPhonePredictor("myanmar_phone_asr_v4.audio.int8.onnx")
 res = p.predict_file("clip.wav")
 if res["valid"]:
     print(res["phone"], res["confidence"])
@@ -372,6 +403,12 @@ The last `--test-count` prompts of each speaker are marked `split=test` and neve
 training, so `eval_real.py` reports honest real-voice accuracy (exact match, SER, per
 pattern) next to the TTS validation numbers. Real recordings are kept local, not published.
 
+**Collected so far:** 200 clips from one speaker (winhtike): batch 1 = 120 clips in 6 styles
+(normal / slow / fast / repeat / grouped3 / grouped4), batch 2 = 80 place-value clips
+(`အခေါ်အဝေါ် (ဆယ်/ရာ/ထောင်)`). 160 are used for training (136 fit + 24 dev) and 40 are held out
+for testing. v3 scored 80.5% exact on these 200 clips (place-value 61.2%); **v4 scores 98.5%
+(place-value 98.8%, held-out test 95.0%)**.
+
 ## Training
 
 The fine-tune freezes the frontend, Conformer blocks 0–7 and the attention decoder, and
@@ -388,16 +425,24 @@ python train.py --epochs 25
 
 # evaluate a checkpoint
 python train.py --eval-only checkpoints/best.pt
+
+# v4: continue from v3 with real-voice (x4) + place-value TTS — ~15 min on M4
+python generate_tts_place.py --num-clips 450 --workers 10     # place-value TTS clips
+python train_v4.py --epochs 25 --lr 5e-5 --init-from checkpoints/best.pt
+python eval_real.py --model checkpoints/myanmar_phone_asr_v4.audio.int8.onnx
 ```
 
-| Version | Training data | Val exact | SER | Best epoch |
+| Version | Training data | TTS val exact | Real-voice exact | Best epoch |
 |---|---|---|---|---|
-| v1 | 3,000 (with gTTS) | 98.00% (n=300) | 0.15% | 13 |
-| v2 | 2,423 (edge+nara) | 100.00% (n=242) | 0.00% | 8 |
-| **v3** | **3,823 (edge+nara+howard)** | **97.91% (n=382)** | **0.25%** | **14** |
+| v1 | 3,000 (with gTTS) | 98.00% (n=300) | — | 13 |
+| v2 | 2,423 (edge+nara) | 100.00% (n=242) | — | 8 |
+| v3 | 3,823 (edge+nara+howard) | 97.91% (n=382) | 80.5% (n=200) / test 77.5% | 14 |
+| **v4** | **v3 + 450 place-value TTS + 136 real ×4** | **97.91% (n=382)** | **98.5% (n=200) / test 95.0%** | **1** |
 
 v3's validation set is larger and harder (includes Howard's natural voice and repeat-pattern
-clips), so it is the fair benchmark; v2's 100% was on an easier edge/nara-only split.
+clips), so it is the fair TTS benchmark; v2's 100% was on an easier edge/nara-only split. v4
+selects its checkpoint by combined exact match on TTS val (382) + TTS place val (45) + real dev
+(24); the 40 real test clips are never trained on or used for selection.
 
 ## Limitations
 
@@ -409,8 +454,9 @@ clips), so it is the fair benchmark; v2's 100% was on an easier edge/nara-only s
   decision and is not implemented.
 - **Formal linking forms** (`ဆယ့်` / `ရာ့` / `ထောင့်`, e.g. `ကိုးရာ့ငါးဆယ်`) are not
   handled — only the colloquial suffix rule.
-- **All training audio is synthetic TTS.** No real human voices (Phase 3) were recorded;
-  accent/dialect robustness is unknown. The Howard voice is the closest to natural (92%).
+- **Real-voice data is from a single speaker** (the project author; 136 clips, oversampled ×4 in
+  v4). Other accents, dialects, genders and noisy environments are still unverified; the TTS
+  validation set is unchanged (97.91%, remaining errors are all the Howard voice at 92%).
 - **Vocabulary gaps:** `နံပါတ်`, `အစ်ကို`, `ခင်ဗျာ`, `သုည` are not single tokens in the base
   vocab; English "zero" is not supported.
 - One real microphone clip flips between `…140` and `…141` because of a final-syllable

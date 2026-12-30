@@ -1,0 +1,451 @@
+id,wav,phone,syllables,engine,voice,tts_rate,speed,snr_db,duration_s
+place_00000,data/tts_place_wavs/place_00000.wav,09819000498,သု ည ကိုး ရှစ် တစ် ကိုး ထောင် လေး ကိုး ရှစ်,edge,my-MM-ThihaNeural,10,0.863,24.1,3.129
+place_00001,data/tts_place_wavs/place_00001.wav,09322400500,သု ည ကိုး သုံး နှစ် နှစ် လေး ရာ ငါး ရာ,edge,my-MM-NilarNeural,30,0.968,33.6,2.694
+place_00002,data/tts_place_wavs/place_00002.wav,09203371639,သု ည ကိုး နှစ် ဆယ် သုံး သုံး ခု နှစ် တစ် ခြောက် သုံး ကိုး,edge,my-MM-ThihaNeural,-5,0.899,22.8,4.395
+place_00003,data/tts_place_wavs/place_00003.wav,09413448055,သု ည ကိုး လေး တစ် သုံး လေး လေး ရှစ် ဆယ် ငါး ငါး,edge,my-MM-NilarNeural,-5,1.317,25.8,3.112
+place_00004,data/tts_place_wavs/place_00004.wav,09779006608,သု ည ကိုး ခု နှစ် ခွန် ကိုး ရာ ခြောက် ခြောက် သု ည ရှစ်,edge,my-MM-NilarNeural,10,1.029,26.0,3.724
+place_00005,data/tts_place_wavs/place_00005.wav,09816522099,သု ည ကိုး ရှစ် တစ် ခြောက် ငါး နှစ် နှစ် ဆယ် ကိုး ကိုး,edge,my-MM-NilarNeural,-10,0.96,34.1,4.041
+place_00006,data/tts_place_wavs/place_00006.wav,09685600351,သု ည ကိုး ခြောက် ရှစ် ငါး ခြောက် ရာ သုံး ငါး တစ်,edge,my-MM-NilarNeural,10,1.015,34.3,3.184
+place_00007,data/tts_place_wavs/place_00007.wav,09868850010,သု ည ကိုး ရှစ် ခြောက် ရှစ် ရှစ် ငါး ရာ တစ် သု ည,edge,my-MM-NilarNeural,0,0.898,31.6,4.266
+place_00008,data/tts_place_wavs/place_00008.wav,09809009920,သု ည ကိုး ရှစ် ဆယ် ကိုး ရာ ကိုး ကိုး နှစ် ဆယ်,edge,my-MM-NilarNeural,-10,0.967,25.3,4.185
+place_00009,data/tts_place_wavs/place_00009.wav,09702600480,သု ည ကိုး ခု နှစ် ဆယ် နှစ် ခြောက် ရာ လေး ရှစ် ဆယ်,edge,my-MM-NilarNeural,0,1.123,30.3,3.287
+place_00010,data/tts_place_wavs/place_00010.wav,09003900609,သု ည ကိုး သု ည သု ည သုံး ကိုး ရာ ခြောက် သု ည ကိုး,edge,my-MM-NilarNeural,5,0.952,28.6,4.629
+place_00011,data/tts_place_wavs/place_00011.wav,09307530040,သု ည ကိုး သုံး ဆယ် ခွင် ငါး သုံး ရာ လေး ဆယ်,edge,my-MM-NilarNeural,-10,0.915,22.7,4.527
+place_00012,data/tts_place_wavs/place_00012.wav,09467792000,သု ည ကိုး လေး ခြောက် ခု နှစ် ခု နှစ် ကိုး နှစ် ထောင်,edge,my-MM-ThihaNeural,10,1.117,31.5,2.895
+place_00013,data/tts_place_wavs/place_00013.wav,09459088088,သု ည ကိုး လေး ငါး ကိုး ဆယ် ရှစ် ရှစ် သု ည ရှစ် ရှစ်,edge,my-MM-NilarNeural,-5,0.997,23.4,4.325
+place_00014,data/tts_place_wavs/place_00014.wav,09237379005,သု ည ကိုး နှစ် သုံး ခု နှစ် သုံး ခု နှစ် ကိုး ရာ ငါး,edge,my-MM-NilarNeural,20,0.924,31.9,3.574
+place_00015,data/tts_place_wavs/place_00015.wav,09550429202,သု ည ကိုး ငါး ငါး ဆယ် လေး နှစ် ကိုး နှစ် သု ည နှစ်,edge,my-MM-NilarNeural,15,1.303,26.0,2.667
+place_00016,data/tts_place_wavs/place_00016.wav,09100378533,သု ည ကိုး တစ် ရာ သုံး ခု နှစ် ရှစ် ငါး သုံး သုံး,edge,my-MM-ThihaNeural,35,1.141,20.0,2.225
+place_00017,data/tts_place_wavs/place_00017.wav,09541644900,သု ည ကိုး ငါး လေး တစ် ခြောက် လေး လေး ကိုး ရာ,edge,my-MM-ThihaNeural,20,1.061,33.4,2.528
+place_00018,data/tts_place_wavs/place_00018.wav,09501330080,သု ည ကိုး ငါး ဆယ် တစ် သုံး သုံး ရာ ရှစ် သု ည,edge,my-MM-ThihaNeural,-5,1.225,26.2,2.913
+place_00019,data/tts_place_wavs/place_00019.wav,09701872003,သု ည ကိုး ခု နှစ် သု ည တစ် ရှစ် ခွင် နှစ် ရာ သုံး,edge,my-MM-ThihaNeural,35,1.235,33.2,2.055
+place_00020,data/tts_place_wavs/place_00020.wav,09992003360,သု ည ကိုး ကိုး ကိုး နှစ် ရာ သုံး သုံး ခြောက် သု ည,edge,my-MM-ThihaNeural,35,1.118,31.6,2.421
+place_00021,data/tts_place_wavs/place_00021.wav,09320007002,သု ည ကိုး သုံး နှစ် ထောင် ခု နှစ် ရာ နှစ်,edge,my-MM-NilarNeural,30,0.874,26.2,2.707
+place_00022,data/tts_place_wavs/place_00022.wav,09875011200,သု ည ကိုး ရှစ် ခွင် ငါး ဆယ် တစ် တစ် နှစ် သု ည သု ည,edge,my-MM-NilarNeural,25,1.086,26.9,3.067
+place_00023,data/tts_place_wavs/place_00023.wav,09810570038,သု ည ကိုး ရှစ် တစ် သု ည ငါး ခု နှစ် ရာ သုံး ရှစ်,edge,my-MM-NilarNeural,0,1.227,21.3,3.185
+place_00024,data/tts_place_wavs/place_00024.wav,09400054743,သု ည ကိုး လေး ထောင် ငါး လေး ခွန် လေး သုံး,edge,my-MM-ThihaNeural,25,1.344,28.0,1.873
+place_00025,data/tts_place_wavs/place_00025.wav,09100380552,သု ည ကိုး တစ် ရာ သုံး ရှစ် ဆယ် ငါး ငါး နှစ်,edge,my-MM-ThihaNeural,-5,0.861,26.5,4.056
+place_00026,data/tts_place_wavs/place_00026.wav,09890080083,သု ည ကိုး ရှစ် ကိုး ရာ ရှစ် ရာ ရှစ် သုံး,edge,my-MM-NilarNeural,30,1.032,30.5,2.597
+place_00027,data/tts_place_wavs/place_00027.wav,09500641650,သု ည ကိုး ငါး ရာ ခြောက် လေး တစ် ခြောက် ငါး ဆယ်,edge,my-MM-NilarNeural,5,1.314,28.2,2.586
+place_00028,data/tts_place_wavs/place_00028.wav,09500587499,သု ည ကိုး ငါး ရာ ငါး ရှစ် ခု နှစ် လေး ကိုး ကိုး,edge,my-MM-NilarNeural,30,1.323,32.0,2.357
+place_00029,data/tts_place_wavs/place_00029.wav,09841000465,သု ည ကိုး ရှစ် လေး တစ် ထောင် လေး ခြောက် ငါး,edge,my-MM-NilarNeural,5,1.286,30.2,2.479
+place_00030,data/tts_place_wavs/place_00030.wav,09769370056,သု ည ကိုး ခု နှစ် ခြောက် ကိုး သုံး ခု နှစ် ရာ ငါး ခြောက်,edge,my-MM-NilarNeural,5,0.89,31.0,4.17
+place_00031,data/tts_place_wavs/place_00031.wav,09882441807,သု ည ကိုး ရှစ် ရှစ် နှစ် လေး လေး တစ် ရှစ် ဆယ် ခု နှစ်,edge,my-MM-NilarNeural,-5,0.875,34.4,4.512
+place_00032,data/tts_place_wavs/place_00032.wav,09307550008,သု ည ကိုး သုံး ဆယ် ခု နှစ် ငါး ငါး ထောင် ရှစ်,edge,my-MM-ThihaNeural,20,1.259,31.4,2.188
+place_00033,data/tts_place_wavs/place_00033.wav,09718300441,သု ည ကိုး ခု နှစ် တစ် ရှစ် သုံး ရာ လေး လေး တစ်,edge,my-MM-ThihaNeural,15,0.95,21.7,2.592
+place_00034,data/tts_place_wavs/place_00034.wav,09970143007,သု ည ကိုး ကိုး ခု နှစ် ဆယ် တစ် လေး သုံး ရာ ခု နှစ်,edge,my-MM-ThihaNeural,-5,1.179,34.8,3.151
+place_00035,data/tts_place_wavs/place_00035.wav,09443800454,သု ည ကိုး လေး လေး သုံး ရှစ် ရာ လေး ငါး လေး,edge,my-MM-ThihaNeural,25,0.872,21.8,3.069
+place_00036,data/tts_place_wavs/place_00036.wav,09673938000,သု ည ကိုး ခြောက် ခု နှစ် သုံး ကိုး သုံး ရှစ် ထောင်,edge,my-MM-NilarNeural,15,0.954,24.3,3.363
+place_00037,data/tts_place_wavs/place_00037.wav,09989601350,သု ည ကိုး ကိုး ရှစ် ကိုး ခြောက် ဆယ် တစ် သုံး ငါး သု ည,edge,my-MM-NilarNeural,35,1.118,27.5,2.699
+place_00038,data/tts_place_wavs/place_00038.wav,09688083886,သု ည ကိုး ခြောက် ရှစ် ရှစ် ဆယ် ရှစ် သုံး ရှစ် ရှစ် ခြောက်,edge,my-MM-ThihaNeural,-10,1.29,22.9,2.969
+place_00039,data/tts_place_wavs/place_00039.wav,09427950374,သု ည ကိုး လေး နှစ် ခွင် ကိုး ငါး ဆယ် သုံး ခု နှစ် လေး,edge,my-MM-NilarNeural,5,1.197,28.5,3.362
+place_00040,data/tts_place_wavs/place_00040.wav,09610007000,သု ည ကိုး ခြောက် တစ် ထောင် ခု နှစ် ထောင်,edge,my-MM-ThihaNeural,10,0.891,34.8,2.898
+place_00041,data/tts_place_wavs/place_00041.wav,09680180683,သု ည ကိုး ခြောက် ရှစ် ဆယ် တစ် ရှစ် ဆယ် ခြောက် ရှစ် သုံး,edge,my-MM-ThihaNeural,35,0.851,30.8,2.951
+place_00042,data/tts_place_wavs/place_00042.wav,09460083302,သု ည ကိုး လေး ခြောက် ရာ ရှစ် သုံး သုံး ဆယ် နှစ်,edge,my-MM-NilarNeural,10,0.854,22.6,3.697
+place_00043,data/tts_place_wavs/place_00043.wav,09450049061,သု ည ကိုး လေး ငါး ရာ လေး ကိုး ဆယ် ခြောက် တစ်,edge,my-MM-ThihaNeural,15,1.081,32.7,2.547
+place_00044,data/tts_place_wavs/place_00044.wav,09139933708,သု ည ကိုး တစ် သုံး ကိုး ကိုး သုံး သုံး ခု နှစ် ဆယ် ရှစ်,edge,my-MM-NilarNeural,-10,1.151,20.8,3.977
+place_00045,data/tts_place_wavs/place_00045.wav,09400620006,သု ည ကိုး လေး ရာ ခြောက် နှစ် ထောင် ခြောက်,edge,my-MM-NilarNeural,-10,1.301,22.4,2.581
+place_00046,data/tts_place_wavs/place_00046.wav,09150060069,သု ည ကိုး တစ် ငါး ရာ ခြောက် ရာ ခြောက် ကိုး,edge,my-MM-NilarNeural,0,1.238,26.9,2.809
+place_00047,data/tts_place_wavs/place_00047.wav,09645000512,သု ည ကိုး ခြောက် လေး ငါး ထောင် ငါး တစ် နှစ်,edge,my-MM-NilarNeural,15,1.067,34.8,2.467
+place_00048,data/tts_place_wavs/place_00048.wav,09916005107,သု ည ကိုး ကိုး တစ် ခြောက် ရာ ငါး တစ် သု ည ခု နှစ်,edge,my-MM-NilarNeural,-10,1.012,20.1,4.142
+place_00049,data/tts_place_wavs/place_00049.wav,09120240050,သု ည ကိုး တစ် နှစ် ဆယ် နှစ် လေး ရာ ငါး သု ည,edge,my-MM-ThihaNeural,30,1.168,29.7,2.237
+place_00050,data/tts_place_wavs/place_00050.wav,09900032380,သု ည ကိုး ကိုး ထောင် သုံး နှစ် သုံး ရှစ် ဆယ်,edge,my-MM-NilarNeural,30,0.983,25.6,2.702
+place_00051,data/tts_place_wavs/place_00051.wav,09693000919,သု ည ကိုး ခြောက် ကိုး သုံး ထောင် ကိုး တစ် ကိုး,edge,my-MM-ThihaNeural,30,1.113,20.2,2.044
+place_00052,data/tts_place_wavs/place_00052.wav,09702248000,သု ည ကိုး ခွင် သု ည နှစ် နှစ် လေး ရှစ် ထောင်,edge,my-MM-ThihaNeural,-10,1.02,28.4,3.475
+place_00053,data/tts_place_wavs/place_00053.wav,09319607600,သု ည ကိုး သုံး တစ် ကိုး ခြောက် ဆယ် ခု နှစ် ခြောက် ရာ,edge,my-MM-NilarNeural,-5,1.315,25.7,2.991
+place_00054,data/tts_place_wavs/place_00054.wav,09500528000,သု ည ကိုး ငါး ရာ ငါး နှစ် ရှစ် ထောင်,edge,my-MM-NilarNeural,0,1.156,22.2,2.717
+place_00055,data/tts_place_wavs/place_00055.wav,09509502412,သု ည ကိုး ငါး သု ည ကိုး ငါး ဆယ် နှစ် လေး တစ် နှစ်,edge,my-MM-ThihaNeural,15,1.062,25.1,3.18
+place_00056,data/tts_place_wavs/place_00056.wav,09155068600,သု ည ကိုး တစ် ငါး ငါး ဆယ် ခြောက် ရှစ် ခြောက် ရာ,edge,my-MM-ThihaNeural,-10,0.949,27.3,3.961
+place_00057,data/tts_place_wavs/place_00057.wav,09200137526,သု ည ကိုး နှစ် ရာ တစ် သုံး ခု နှစ် ငါး နှစ် ခြောက်,edge,my-MM-NilarNeural,-10,1.203,32.9,3.307
+place_00058,data/tts_place_wavs/place_00058.wav,09870004600,သု ည ကိုး ရှစ် ခု နှစ် ထောင် လေး ခြောက် ရာ,edge,my-MM-ThihaNeural,20,0.852,23.8,2.943
+place_00059,data/tts_place_wavs/place_00059.wav,09700068597,သု ည ကိုး ခု နှစ် ထောင် ခြောက် ရှစ် ငါး ကိုး ခု နှစ်,edge,my-MM-ThihaNeural,15,0.894,32.0,3.4
+place_00060,data/tts_place_wavs/place_00060.wav,09943241002,သု ည ကိုး ကိုး လေး သုံး နှစ် လေး တစ် ရာ နှစ်,edge,my-MM-ThihaNeural,-5,1.114,29.8,2.859
+place_00061,data/tts_place_wavs/place_00061.wav,09780009609,သု ည ကိုး ခု နှစ် ရှစ် ထောင် ကိုး ခြောက် ဆယ် ကိုး,edge,my-MM-ThihaNeural,-10,1.059,27.6,3.301
+place_00062,data/tts_place_wavs/place_00062.wav,09780048007,သု ည ကိုး ခု နစ် ရှစ် ရာ လေး ရှစ် ရာ ခု နှစ်,edge,my-MM-ThihaNeural,-10,1.2,31.6,3.157
+place_00063,data/tts_place_wavs/place_00063.wav,09498097884,သု ည ကိုး လေး ကိုး ရှစ် ဆယ် ကိုး ခု နှစ် ရှစ် ရှစ် လေး,edge,my-MM-ThihaNeural,-5,1.279,28.6,3.134
+place_00064,data/tts_place_wavs/place_00064.wav,09719820066,သု ည ကိုး ခု နှစ် တစ် ကိုး ရှစ် နှစ် ရာ ခြောက် ခြောက်,edge,my-MM-NilarNeural,5,1.348,28.9,2.47
+place_00065,data/tts_place_wavs/place_00065.wav,09238482420,သု ည ကိုး နှစ် သုံး ရှစ် လေး ရှစ် နှစ် လေး နှစ် ဆယ်,edge,my-MM-NilarNeural,20,1.146,33.8,2.845
+place_00066,data/tts_place_wavs/place_00066.wav,09290096066,သု ည ကိုး နှစ် ကိုး ရာ ကိုး ခြောက် ဆယ် ခြောက် ခြောက်,edge,my-MM-ThihaNeural,30,1.192,34.8,2.172
+place_00067,data/tts_place_wavs/place_00067.wav,09368218920,သု ည ကိုး သုံး ခြောက် ရှစ် နှစ် တစ် ရှစ် ကိုး နှစ် ဆယ်,edge,my-MM-NilarNeural,30,1.271,20.1,2.202
+place_00068,data/tts_place_wavs/place_00068.wav,09982846000,သု ည ကိုး ကိုး ရှစ် နှစ် ရှစ် လေး ခြောက် ထောင်,edge,my-MM-ThihaNeural,20,1.085,29.2,2.582
+place_00069,data/tts_place_wavs/place_00069.wav,09266790660,သု ည ကိုး နှစ် ခြောက် ခြောက် ခု နှစ် ကိုး သု ည ခြောက် ခြောက် ဆယ်,edge,my-MM-ThihaNeural,10,1.3,24.2,2.766
+place_00070,data/tts_place_wavs/place_00070.wav,09900029024,သု ည ကိုး ကိုး ထောင် နှစ် ကိုး ဆယ် နှစ် လေး,edge,my-MM-NilarNeural,20,1.199,32.0,2.3
+place_00071,data/tts_place_wavs/place_00071.wav,09601129002,သု ည ကိုး ခြောက် ဆယ် တစ် တစ် နှစ် ကိုး ရာ နှစ်,edge,my-MM-NilarNeural,15,1.279,28.3,2.139
+place_00072,data/tts_place_wavs/place_00072.wav,09300545740,သု ည ကိုး သုံး ရာ ငါး လေး ငါး ခု နှစ် လေး သု ည,edge,my-MM-NilarNeural,30,1.333,29.5,2.395
+place_00073,data/tts_place_wavs/place_00073.wav,09429002602,သု ည ကိုး လေး နှစ် ကိုး ရာ နှစ် ခြောက် ဆယ် နှစ်,edge,my-MM-NilarNeural,20,1.347,32.8,2.065
+place_00074,data/tts_place_wavs/place_00074.wav,09086400300,သု ည ကိုး သု ည ရှစ် ခြောက် လေး ရာ သုံး ရာ,edge,my-MM-ThihaNeural,15,0.949,23.3,2.873
+place_00075,data/tts_place_wavs/place_00075.wav,09840083538,သု ည ကိုး ရှစ် လေး ရာ ရှစ် သုံး ငါး သုံး ရှစ်,edge,my-MM-NilarNeural,15,1.149,30.5,2.793
+place_00076,data/tts_place_wavs/place_00076.wav,09640006300,သု ည ကိုး ခြောက် လေး ထောင် ခြောက် သုံး ရာ,edge,my-MM-NilarNeural,25,1.158,25.6,2.211
+place_00077,data/tts_place_wavs/place_00077.wav,09757205283,သု ည ကိုး ခု နှစ် ငါး ခွင် နှစ် ဆယ် ငါး နှစ် ရှစ် သုံး,edge,my-MM-ThihaNeural,35,1.081,20.7,2.635
+place_00078,data/tts_place_wavs/place_00078.wav,09203800062,သု ည ကိုး နှစ် ဆယ် သုံး ရှစ် ထောင် ခြောက် နှစ်,edge,my-MM-NilarNeural,35,1.186,29.5,2.041
+place_00079,data/tts_place_wavs/place_00079.wav,09542803403,သု ည ကိုး ငါး လေး နှစ် ရှစ် ဆယ် သုံး လေး ဆယ် သုံး,edge,my-MM-NilarNeural,10,1.266,33.5,2.685
+place_00080,data/tts_place_wavs/place_00080.wav,09708704800,သု ည ကိုး ခု နှစ် သု ည ရှစ် ခု နှစ် ဆယ် လေး ရှစ် ရာ,edge,my-MM-NilarNeural,-5,0.868,32.0,5.104
+place_00081,data/tts_place_wavs/place_00081.wav,09900289977,သု ည ကိုး ကိုး ရာ နှစ် ရှစ် ကိုး ကိုး ခု နှစ် ခု နှစ်,edge,my-MM-NilarNeural,10,1.261,20.9,2.849
+place_00082,data/tts_place_wavs/place_00082.wav,09315414000,သု ည ကိုး သုံး တစ် ငါး လေး တစ် လေး ထောင်,edge,my-MM-NilarNeural,25,1.334,27.4,1.905
+place_00083,data/tts_place_wavs/place_00083.wav,09702500448,သု ည ကိုး ခု နှစ် ဆယ် နှစ် ငါး ရာ လေး လေး ရှစ်,edge,my-MM-ThihaNeural,35,1.167,23.6,2.093
+place_00084,data/tts_place_wavs/place_00084.wav,09666170003,သု ည ကိုး ခြောက် ခြောက် ခြောက် တစ် ခု နှစ် ထောင် သုံး,edge,my-MM-ThihaNeural,25,1.154,28.4,2.22
+place_00085,data/tts_place_wavs/place_00085.wav,09043521309,သု ည ကိုး သု ည လေး သုံး ငါး နှစ် တစ် သုံး ဆယ် ကိုး,edge,my-MM-ThihaNeural,25,1.231,27.1,2.471
+place_00086,data/tts_place_wavs/place_00086.wav,09315073802,သု ည ကိုး သုံး တစ် ငါး သု ည ခု နှစ် သုံး ရှစ် ဆယ် နှစ်,edge,my-MM-NilarNeural,35,1.128,28.3,2.72
+place_00087,data/tts_place_wavs/place_00087.wav,09100370440,သု ည ကိုး တစ် ရာ သုံး ခု နှစ် ဆယ် လေး လေး ဆယ်,edge,my-MM-ThihaNeural,30,0.947,22.7,2.703
+place_00088,data/tts_place_wavs/place_00088.wav,09039009108,သု ည ကိုး သု ည သုံး ကိုး ရာ ကိုး တစ် သု ည ရှစ်,edge,my-MM-ThihaNeural,0,0.883,32.6,3.957
+place_00089,data/tts_place_wavs/place_00089.wav,09470074326,သု ည ကိုး လေး ခု နှစ် ရာ ခု နှစ် လေး သုံး နှစ် ခြောက်,edge,my-MM-NilarNeural,-5,0.971,32.3,4.194
+place_00090,data/tts_place_wavs/place_00090.wav,09200080009,သု ည ကိုး နှစ် ထောင် ရှစ် ထောင် ကိုး,edge,my-MM-ThihaNeural,-5,1.331,26.7,2.125
+place_00091,data/tts_place_wavs/place_00091.wav,09220087700,သု ည ကိုး နှစ် နှစ် ရာ ရှစ် ခု နှစ် ခု နှစ် ရာ,edge,my-MM-ThihaNeural,10,1.249,20.2,2.418
+place_00092,data/tts_place_wavs/place_00092.wav,09600078740,သု ည ကိုး ခြောက် ထောင် ခွင် ရှစ် ခု နှစ် လေး ဆယ်,edge,my-MM-NilarNeural,30,1.093,25.9,2.496
+place_00093,data/tts_place_wavs/place_00093.wav,09695300048,သု ည ကိုး ခြောက် ကိုး ငါး သုံး ထောင် လေး ရှစ်,edge,my-MM-NilarNeural,15,1.106,20.4,2.662
+place_00094,data/tts_place_wavs/place_00094.wav,09520004000,သု ည ကိုး ငါး နှစ် ထောင် လေး ထောင်,edge,my-MM-ThihaNeural,35,1.232,33.3,1.653
+place_00095,data/tts_place_wavs/place_00095.wav,09870420120,သု ည ကိုး ရှစ် ခု နှစ် ဆယ် လေး နှစ် ဆယ် တစ် နှစ် ဆယ်,edge,my-MM-NilarNeural,10,1.092,30.6,3.313
+place_00096,data/tts_place_wavs/place_00096.wav,09985800036,သု ည ကိုး ကိုး ရှစ် ငါး ရှစ် ထောင် သုံး ခြောက်,edge,my-MM-ThihaNeural,-10,1.26,22.2,3.081
+place_00097,data/tts_place_wavs/place_00097.wav,09715002744,သု ည ကိုး ခု နှစ် တစ် ငါး ရာ နှစ် ခု နှစ် လေး လေး,edge,my-MM-ThihaNeural,30,1.035,25.3,2.544
+place_00098,data/tts_place_wavs/place_00098.wav,09773466025,သု ည ကိုး ခု နစ် ခု နှစ် သုံး လေး ခြောက် ခြောက် ဆယ် နှစ် ငါး,edge,my-MM-ThihaNeural,15,0.873,33.2,3.643
+place_00099,data/tts_place_wavs/place_00099.wav,09700060007,သု ည ကိုး ခု နှစ် ထောင် ခြောက် ထောင် ခု နှစ်,edge,my-MM-NilarNeural,30,0.851,29.7,2.778
+place_00100,data/tts_place_wavs/place_00100.wav,09900053003,သု ည ကိုး ကိုး ထောင် ငါး သုံး ရာ သုံး,edge,my-MM-NilarNeural,15,1.169,33.3,2.4
+place_00101,data/tts_place_wavs/place_00101.wav,09308004400,သု ည ကိုး သုံး ဆယ် ရှစ် ရာ လေး လေး ရာ,edge,my-MM-ThihaNeural,10,1.23,24.8,2.277
+place_00102,data/tts_place_wavs/place_00102.wav,09521286073,သု ည ကိုး ငါး နှစ် တစ် နှစ် ရှစ် ခြောက် ဆယ် ခွင် သုံး,edge,my-MM-NilarNeural,35,1.341,21.0,2.041
+place_00103,data/tts_place_wavs/place_00103.wav,09291969202,သု ည ကိုး နှစ် ကိုး တစ် ကိုး ခြောက် ကိုး နှစ် ဆယ် နှစ်,edge,my-MM-ThihaNeural,10,1.28,27.2,2.641
+place_00104,data/tts_place_wavs/place_00104.wav,09505820420,သု ည ကိုး ငါး သု ည ငါး ရှစ် နှစ် ဆယ် လေး နှစ် ဆယ်,edge,my-MM-ThihaNeural,-5,1.175,34.2,3.57
+place_00105,data/tts_place_wavs/place_00105.wav,09096008801,သု ည ကိုး သု ည ကိုး ခြောက် ရာ ရှစ် ရှစ် ဆယ် တစ်,edge,my-MM-ThihaNeural,25,1.167,28.3,2.215
+place_00106,data/tts_place_wavs/place_00106.wav,09490006262,သု ည ကိုး လေး ကိုး ထောင် ခြောက် နှစ် ခြောက် နှစ်,edge,my-MM-NilarNeural,5,1.256,34.3,2.441
+place_00107,data/tts_place_wavs/place_00107.wav,09206056000,သု ည ကိုး နှစ် ဆယ် ခြောက် ဆယ် ငါး ခြောက် ထောင်,edge,my-MM-NilarNeural,-5,1.108,30.0,3.264
+place_00108,data/tts_place_wavs/place_00108.wav,09029000300,သု ည ကိုး သု ည နှစ် ကိုး ထောင် သုံး ရာ,edge,my-MM-ThihaNeural,10,0.91,29.9,2.969
+place_00109,data/tts_place_wavs/place_00109.wav,09625214066,သု ည ကိုး ခြောက် နှစ် ငါး နှစ် တစ် လေး ဆယ် ခြောက် ခြောက်,edge,my-MM-ThihaNeural,0,1.226,20.7,2.639
+place_00110,data/tts_place_wavs/place_00110.wav,09601029942,သု ည ကိုး ခြောက် ဆယ် တစ် သု ည နှစ် ကိုး ကိုး လေး နှစ်,edge,my-MM-NilarNeural,-5,1.188,23.0,3.308
+place_00111,data/tts_place_wavs/place_00111.wav,09560006815,သု ည ကိုး ငါး ခြောက် ထောင် ခြောက် ရှစ် တစ် ငါး,edge,my-MM-ThihaNeural,0,1.282,29.7,2.543
+place_00112,data/tts_place_wavs/place_00112.wav,09100650701,သု ည ကိုး တစ် ရာ ခြောက် ငါး ဆယ် ခု နှစ် သု ည တစ်,edge,my-MM-NilarNeural,35,1.16,32.6,2.459
+place_00113,data/tts_place_wavs/place_00113.wav,09100407208,သု ည ကိုး တစ် ရာ လေး ဆယ် ခွင် နှစ် သု ည ရှစ်,edge,my-MM-NilarNeural,-10,0.957,32.9,4.254
+place_00114,data/tts_place_wavs/place_00114.wav,09309405273,သု ည ကိုး သုံး ဆယ် ကိုး လေး ဆယ် ငါး နှစ် ခု နှစ် သုံး,edge,my-MM-ThihaNeural,5,1.19,20.6,2.979
+place_00115,data/tts_place_wavs/place_00115.wav,09448025201,သု ည ကိုး လေး လေး ရှစ် သု ည နှစ် ငါး နှစ် ဆယ် တစ်,edge,my-MM-ThihaNeural,20,0.903,20.2,3.339
+place_00116,data/tts_place_wavs/place_00116.wav,09006982503,သု ည ကိုး သု ည သု ည ခြောက် ကိုး ရှစ် နှစ် ငါး ဆယ် သုံး,edge,my-MM-ThihaNeural,20,1.102,23.8,3.107
+place_00117,data/tts_place_wavs/place_00117.wav,09708046001,သု ည ကိုး ခု နှစ် ဆယ် ရှစ် ဆယ် လေး ခြောက် ရာ တစ်,edge,my-MM-NilarNeural,-10,1.11,33.8,3.626
+place_00118,data/tts_place_wavs/place_00118.wav,09456382501,သု ည ကိုး လေး ငါး ခြောက် သုံး ရှစ် နှစ် ငါး ဆယ် တစ်,edge,my-MM-ThihaNeural,35,1.323,22.2,2.015
+place_00119,data/tts_place_wavs/place_00119.wav,09888100430,သု ည ကိုး ရှစ် ရှစ် ရှစ် တစ် ရာ လေး သုံး သု ည,edge,my-MM-ThihaNeural,5,0.923,33.7,3.551
+place_00120,data/tts_place_wavs/place_00120.wav,09719600051,သု ည ကိုး ခွင် တစ် ကိုး ခြောက် ထောင် ငါး တစ်,edge,my-MM-ThihaNeural,10,1.231,28.0,2.12
+place_00121,data/tts_place_wavs/place_00121.wav,09600419375,သု ည ကိုး ခြောက် ရာ လေး တစ် ကိုး သုံး ခု နှစ် ငါး,edge,my-MM-ThihaNeural,10,1.22,21.2,2.433
+place_00122,data/tts_place_wavs/place_00122.wav,09009600215,သု ည ကိုး သု ည သု ည ကိုး ခြောက် ရာ နှစ် တစ် ငါး,edge,my-MM-ThihaNeural,35,1.036,26.0,2.588
+place_00123,data/tts_place_wavs/place_00123.wav,09281478083,သု ည ကိုး နှစ် ရှစ် တစ် လေး ခွင် ရှစ် ဆယ် ရှစ် သုံး,edge,my-MM-ThihaNeural,0,1.247,24.1,2.744
+place_00124,data/tts_place_wavs/place_00124.wav,09212000470,သု ည ကိုး နှစ် တစ် နှစ် ထောင် လေး ခု နှစ် ဆယ်,edge,my-MM-NilarNeural,25,0.887,30.6,2.858
+place_00125,data/tts_place_wavs/place_00125.wav,09200486070,သု ည ကိုး နှစ် ရာ လေး ရှစ် ခြောက် ဆယ် ခု နှစ် သု ည,edge,my-MM-NilarNeural,0,1.333,29.9,2.998
+place_00126,data/tts_place_wavs/place_00126.wav,09400128000,သု ည ကိုး လေး ရာ တစ် နှစ် ရှစ် ထောင်,edge,my-MM-NilarNeural,30,1.236,32.1,1.818
+place_00127,data/tts_place_wavs/place_00127.wav,09618359320,သု ည ကိုး ခြောက် တစ် ရှစ် သုံး ငါး ကိုး သုံး နှစ် ဆယ်,edge,my-MM-ThihaNeural,5,1.092,30.6,3.093
+place_00128,data/tts_place_wavs/place_00128.wav,09033000531,သု ည ကိုး သု ည သုံး သုံး ထောင် ငါး သုံး တစ်,edge,my-MM-NilarNeural,0,1.094,22.7,3.24
+place_00129,data/tts_place_wavs/place_00129.wav,09200022304,သု ည ကိုး နှစ် ထောင် နှစ် နှစ် သုံး ဆယ် လေး,edge,my-MM-NilarNeural,35,0.973,27.5,2.507
+place_00130,data/tts_place_wavs/place_00130.wav,09208774700,သု ည ကိုး နှစ် ဆယ် ရှစ် ခု နှစ် ခု နှစ် လေး ခု နှစ် ရာ,edge,my-MM-ThihaNeural,0,1.304,24.4,2.961
+place_00131,data/tts_place_wavs/place_00131.wav,09871867000,သု ည ကိုး ရှစ် ခု နှစ် တစ် ရှစ် ခြောက် ခု နှစ် ထောင်,edge,my-MM-ThihaNeural,5,1.08,26.1,2.949
+place_00132,data/tts_place_wavs/place_00132.wav,09433087583,သု ည ကိုး လေး သုံး သုံး ဆယ် ရှစ် ခု နှစ် ငါး ရှစ် သုံး,edge,my-MM-NilarNeural,25,1.259,30.7,2.648
+place_00133,data/tts_place_wavs/place_00133.wav,09500900010,သု ည ကိုး ငါး ရာ ကိုး ထောင် တစ် သု ည,edge,my-MM-ThihaNeural,30,1.15,31.2,1.998
+place_00134,data/tts_place_wavs/place_00134.wav,09860001541,သု ည ကိုး ရှစ် ခြောက် ထောင် တစ် ငါး လေး တစ်,edge,my-MM-NilarNeural,-5,0.981,23.9,3.392
+place_00135,data/tts_place_wavs/place_00135.wav,09200630022,သု ည ကိုး နှစ် ရာ ခြောက် သုံး ရာ နှစ် နှစ်,edge,my-MM-ThihaNeural,15,1.005,23.8,2.428
+place_00136,data/tts_place_wavs/place_00136.wav,09309320023,သု ည ကိုး သုံး သု ည ကိုး သုံး နှစ် ရာ နှစ် သုံး,edge,my-MM-ThihaNeural,15,0.98,28.5,2.906
+place_00137,data/tts_place_wavs/place_00137.wav,09200644296,သု ည ကိုး နှစ် ရာ ခြောက် လေး လေး နှစ် ကိုး ခြောက်,edge,my-MM-NilarNeural,35,1.244,23.0,2.044
+place_00138,data/tts_place_wavs/place_00138.wav,09659539950,သု ည ကိုး ခြောက် ငါး ကိုး ငါး သုံး ကိုး ကိုး ငါး ဆယ်,edge,my-MM-NilarNeural,15,0.979,23.0,3.791
+place_00139,data/tts_place_wavs/place_00139.wav,09780006801,သု ည ကိုး ခု နှစ် ရှစ် ထောင် ခြောက် ရှစ် ဆယ် တစ်,edge,my-MM-NilarNeural,-5,1.257,22.2,2.725
+place_00140,data/tts_place_wavs/place_00140.wav,09658005427,သု ည ကိုး ခြောက် ငါး ရှစ် ရာ ငါး လေး နှစ် ခွင်,edge,my-MM-NilarNeural,25,0.985,22.9,2.916
+place_00141,data/tts_place_wavs/place_00141.wav,09360418002,သု ည ကိုး သုံး ခြောက် သု ည လေး တစ် ရှစ် ရာ နှစ်,edge,my-MM-ThihaNeural,20,0.876,30.0,3.141
+place_00142,data/tts_place_wavs/place_00142.wav,09065610005,သု ည ကိုး သု ည ခြောက် ငါး ခြောက် တစ် ထောင် ငါး,edge,my-MM-NilarNeural,35,1.112,24.2,2.391
+place_00143,data/tts_place_wavs/place_00143.wav,09270778005,သု ည ကိုး နှစ် ခု နှစ် ဆယ် ခု နှစ် ခွင် ရှစ် ရာ ငါး,edge,my-MM-ThihaNeural,0,1.332,25.9,2.937
+place_00144,data/tts_place_wavs/place_00144.wav,09230946300,သု ည ကိုး နှစ် သုံး ဆယ် ကိုး လေး ခြောက် သုံး ရာ,edge,my-MM-NilarNeural,30,0.898,32.4,3.195
+place_00145,data/tts_place_wavs/place_00145.wav,09800600340,သု ည ကိုး ရှစ် ရာ ခြောက် ရာ သုံး လေး ဆယ်,edge,my-MM-NilarNeural,30,0.998,34.0,2.637
+place_00146,data/tts_place_wavs/place_00146.wav,09940043003,သု ည ကိုး ကိုး လေး ရာ လေး သုံး ရာ သုံး,edge,my-MM-ThihaNeural,25,1.009,34.2,2.3
+place_00147,data/tts_place_wavs/place_00147.wav,09397900033,သု ည ကိုး သုံး ကိုး ခု နှစ် ကိုး ထောင် သုံး သုံး,edge,my-MM-ThihaNeural,-5,1.09,31.3,3.054
+place_00148,data/tts_place_wavs/place_00148.wav,09820006078,သု ည ကိုး ရှစ် နှစ် ထောင် ခြောက် ဆယ် ခု နှစ် ရှစ်,edge,my-MM-ThihaNeural,10,0.879,26.0,3.155
+place_00149,data/tts_place_wavs/place_00149.wav,09240661540,သု ည ကိုး နှစ် လေး သု ည ခြောက် ခြောက် တစ် ငါး လေး ဆယ်,edge,my-MM-ThihaNeural,15,1.31,24.7,2.25
+place_00150,data/tts_place_wavs/place_00150.wav,09263030008,သု ည ကိုး နှစ် ခြောက် သုံး ဆယ် သုံး ထောင် ရှစ်,edge,my-MM-NilarNeural,25,0.9,22.4,2.95
+place_00151,data/tts_place_wavs/place_00151.wav,09509147005,သု ည ကိုး ငါး ဆယ် ကိုး တစ် လေး ခု နှစ် ရာ ငါး,edge,my-MM-ThihaNeural,15,1.276,24.2,2.456
+place_00152,data/tts_place_wavs/place_00152.wav,09996280508,သု ည ကိုး ကိုး ကိုး ခြောက် နှစ် ရှစ် ဆယ် ငါး သု ည ရှစ်,edge,my-MM-ThihaNeural,20,1.213,25.2,2.608
+place_00153,data/tts_place_wavs/place_00153.wav,09450089000,သု ည ကိုး လေး ငါး ရာ ရှစ် ကိုး ထောင်,edge,my-MM-ThihaNeural,-5,0.96,23.3,3.216
+place_00154,data/tts_place_wavs/place_00154.wav,09603490931,သု ည ကိုး ခြောက် သု ည သုံး လေး ကိုး ဆယ် ကိုး သုံး တစ်,edge,my-MM-ThihaNeural,-10,1.218,30.1,3.165
+place_00155,data/tts_place_wavs/place_00155.wav,09820450826,သု ည ကိုး ရှစ် နှစ် ဆယ် လေး ငါး ဆယ် ရှစ် နှစ် ခြောက်,edge,my-MM-NilarNeural,30,0.966,26.7,2.923
+place_00156,data/tts_place_wavs/place_00156.wav,09209453000,သု ည ကိုး နှစ် ဆယ် ကိုး လေး ငါး သုံး ထောင်,edge,my-MM-NilarNeural,25,1.312,22.8,2.117
+place_00157,data/tts_place_wavs/place_00157.wav,09540304602,သု ည ကိုး ငါး လေး သု ည သုံး သု ည လေး ခြောက် ဆယ် နှစ်,edge,my-MM-NilarNeural,-5,0.991,29.3,4.496
+place_00158,data/tts_place_wavs/place_00158.wav,09500258000,သု ည ကိုး ငါး ရာ နှစ် ငါး ရှစ် ထောင်,edge,my-MM-ThihaNeural,30,0.924,32.7,2.536
+place_00159,data/tts_place_wavs/place_00159.wav,09500096309,သု ည ကိုး ငါး ထောင် ကိုး ခြောက် သုံး သု ည ကိုး,edge,my-MM-ThihaNeural,-10,1.011,23.2,3.529
+place_00160,data/tts_place_wavs/place_00160.wav,09300990906,သု ည ကိုး သုံး ရာ ကိုး ကိုး သု ည ကိုး သု ည ခြောက်,edge,my-MM-NilarNeural,15,1.198,31.7,3.038
+place_00161,data/tts_place_wavs/place_00161.wav,09508420001,သု ည ကိုး ငါး ဆယ် ရှစ် လေး နှစ် ထောင် တစ်,edge,my-MM-ThihaNeural,20,1.19,34.0,2.051
+place_00162,data/tts_place_wavs/place_00162.wav,09631000845,သု ည ကိုး ခြောက် သုံး တစ် ထောင် ရှစ် လေး ငါး,edge,my-MM-NilarNeural,15,1.239,21.1,2.459
+place_00163,data/tts_place_wavs/place_00163.wav,09490006800,သု ည ကိုး လေး ကိုး ထောင် ခြောက် ရှစ် ရာ,edge,my-MM-NilarNeural,0,0.871,32.1,3.598
+place_00164,data/tts_place_wavs/place_00164.wav,09404246175,သု ည ကိုး လေး ဆယ် လေး နှစ် လေး ခြောက် တစ် ခွင် ငါး,edge,my-MM-NilarNeural,35,1.065,34.3,2.675
+place_00165,data/tts_place_wavs/place_00165.wav,09486000887,သု ည ကိုး လေး ရှစ် ခြောက် ထောင် ရှစ် ရှစ် ခု နှစ်,edge,my-MM-NilarNeural,5,1.159,21.2,2.913
+place_00166,data/tts_place_wavs/place_00166.wav,09820242992,သု ည ကိုး ရှစ် နှစ် ဆယ် နှစ် လေး နှစ် ကိုး ကိုး နှစ်,edge,my-MM-ThihaNeural,15,0.85,23.0,3.688
+place_00167,data/tts_place_wavs/place_00167.wav,09606670781,သု ည ကိုး ခြောက် ဆယ် ခြောက် ခြောက် ခု နှစ် ဆယ် ခွင် ရှစ် တစ်,edge,my-MM-ThihaNeural,0,0.881,20.8,4.103
+place_00168,data/tts_place_wavs/place_00168.wav,09509355308,သု ည ကိုး ငါး ဆယ် ကိုး သုံး ငါး ငါး သုံး ဆယ် ရှစ်,edge,my-MM-ThihaNeural,35,1.141,32.4,2.477
+place_00169,data/tts_place_wavs/place_00169.wav,09064404570,သု ည ကိုး သု ည ခြောက် လေး လေး ဆယ် လေး ငါး ခု နှစ် သု ည,edge,my-MM-ThihaNeural,25,1.007,27.4,3.162
+place_00170,data/tts_place_wavs/place_00170.wav,09230050459,သု ည ကိုး နှစ် သုံး ရာ ငါး ဆယ် လေး ငါး ကိုး,edge,my-MM-NilarNeural,25,1.293,33.1,2.317
+place_00171,data/tts_place_wavs/place_00171.wav,09400066841,သု ည ကိုး လေး ထောင် ခြောက် ခြောက် ရှစ် လေး တစ်,edge,my-MM-ThihaNeural,15,0.959,34.5,2.669
+place_00172,data/tts_place_wavs/place_00172.wav,09910005820,သု ည ကိုး ကိုး တစ် ထောင် ငါး ရှစ် နှစ် သု ည,edge,my-MM-ThihaNeural,15,1.005,26.8,2.882
+place_00173,data/tts_place_wavs/place_00173.wav,09137529002,သု ည ကိုး တစ် သုံး ခု နှစ် ငါး နှစ် ကိုး ရာ နှစ်,edge,my-MM-ThihaNeural,30,0.962,31.2,2.685
+place_00174,data/tts_place_wavs/place_00174.wav,09100680050,သု ည ကိုး တစ် ရာ ခြောက် ရှစ် ရာ ငါး သု ည,edge,my-MM-ThihaNeural,10,1.051,26.9,2.802
+place_00175,data/tts_place_wavs/place_00175.wav,09700380487,သု ည ကိုး ခု နှစ် ရာ သုံး ရှစ် သု ည လေး ရှစ် ခု နှစ်,edge,my-MM-ThihaNeural,25,0.855,32.0,3.665
+place_00176,data/tts_place_wavs/place_00176.wav,09905700500,သု ည ကိုး ကိုး ဆယ် ငါး ခု နှစ် ရာ ငါး ရာ,edge,my-MM-NilarNeural,15,1.053,31.4,3.025
+place_00177,data/tts_place_wavs/place_00177.wav,09108702902,သု ည ကိုး တစ် သု ည ရှစ် ခု နှစ် ဆယ် နှစ် ကိုး သု ည နှစ်,edge,my-MM-ThihaNeural,25,1.227,27.6,2.555
+place_00178,data/tts_place_wavs/place_00178.wav,09057367044,သု ည ကိုး သု ည ငါး ခု နှစ် သုံး ခြောက် ခု နှစ် ဆယ် လေး လေး,edge,my-MM-ThihaNeural,30,1.295,33.3,2.312
+place_00179,data/tts_place_wavs/place_00179.wav,09390002000,သု ည ကိုး သုံး ကိုး ထောင် နှစ် ထောင်,edge,my-MM-ThihaNeural,-5,1.349,24.3,2.061
+place_00180,data/tts_place_wavs/place_00180.wav,09973059072,သု ည ကိုး ကိုး ခု နှစ် သုံး ဆယ် ငါး ကိုး ဆယ် ခွင် နှစ်,edge,my-MM-ThihaNeural,0,0.927,23.8,4.21
+place_00181,data/tts_place_wavs/place_00181.wav,09500040230,သု ည ကိုး ငါး ထောင် လေး ဆယ် နှစ် သုံး ဆယ်,edge,my-MM-NilarNeural,25,1.258,32.9,2.111
+place_00182,data/tts_place_wavs/place_00182.wav,09310049400,သု ည ကိုး သုံး တစ် ရာ လေး ကိုး လေး ရာ,edge,my-MM-ThihaNeural,25,1.082,26.8,2.013
+place_00183,data/tts_place_wavs/place_00183.wav,09920035118,သု ည ကိုး ကိုး နှစ် ရာ သုံး ငါး တစ် တစ် ရှစ်,edge,my-MM-ThihaNeural,15,0.979,23.7,2.908
+place_00184,data/tts_place_wavs/place_00184.wav,09542977404,သု ည ကိုး ငါး လေး နှစ် ကိုး ခွင် ခွင် လေး ဆယ် လေး,edge,my-MM-NilarNeural,20,1.137,20.6,2.803
+place_00185,data/tts_place_wavs/place_00185.wav,09870007207,သု ည ကိုး ရှစ် ခု နှစ် ထောင် ခွင် နှစ် ဆယ် ခု နှစ်,edge,my-MM-ThihaNeural,0,1.071,23.4,3.288
+place_00186,data/tts_place_wavs/place_00186.wav,09935200688,သု ည ကိုး ကိုး သုံး ငါး နှစ် ရာ ခြောက် ရှစ် ရှစ်,edge,my-MM-ThihaNeural,-5,0.863,33.3,4.243
+place_00187,data/tts_place_wavs/place_00187.wav,09470015403,သု ည ကိုး လေး ခု နှစ် ရာ တစ် ငါး လေး သု ည သုံး,edge,my-MM-ThihaNeural,15,1.23,26.8,2.318
+place_00188,data/tts_place_wavs/place_00188.wav,09076740079,သု ည ကိုး သု ည ခု နှစ် ခြောက် ခွင် လေး ရာ ခွန် ကိုး,edge,my-MM-ThihaNeural,0,1.01,22.7,3.723
+place_00189,data/tts_place_wavs/place_00189.wav,09540255501,သု ည ကိုး ငါး လေး ဆယ် နှစ် ငါး ငါး ငါး သု ည တစ်,edge,my-MM-NilarNeural,20,0.9,34.7,3.723
+place_00190,data/tts_place_wavs/place_00190.wav,09472445093,သု ည ကိုး လေး ခွင် နှစ် လေး လေး ငါး ဆယ် ကိုး သုံး,edge,my-MM-NilarNeural,10,1.122,31.5,3.182
+place_00191,data/tts_place_wavs/place_00191.wav,09200028750,သု ည ကိုး နှစ် ထောင် နှစ် ရှစ် ခု နှစ် ငါး သု ည,edge,my-MM-NilarNeural,-10,1.221,25.1,3.377
+place_00192,data/tts_place_wavs/place_00192.wav,09434059008,သု ည ကိုး လေး သုံး လေး သု ည ငါး ကိုး ရာ ရှစ်,edge,my-MM-ThihaNeural,15,1.226,21.6,2.385
+place_00193,data/tts_place_wavs/place_00193.wav,09602534134,သု ည ကိုး ခြောက် ဆယ် နှစ် ငါး သုံး လေး တစ် သုံး လေး,edge,my-MM-NilarNeural,-5,1.136,30.9,3.565
+place_00194,data/tts_place_wavs/place_00194.wav,09500082200,သု ည ကိုး ငါး ထောင် ရှစ် နှစ် နှစ် ရာ,edge,my-MM-ThihaNeural,20,0.874,32.8,2.651
+place_00195,data/tts_place_wavs/place_00195.wav,09485000345,သု ည ကိုး လေး ရှစ် ငါး ထောင် သုံး လေး ငါး,edge,my-MM-NilarNeural,-5,1.0,20.2,3.768
+place_00196,data/tts_place_wavs/place_00196.wav,09700097686,သု ည ကိုး ခု နှစ် ထောင် ကိုး ခွင် ခြောက် ရှစ် ခြောက်,edge,my-MM-ThihaNeural,5,1.29,30.7,2.339
+place_00197,data/tts_place_wavs/place_00197.wav,09565000500,သု ည ကိုး ငါး ခြောက် ငါး ထောင် ငါး ရာ,edge,my-MM-ThihaNeural,25,1.131,23.0,2.139
+place_00198,data/tts_place_wavs/place_00198.wav,09940240130,သု ည ကိုး ကိုး လေး ဆယ် နှစ် လေး ဆယ် တစ် သုံး ဆယ်,edge,my-MM-NilarNeural,15,0.88,27.2,3.642
+place_00199,data/tts_place_wavs/place_00199.wav,09721000684,သု ည ကိုး ခွင် နှစ် တစ် ထောင် ခြောက် ရှစ် လေး,edge,my-MM-ThihaNeural,5,1.307,23.3,2.037
+place_00200,data/tts_place_wavs/place_00200.wav,09900080006,သု ည ကိုး ကိုး ထောင် ရှစ် ထောင် ခြောက်,edge,my-MM-ThihaNeural,-10,1.314,34.1,2.113
+place_00201,data/tts_place_wavs/place_00201.wav,09900062077,သု ည ကိုး ကိုး ထောင် ခြောက် နှစ် ဆယ် ခု နှစ် ခု နှစ်,edge,my-MM-ThihaNeural,15,1.178,27.6,2.5
+place_00202,data/tts_place_wavs/place_00202.wav,09600087000,သု ည ကိုး ခြောက် ထောင် ရှစ် ခု နှစ် ထောင်,edge,my-MM-NilarNeural,30,1.058,21.0,2.216
+place_00203,data/tts_place_wavs/place_00203.wav,09911000590,သု ည ကိုး ကိုး တစ် တစ် ထောင် ငါး ကိုး ဆယ်,edge,my-MM-ThihaNeural,15,1.127,33.8,2.124
+place_00204,data/tts_place_wavs/place_00204.wav,09180570711,သု ည ကိုး တစ် ရှစ် ဆယ် ငါး ခု နစ် သု ည ခု နှစ် တစ် တစ်,edge,my-MM-ThihaNeural,30,0.977,25.8,3.037
+place_00205,data/tts_place_wavs/place_00205.wav,09100282001,သု ည ကိုး တစ် ရာ နှစ် ရှစ် နှစ် ရာ တစ်,edge,my-MM-ThihaNeural,10,1.343,29.7,1.814
+place_00206,data/tts_place_wavs/place_00206.wav,09098000623,သု ည ကိုး သု ည ကိုး ရှစ် ထောင် ခြောက် နှစ် သုံး,edge,my-MM-NilarNeural,30,1.312,31.4,2.079
+place_00207,data/tts_place_wavs/place_00207.wav,09790020100,သု ည ကိုး ခွင် ကိုး ရာ နှစ် ဆယ် တစ် ရာ,edge,my-MM-NilarNeural,15,0.902,21.0,3.183
+place_00208,data/tts_place_wavs/place_00208.wav,09524089622,သု ည ကိုး ငါး နှစ် လေး ဆယ် ရှစ် ကိုး ခြောက် နှစ် နှစ်,edge,my-MM-ThihaNeural,35,0.855,34.8,3.383
+place_00209,data/tts_place_wavs/place_00209.wav,09283170060,သု ည ကိုး နှစ် ရှစ် သုံး တစ် ခု နှစ် ရာ ခြောက် သု ည,edge,my-MM-NilarNeural,5,1.117,30.7,3.197
+place_00210,data/tts_place_wavs/place_00210.wav,09699250082,သု ည ကိုး ခြောက် ကိုး ကိုး နှစ် ငါး ရာ ရှစ် နှစ်,edge,my-MM-NilarNeural,-10,0.94,26.7,4.178
+place_00211,data/tts_place_wavs/place_00211.wav,09930054007,သု ည ကိုး ကိုး သုံး ရာ ငါး လေး ရာ ခု နှစ်,edge,my-MM-ThihaNeural,35,1.267,22.5,1.912
+place_00212,data/tts_place_wavs/place_00212.wav,09384820008,သု ည ကိုး သုံး ရှစ် လေး ရှစ် နှစ် ထောင် ရှစ်,edge,my-MM-NilarNeural,-5,1.049,33.9,3.379
+place_00213,data/tts_place_wavs/place_00213.wav,09513007165,သု ည ကိုး ငါး တစ် သုံး ရာ ခု နှစ် တစ် ခြောက် ငါး,edge,my-MM-ThihaNeural,30,1.284,21.6,2.011
+place_00214,data/tts_place_wavs/place_00214.wav,09776641520,သု ည ကိုး ခု နှစ် ခု နှစ် ခြောက် ခြောက် လေး တစ် ငါး နှစ် ဆယ်,edge,my-MM-NilarNeural,25,0.994,33.4,3.155
+place_00215,data/tts_place_wavs/place_00215.wav,09208929997,သု ည ကိုး နှစ် ဆယ် ရှစ် ကိုး နှစ် ကိုး ကိုး ကိုး ခု နှစ်,edge,my-MM-NilarNeural,10,1.018,32.0,3.529
+place_00216,data/tts_place_wavs/place_00216.wav,09316039002,သု ည ကိုး သုံး တစ် ခြောက် သု ည သုံး ကိုး ရာ နှစ်,edge,my-MM-NilarNeural,5,1.153,33.2,3.055
+place_00217,data/tts_place_wavs/place_00217.wav,09500061860,သု ည ကိုး ငါး ထောင် ခြောက် တစ် ရှစ် ခြောက် ဆယ်,edge,my-MM-ThihaNeural,15,1.211,32.3,2.173
+place_00218,data/tts_place_wavs/place_00218.wav,09280354091,သု ည ကိုး နှစ် ရှစ် ဆယ် သုံး ငါး လေး ဆယ် ကိုး တစ်,edge,my-MM-NilarNeural,25,1.266,28.7,2.292
+place_00219,data/tts_place_wavs/place_00219.wav,09610004550,သု ည ကိုး ခြောက် တစ် ထောင် လေး ငါး ငါး ဆယ်,edge,my-MM-ThihaNeural,-10,1.135,31.9,3.252
+place_00220,data/tts_place_wavs/place_00220.wav,09273808603,သု ည ကိုး နှစ် ခု နှစ် သုံး ရှစ် ဆယ် ရှစ် ခြောက် သု ည သုံး,edge,my-MM-NilarNeural,20,0.934,33.0,3.896
+place_00221,data/tts_place_wavs/place_00221.wav,09905508673,သု ည ကိုး ကိုး ဆယ် ငါး ငါး ဆယ် ရှစ် ခြောက် ခု နှစ် သုံး,edge,my-MM-NilarNeural,-10,1.094,27.5,4.338
+place_00222,data/tts_place_wavs/place_00222.wav,09620091076,သု ည ကိုး ခြောက် နှစ် ရာ ကိုး တစ် သု ည ခွန် ခြောက်,edge,my-MM-NilarNeural,-10,1.09,30.4,3.693
+place_00223,data/tts_place_wavs/place_00223.wav,09199950006,သု ည ကိုး တစ် ကိုး ကိုး ကိုး ငါး ထောင် ခြောက်,edge,my-MM-ThihaNeural,-10,1.302,31.6,2.708
+place_00224,data/tts_place_wavs/place_00224.wav,09379020004,သု ည ကိုး သုံး ခု နှစ် ကိုး ဆယ် နှစ် ထောင် လေး,edge,my-MM-NilarNeural,25,1.132,30.5,2.519
+place_00225,data/tts_place_wavs/place_00225.wav,09480009300,သု ည ကိုး လေး ရှစ် ထောင် ကိုး သုံး ရာ,edge,my-MM-ThihaNeural,-10,1.073,22.5,2.834
+place_00226,data/tts_place_wavs/place_00226.wav,09100079806,သု ည ကိုး တစ် ထောင် ခု နှစ် ကိုး ရှစ် သု ည ခြောက်,edge,my-MM-NilarNeural,10,1.023,29.0,3.23
+place_00227,data/tts_place_wavs/place_00227.wav,09500282153,သု ည ကိုး ငါး ရာ နှစ် ရှစ် နှစ် တစ် ငါး သုံး,edge,my-MM-ThihaNeural,10,1.106,31.1,2.467
+place_00228,data/tts_place_wavs/place_00228.wav,09737081000,သု ည ကိုး ခု နှစ် သုံး ခု နှစ် ဆယ် ရှစ် တစ် ထောင်,edge,my-MM-NilarNeural,25,1.225,33.6,2.462
+place_00229,data/tts_place_wavs/place_00229.wav,09636170083,သု ည ကိုး ခြောက် သုံး ခြောက် တစ် ခု နှစ် ရာ ရှစ် သုံး,edge,my-MM-NilarNeural,35,1.044,30.7,2.567
+place_00230,data/tts_place_wavs/place_00230.wav,09801700510,သု ည ကိုး ရှစ် သု ည တစ် ခု နှစ် ရာ ငါး တစ် သု ည,edge,my-MM-NilarNeural,5,1.093,32.2,3.442
+place_00231,data/tts_place_wavs/place_00231.wav,09456100300,သု ည ကိုး လေး ငါး ခြောက် တစ် ရာ သုံး ရာ,edge,my-MM-NilarNeural,5,1.014,24.0,3.093
+place_00232,data/tts_place_wavs/place_00232.wav,09598680413,သု ည ကိုး ငါး ကိုး ရှစ် ခြောက် ရှစ် ဆယ် လေး တစ် သုံး,edge,my-MM-NilarNeural,35,1.025,33.6,2.732
+place_00233,data/tts_place_wavs/place_00233.wav,09100085015,သု ည ကိုး တစ် ထောင် ရှစ် ငါး ဆယ် တစ် ငါး,edge,my-MM-NilarNeural,0,1.277,31.5,2.743
+place_00234,data/tts_place_wavs/place_00234.wav,09300680682,သု ည ကိုး သုံး ရာ ခြောက် ရှစ် ဆယ် ခြောက် ရှစ် နှစ်,edge,my-MM-NilarNeural,20,1.04,29.7,2.831
+place_00235,data/tts_place_wavs/place_00235.wav,09331426400,သု ည ကိုး သုံး သုံး တစ် လေး နှစ် ခြောက် လေး ရာ,edge,my-MM-ThihaNeural,0,1.224,30.6,2.505
+place_00236,data/tts_place_wavs/place_00236.wav,09400960350,သု ည ကိုး လေး ရာ ကိုး ခြောက် သု ည သုံး ငါး ဆယ်,edge,my-MM-ThihaNeural,15,1.063,27.0,2.839
+place_00237,data/tts_place_wavs/place_00237.wav,09710002039,သု ည ကိုး ခု နှစ် တစ် ထောင် နှစ် ဆယ် သုံး ကိုး,edge,my-MM-NilarNeural,10,1.083,27.2,2.83
+place_00238,data/tts_place_wavs/place_00238.wav,09434704217,သု ည ကိုး လေး သုံး လေး ခု နှစ် ဆယ် လေး နှစ် တစ် ခု နှစ်,edge,my-MM-ThihaNeural,30,1.146,32.9,2.363
+place_00239,data/tts_place_wavs/place_00239.wav,09500580002,သု ည ကိုး ငါး ရာ ငါး ရှစ် ထောင် နှစ်,edge,my-MM-ThihaNeural,10,0.963,26.0,2.832
+place_00240,data/tts_place_wavs/place_00240.wav,09704400563,သု ည ကိုး ခု နှစ် သု ည လေး လေး ရာ ငါး ခြောက် သုံး,edge,my-MM-ThihaNeural,-5,0.897,20.2,4.137
+place_00241,data/tts_place_wavs/place_00241.wav,09506600292,သု ည ကိုး ငါး ဆယ် ခြောက် ခြောက် ရာ နှစ် ကိုး နှစ်,edge,my-MM-ThihaNeural,15,0.939,28.8,3.083
+place_00242,data/tts_place_wavs/place_00242.wav,09797210060,သု ည ကိုး ခွန် ကိုး ခွင် နှစ် တစ် ရာ ခြောက် သု ည,edge,my-MM-ThihaNeural,30,1.078,29.6,2.308
+place_00243,data/tts_place_wavs/place_00243.wav,09666079000,သု ည ကိုး ခြောက် ခြောက် ခြောက် ဆယ် ခု နှစ် ကိုး ထောင်,edge,my-MM-ThihaNeural,35,1.148,32.8,1.983
+place_00244,data/tts_place_wavs/place_00244.wav,09960099926,သု ည ကိုး ကိုး ခြောက် ရာ ကိုး ကိုး ကိုး နှစ် ခြောက်,edge,my-MM-ThihaNeural,-5,1.108,20.4,3.264
+place_00245,data/tts_place_wavs/place_00245.wav,09535613090,သု ည ကိုး ငါး သုံး ငါး ခြောက် တစ် သုံး ဆယ် ကိုး သု ည,edge,my-MM-ThihaNeural,0,1.196,31.2,3.389
+place_00246,data/tts_place_wavs/place_00246.wav,09220007607,သု ည ကိုး နှစ် နှစ် ထောင် ခု နှစ် ခြောက် ဆယ် ခွင်,edge,my-MM-NilarNeural,-5,1.049,30.1,3.539
+place_00247,data/tts_place_wavs/place_00247.wav,09664000598,သု ည ကိုး ခြောက် ခြောက် လေး ထောင် ငါး ကိုး ရှစ်,edge,my-MM-ThihaNeural,-10,1.225,31.4,2.994
+place_00248,data/tts_place_wavs/place_00248.wav,09878893100,သု ည ကိုး ရှစ် ခု နှစ် ရှစ် ရှစ် ကိုး သုံး တစ် ရာ,edge,my-MM-ThihaNeural,5,0.932,20.3,3.441
+place_00249,data/tts_place_wavs/place_00249.wav,09546994930,သု ည ကိုး ငါး လေး ခြောက် ကိုး ကိုး လေး ကိုး သုံး ဆယ်,edge,my-MM-ThihaNeural,20,0.938,32.7,3.342
+place_00250,data/tts_place_wavs/place_00250.wav,09500046002,သု ည ကိုး ငါး ထောင် လေး ခြောက် ရာ နှစ်,edge,my-MM-ThihaNeural,-10,1.264,25.7,2.43
+place_00251,data/tts_place_wavs/place_00251.wav,09100200052,သု ည ကိုး တစ် ရာ နှစ် ထောင် ငါး နှစ်,edge,my-MM-ThihaNeural,15,1.162,21.2,2.079
+place_00252,data/tts_place_wavs/place_00252.wav,09600400133,သု ည ကိုး ခြောက် ရာ လေး ရာ တစ် သုံး သုံး,edge,my-MM-NilarNeural,-5,1.233,29.8,2.718
+place_00253,data/tts_place_wavs/place_00253.wav,09690067300,သု ည ကိုး ခြောက် ကိုး ရာ ခြောက် ခု နှစ် သုံး ရာ,edge,my-MM-NilarNeural,0,0.974,29.9,3.761
+place_00254,data/tts_place_wavs/place_00254.wav,09750002008,သု ည ကိုး ခွင် ငါး ထောင် နှစ် ရာ ရှစ်,edge,my-MM-NilarNeural,35,0.995,30.8,2.235
+place_00255,data/tts_place_wavs/place_00255.wav,09440683308,သု ည ကိုး လေး လေး ဆယ် ခြောက် ရှစ် သုံး သုံး သု ည ရှစ်,edge,my-MM-ThihaNeural,10,1.172,33.8,2.82
+place_00256,data/tts_place_wavs/place_00256.wav,09930082000,သု ည ကိုး ကိုး သုံး ရာ ရှစ် နှစ် ထောင်,edge,my-MM-NilarNeural,15,0.987,27.9,2.764
+place_00257,data/tts_place_wavs/place_00257.wav,09917702543,သု ည ကိုး ကိုး တစ် ခု နှစ် ခု နှစ် ဆယ် နှစ် ငါး လေး သုံး,edge,my-MM-NilarNeural,15,1.129,31.6,3.163
+place_00258,data/tts_place_wavs/place_00258.wav,09623003182,သု ည ကိုး ခြောက် နှစ် သုံး ရာ သုံး တစ် ရှစ် နှစ်,edge,my-MM-ThihaNeural,-5,0.953,26.0,3.214
+place_00259,data/tts_place_wavs/place_00259.wav,09232220007,သု ည ကိုး နှစ် သုံး နှစ် နှစ် နှစ် ထောင် ခု နှစ်,edge,my-MM-NilarNeural,15,1.072,34.3,2.657
+place_00260,data/tts_place_wavs/place_00260.wav,09900071300,သု ည ကိုး ကိုး ထောင် ခု နှစ် တစ် သုံး ရာ,edge,my-MM-ThihaNeural,35,0.999,24.2,2.106
+place_00261,data/tts_place_wavs/place_00261.wav,09691270100,သု ည ကိုး ခြောက် ကိုး တစ် နှစ် ခု နှစ် ဆယ် တစ် ရာ,edge,my-MM-NilarNeural,-5,0.89,31.1,4.142
+place_00262,data/tts_place_wavs/place_00262.wav,09902408000,သု ည ကိုး ကိုး ဆယ် နှစ် လေး ဆယ် ရှစ် ထောင်,edge,my-MM-ThihaNeural,30,0.992,27.2,2.411
+place_00263,data/tts_place_wavs/place_00263.wav,09600099650,သု ည ကိုး ခြောက် ထောင် ကိုး ကိုး ခြောက် ငါး ဆယ်,edge,my-MM-ThihaNeural,15,1.044,29.2,2.614
+place_00264,data/tts_place_wavs/place_00264.wav,09672000100,သု ည ကိုး ခြောက် ခွင် နှစ် ထောင် တစ် ရာ,edge,my-MM-NilarNeural,20,1.221,26.8,2.002
+place_00265,data/tts_place_wavs/place_00265.wav,09290751000,သု ည ကိုး နှစ် ကိုး ဆယ် ခု နှစ် ငါး တစ် ထောင်,edge,my-MM-ThihaNeural,-10,1.105,25.6,3.077
+place_00266,data/tts_place_wavs/place_00266.wav,09800917029,သု ည ကိုး ရှစ် ရာ ကိုး တစ် ခွင် သု ည နှစ် ကိုး,edge,my-MM-ThihaNeural,10,0.868,25.1,3.529
+place_00267,data/tts_place_wavs/place_00267.wav,09970041318,သု ည ကိုး ကိုး ခု နှစ် ရာ လေး တစ် သုံး တစ် ရှစ်,edge,my-MM-ThihaNeural,-10,0.98,23.9,3.592
+place_00268,data/tts_place_wavs/place_00268.wav,09500805772,သု ည ကိုး ငါး ရာ ရှစ် ဆယ် ငါး ခု နှစ် ခွင် နှစ်,edge,my-MM-ThihaNeural,15,1.274,34.7,2.5
+place_00269,data/tts_place_wavs/place_00269.wav,09957900575,သု ည ကိုး ကိုး ငါး ခွင် ကိုး ရာ ငါး ခွင် ငါး,edge,my-MM-NilarNeural,25,0.963,22.3,3.206
+place_00270,data/tts_place_wavs/place_00270.wav,09220009575,သု ည ကိုး နှစ် နှစ် ထောင် ကိုး ငါး ခု နှစ် ငါး,edge,my-MM-ThihaNeural,10,1.152,26.5,2.933
+place_00271,data/tts_place_wavs/place_00271.wav,09250094894,သု ည ကိုး နှစ် ငါး ရာ ကိုး လေး ရှစ် ကိုး လေး,edge,my-MM-ThihaNeural,0,1.118,21.5,2.912
+place_00272,data/tts_place_wavs/place_00272.wav,09549900732,သု ည ကိုး ငါး လေး ကိုး ကိုး ရာ ခွင် သုံး နှစ်,edge,my-MM-NilarNeural,5,0.885,31.9,3.838
+place_00273,data/tts_place_wavs/place_00273.wav,09935089400,သု ည ကိုး ကိုး သုံး ငါး သု ည ရှစ် ကိုး လေး ရာ,edge,my-MM-ThihaNeural,5,1.042,20.7,3.056
+place_00274,data/tts_place_wavs/place_00274.wav,09512800038,သု ည ကိုး ငါး တစ် နှစ် ရှစ် ထောင် သုံး ရှစ်,edge,my-MM-ThihaNeural,5,1.341,32.3,2.141
+place_00275,data/tts_place_wavs/place_00275.wav,09551005720,သု ည ကိုး ငါး ငါး တစ် ရာ ငါး ခွင် နှစ် ဆယ်,edge,my-MM-NilarNeural,0,1.005,22.7,3.55
+place_00276,data/tts_place_wavs/place_00276.wav,09201600080,သု ည ကိုး နှစ် ဆယ် တစ် ခြောက် ထောင် ရှစ် သု ည,edge,my-MM-ThihaNeural,35,1.076,25.7,2.246
+place_00277,data/tts_place_wavs/place_00277.wav,09846290037,သု ည ကိုး ရှစ် လေး ခြောက် နှစ် ကိုး ရာ သုံး ခွန်,edge,my-MM-ThihaNeural,15,1.295,26.9,2.105
+place_00278,data/tts_place_wavs/place_00278.wav,09438800750,သု ည ကိုး လေး သုံး ရှစ် ရှစ် ရာ ခု နှစ် ငါး ဆယ်,edge,my-MM-ThihaNeural,5,1.13,23.7,2.842
+place_00279,data/tts_place_wavs/place_00279.wav,09698022004,သု ည ကိုး ခြောက် ကိုး ရှစ် သု ည နှစ် နှစ် ရာ လေး,edge,my-MM-NilarNeural,-10,0.904,30.4,4.556
+place_00280,data/tts_place_wavs/place_00280.wav,09578600320,သု ည ကိုး ငါး ခု နှစ် ရှစ် ခြောက် ရာ သုံး နှစ် သု ည,edge,my-MM-ThihaNeural,0,1.144,31.2,3.121
+place_00281,data/tts_place_wavs/place_00281.wav,09500087758,သု ည ကိုး ငါး ထောင် ရှစ် ခု နှစ် ခု နှစ် ငါး ရှစ်,edge,my-MM-NilarNeural,35,1.255,20.7,2.253
+place_00282,data/tts_place_wavs/place_00282.wav,09500689892,သု ည ကိုး ငါး ရာ ခြောက် ရှစ် ကိုး ရှစ် ကိုး နှစ်,edge,my-MM-NilarNeural,30,1.208,33.3,2.321
+place_00283,data/tts_place_wavs/place_00283.wav,09800301707,သု ည ကိုး ရှစ် ရာ သုံး ဆယ် တစ် ခု နှစ် ဆယ် ခု နှစ်,edge,my-MM-ThihaNeural,35,1.146,21.8,2.214
+place_00284,data/tts_place_wavs/place_00284.wav,09880260003,သု ည ကိုး ရှစ် ရှစ် ဆယ် နှစ် ခြောက် ထောင် သုံး,edge,my-MM-NilarNeural,15,1.337,29.3,2.174
+place_00285,data/tts_place_wavs/place_00285.wav,09912206300,သု ည ကိုး ကိုး တစ် နှစ် နှစ် သု ည ခြောက် သုံး ရာ,edge,my-MM-NilarNeural,5,0.971,20.5,3.575
+place_00286,data/tts_place_wavs/place_00286.wav,09185662005,သု ည ကိုး တစ် ရှစ် ငါး ခြောက် ခြောက် နှစ် ရာ ငါး,edge,my-MM-ThihaNeural,15,0.922,23.4,3.218
+place_00287,data/tts_place_wavs/place_00287.wav,09500083408,သု ည ကိုး ငါး ထောင် ရှစ် သုံး လေး ဆယ် ရှစ်,edge,my-MM-NilarNeural,5,1.298,25.5,2.421
+place_00288,data/tts_place_wavs/place_00288.wav,09855930705,သု ည ကိုး ရှစ် ငါး ငါး ကိုး သုံး ဆယ် ခု နှစ် ဆယ် ငါး,edge,my-MM-NilarNeural,25,0.892,31.6,3.918
+place_00289,data/tts_place_wavs/place_00289.wav,09600018308,သု ည ကိုး ခြောက် ထောင် တစ် ရှစ် သုံး ဆယ် ရှစ်,edge,my-MM-NilarNeural,20,1.325,24.6,2.038
+place_00290,data/tts_place_wavs/place_00290.wav,09868537605,သု ည ကိုး ရှစ် ခြောက် ရှစ် ငါး သုံး ခု နှစ် ခြောက် ဆယ် ငါး,edge,my-MM-NilarNeural,20,1.227,30.0,3.029
+place_00291,data/tts_place_wavs/place_00291.wav,09564000600,သု ည ကိုး ငါး ခြောက် လေး ထောင် ခြောက် ရာ,edge,my-MM-NilarNeural,-10,1.316,29.5,2.591
+place_00292,data/tts_place_wavs/place_00292.wav,09900041347,သု ည ကိုး ကိုး ထောင် လေး တစ် သုံး လေး ခု နှစ်,edge,my-MM-NilarNeural,-10,1.226,24.3,3.049
+place_00293,data/tts_place_wavs/place_00293.wav,09400649149,သု ည ကိုး လေး ရာ ခြောက် လေး ကိုး တစ် လေး ကိုး,edge,my-MM-NilarNeural,10,0.877,34.9,3.573
+place_00294,data/tts_place_wavs/place_00294.wav,09622092660,သု ည ကိုး ခြောက် နှစ် နှစ် ဆယ် ကိုး နှစ် ခြောက် ခြောက် ဆယ်,edge,my-MM-ThihaNeural,30,0.916,21.8,2.925
+place_00295,data/tts_place_wavs/place_00295.wav,09280008800,သု ည ကိုး နှစ် ရှစ် ထောင် ရှစ် ရှစ် ရာ,edge,my-MM-ThihaNeural,-10,0.853,32.8,3.615
+place_00296,data/tts_place_wavs/place_00296.wav,09902427013,သု ည ကိုး ကိုး ဆယ် နှစ် လေး နှစ် ခု နှစ် ဆယ် တစ် သုံး,edge,my-MM-NilarNeural,5,1.323,25.1,2.775
+place_00297,data/tts_place_wavs/place_00297.wav,09770060090,သု ည ကိုး ခု နှစ် ခု နှစ် ရာ ခြောက် ရာ ကိုး သု ည,edge,my-MM-NilarNeural,25,1.139,28.0,2.817
+place_00298,data/tts_place_wavs/place_00298.wav,09912003459,သု ည ကိုး ကိုး တစ် နှစ် ရာ သုံး လေး ငါး ကိုး,edge,my-MM-ThihaNeural,20,0.928,24.1,2.732
+place_00299,data/tts_place_wavs/place_00299.wav,09410680195,သု ည ကိုး လေး တစ် သု ည ခြောက် ရှစ် ဆယ် တစ် ကိုး ငါး,edge,my-MM-ThihaNeural,35,1.124,23.9,2.174
+place_00300,data/tts_place_wavs/place_00300.wav,09869120017,သု ည ကိုး ရှစ် ခြောက် ကိုး တစ် နှစ် ရာ တစ် ခွင်,edge,my-MM-ThihaNeural,35,1.12,20.4,2.01
+place_00301,data/tts_place_wavs/place_00301.wav,09200077425,သု ည ကိုး နှစ် ထောင် ခွင် ခု နစ် လေး နှစ် ငါး,edge,my-MM-ThihaNeural,30,1.279,32.8,1.982
+place_00302,data/tts_place_wavs/place_00302.wav,09301790082,သု ည ကိုး သုံး ဆယ် တစ် ခု နှစ် ကိုး ရာ ရှစ် နှစ်,edge,my-MM-ThihaNeural,20,0.884,24.2,3.057
+place_00303,data/tts_place_wavs/place_00303.wav,09167279840,သု ည ကိုး တစ် ခြောက် ခွင် နှစ် ခွင် ကိုး ရှစ် လေး ဆယ်,edge,my-MM-NilarNeural,25,0.961,27.9,2.988
+place_00304,data/tts_place_wavs/place_00304.wav,09750204242,သု ည ကိုး ခု နှစ် ငါး ဆယ် နှစ် သု ည လေး နှစ် လေး နှစ်,edge,my-MM-NilarNeural,-5,0.889,30.2,4.876
+place_00305,data/tts_place_wavs/place_00305.wav,09702495909,သု ည ကိုး ခု နှစ် ဆယ် နှစ် လေး ကိုး ငါး ကိုး ဆယ် ကိုး,edge,my-MM-ThihaNeural,10,0.975,30.9,3.93
+place_00306,data/tts_place_wavs/place_00306.wav,09300415902,သု ည ကိုး သုံး ရာ လေး တစ် ငါး ကိုး ဆယ် နှစ်,edge,my-MM-NilarNeural,30,1.313,26.0,1.897
+place_00307,data/tts_place_wavs/place_00307.wav,09180072807,သု ည ကိုး တစ် ရှစ် ရာ ခွင် နှစ် ရှစ် ဆယ် ခု နှစ်,edge,my-MM-NilarNeural,0,1.077,30.7,3.247
+place_00308,data/tts_place_wavs/place_00308.wav,09962700918,သု ည ကိုး ကိုး ခြောက် နှစ် ခု နှစ် ရာ ကိုး တစ် ရှစ်,edge,my-MM-NilarNeural,15,1.124,24.2,2.791
+place_00309,data/tts_place_wavs/place_00309.wav,09028920977,သု ည ကိုး သု ည နှစ် ရှစ် ကိုး နှစ် ဆယ် ကိုး ခု နှစ် ခု နှစ်,edge,my-MM-ThihaNeural,35,1.148,32.2,2.565
+place_00310,data/tts_place_wavs/place_00310.wav,09915016400,သု ည ကိုး ကိုး တစ် ငါး ဆယ် တစ် ခြောက် လေး ရာ,edge,my-MM-NilarNeural,0,0.898,33.8,3.812
+place_00311,data/tts_place_wavs/place_00311.wav,09780260439,သု ည ကိုး ခု နှစ် ရှစ် ဆယ် နှစ် ခြောက် သု ည လေး သုံး ကိုး,edge,my-MM-NilarNeural,5,1.159,31.5,3.493
+place_00312,data/tts_place_wavs/place_00312.wav,09983550136,သု ည ကိုး ကိုး ရှစ် သုံး ငါး ငါး ဆယ် တစ် သုံး ခြောက်,edge,my-MM-NilarNeural,5,1.28,29.3,2.921
+place_00313,data/tts_place_wavs/place_00313.wav,09540043002,သု ည ကိုး ငါး လေး ရာ လေး သုံး ရာ နှစ်,edge,my-MM-NilarNeural,0,1.236,23.0,2.539
+place_00314,data/tts_place_wavs/place_00314.wav,09601400739,သု ည ကိုး ခြောက် သု ည တစ် လေး ရာ ခု နှစ် သုံး ကိုး,edge,my-MM-NilarNeural,25,1.335,33.1,2.391
+place_00315,data/tts_place_wavs/place_00315.wav,09574348000,သု ည ကိုး ငါး ခွင် လေး သုံး လေး ရှစ် ထောင်,edge,my-MM-NilarNeural,15,1.112,30.5,2.65
+place_00316,data/tts_place_wavs/place_00316.wav,09900090470,သု ည ကိုး ကိုး ထောင် ကိုး သု ည လေး ခု နှစ် ဆယ်,edge,my-MM-ThihaNeural,35,0.859,27.3,2.894
+place_00317,data/tts_place_wavs/place_00317.wav,09200063901,သု ည ကိုး နှစ် ထောင် ခြောက် သုံး ကိုး ဆယ် တစ်,edge,my-MM-ThihaNeural,15,1.11,23.2,2.372
+place_00318,data/tts_place_wavs/place_00318.wav,09900790871,သု ည ကိုး ကိုး ရာ ခု နှစ် ကိုး သု ည ရှစ် ခွင် တစ်,edge,my-MM-ThihaNeural,-5,1.26,34.9,2.852
+place_00319,data/tts_place_wavs/place_00319.wav,09423590025,သု ည ကိုး လေး နှစ် သုံး ငါး ကိုး ရာ နှစ် ငါး,edge,my-MM-NilarNeural,15,1.338,28.1,2.397
+place_00320,data/tts_place_wavs/place_00320.wav,09674000840,သု ည ကိုး ခြောက် ခွင် လေး ထောင် ရှစ် လေး ဆယ်,edge,my-MM-NilarNeural,30,1.26,20.2,2.012
+place_00321,data/tts_place_wavs/place_00321.wav,09470884140,သု ည ကိုး လေး ခု နှစ် ဆယ် ရှစ် ရှစ် လေး တစ် လေး ဆယ်,edge,my-MM-ThihaNeural,20,1.244,25.4,2.366
+place_00322,data/tts_place_wavs/place_00322.wav,09139350058,သု ည ကိုး တစ် သုံး ကိုး သုံး ငါး ရာ ငါး ရှစ်,edge,my-MM-ThihaNeural,5,1.343,34.2,2.372
+place_00323,data/tts_place_wavs/place_00323.wav,09666550429,သု ည ကိုး ခြောက် ခြောက် ခြောက် ငါး ငါး ဆယ် လေး နှစ် ကိုး,edge,my-MM-ThihaNeural,20,1.14,30.7,2.605
+place_00324,data/tts_place_wavs/place_00324.wav,09048066055,သု ည ကိုး သု ည လေး ရှစ် ဆယ် ခြောက် ခြောက် ဆယ် ငါး ငါး,edge,my-MM-NilarNeural,-10,0.977,27.3,4.782
+place_00325,data/tts_place_wavs/place_00325.wav,09707042200,သု ည ကိုး ခု နှစ် ဆယ် ခု နှစ် ဆယ် လေး နှစ် နှစ် ရာ,edge,my-MM-ThihaNeural,15,1.045,34.3,2.795
+place_00326,data/tts_place_wavs/place_00326.wav,09434979303,သု ည ကိုး လေး သုံး လေး ကိုး ခွင် ကိုး သုံး ဆယ် သုံး,edge,my-MM-ThihaNeural,-5,1.249,27.9,2.915
+place_00327,data/tts_place_wavs/place_00327.wav,09400046000,သု ည ကိုး လေး ထောင် လေး ခြောက် ထောင်,edge,my-MM-ThihaNeural,-10,0.926,23.6,3.178
+place_00328,data/tts_place_wavs/place_00328.wav,09297046002,သု ည ကိုး နှစ် ကိုး ခု နှစ် ဆယ် လေး ခြောက် ရာ နှစ်,edge,my-MM-ThihaNeural,30,0.897,30.5,2.826
+place_00329,data/tts_place_wavs/place_00329.wav,09578700909,သု ည ကိုး ငါး ခု နှစ် ရှစ် ခု နှစ် ရာ ကိုး ဆယ် ကိုး,edge,my-MM-NilarNeural,0,1.079,23.3,3.685
+place_00330,data/tts_place_wavs/place_00330.wav,09087700781,သု ည ကိုး သု ည ရှစ် ခု နှစ် ခု နှစ် ရာ ခု နှစ် ရှစ် တစ်,edge,my-MM-ThihaNeural,25,1.081,20.5,2.791
+place_00331,data/tts_place_wavs/place_00331.wav,09165700675,သု ည ကိုး တစ် ခြောက် ငါး ခု နှစ် ရာ ခြောက် ခု နှစ် ငါး,edge,my-MM-ThihaNeural,20,1.248,28.0,2.397
+place_00332,data/tts_place_wavs/place_00332.wav,09533800840,သု ည ကိုး ငါး သုံး သုံး ရှစ် ရာ ရှစ် လေး သု ည,edge,my-MM-NilarNeural,30,1.333,32.1,2.27
+place_00333,data/tts_place_wavs/place_00333.wav,09886008089,သု ည ကိုး ရှစ် ရှစ် ခြောက် ရာ ရှစ် ဆယ် ရှစ် ကိုး,edge,my-MM-NilarNeural,35,1.226,34.2,2.246
+place_00334,data/tts_place_wavs/place_00334.wav,09310070021,သု ည ကိုး သုံး တစ် ရာ ခု နှစ် ရာ နှစ် တစ်,edge,my-MM-NilarNeural,10,1.054,32.2,2.771
+place_00335,data/tts_place_wavs/place_00335.wav,09809233023,သု ည ကိုး ရှစ် ဆယ် ကိုး နှစ် သုံး သုံး သု ည နှစ် သုံး,edge,my-MM-ThihaNeural,-5,1.174,28.1,3.471
+place_00336,data/tts_place_wavs/place_00336.wav,09950005944,သု ည ကိုး ကိုး ငါး ထောင် ငါး ကိုး လေး လေး,edge,my-MM-ThihaNeural,0,1.344,23.3,2.443
+place_00337,data/tts_place_wavs/place_00337.wav,09930094800,သု ည ကိုး ကိုး သုံး ရာ ကိုး လေး ရှစ် ရာ,edge,my-MM-ThihaNeural,5,1.112,26.4,2.456
+place_00338,data/tts_place_wavs/place_00338.wav,09009747600,သု ည ကိုး သု ည သု ည ကိုး ခု နှစ် လေး ခု နှစ် ခြောက် ရာ,edge,my-MM-NilarNeural,20,1.321,28.2,2.921
+place_00339,data/tts_place_wavs/place_00339.wav,09061352000,သု ည ကိုး သု ည ခြောက် တစ် သုံး ငါး နှစ် ထောင်,edge,my-MM-NilarNeural,10,1.033,24.6,3.13
+place_00340,data/tts_place_wavs/place_00340.wav,09980002092,သု ည ကိုး ကိုး ရှစ် ထောင် နှစ် ဆယ် ကိုး နှစ်,edge,my-MM-ThihaNeural,15,0.92,31.0,3.173
+place_00341,data/tts_place_wavs/place_00341.wav,09371268900,သု ည ကိုး သုံး ခု နှစ် တစ် နှစ် ခြောက် ရှစ် ကိုး ရာ,edge,my-MM-ThihaNeural,30,1.113,22.2,2.194
+place_00342,data/tts_place_wavs/place_00342.wav,09778800574,သု ည ကိုး ခု နှစ် ခွင် ရှစ် ရှစ် ရာ ငါး ခွင် လေး,edge,my-MM-ThihaNeural,20,0.851,33.4,3.541
+place_00343,data/tts_place_wavs/place_00343.wav,09100027590,သု ည ကိုး တစ် ထောင် နှစ် ခွင် ငါး ကိုး ဆယ်,edge,my-MM-ThihaNeural,30,0.965,22.2,2.329
+place_00344,data/tts_place_wavs/place_00344.wav,09350559402,သု ည ကိုး သုံး ငါး ဆယ် ငါး ငါး ကိုး လေး သု ည နှစ်,edge,my-MM-ThihaNeural,25,1.22,23.2,2.59
+place_00345,data/tts_place_wavs/place_00345.wav,09140247701,သု ည ကိုး တစ် လေး ဆယ် နှစ် လေး ခု နှစ် ခု နှစ် ဆယ် တစ်,edge,my-MM-NilarNeural,15,1.299,27.0,2.601
+place_00346,data/tts_place_wavs/place_00346.wav,09200905300,သု ည ကိုး နှစ် ရာ ကိုး ဆယ် ငါး သုံး ရာ,edge,my-MM-NilarNeural,5,0.857,28.7,3.825
+place_00347,data/tts_place_wavs/place_00347.wav,09800296402,သု ည ကိုး ရှစ် ရာ နှစ် ကိုး ခြောက် လေး ဆယ် နှစ်,edge,my-MM-NilarNeural,0,1.179,30.2,2.745
+place_00348,data/tts_place_wavs/place_00348.wav,09628904234,သု ည ကိုး ခြောက် နှစ် ရှစ် ကိုး ဆယ် လေး နှစ် သုံး လေး,edge,my-MM-ThihaNeural,20,1.05,34.2,2.645
+place_00349,data/tts_place_wavs/place_00349.wav,09045500893,သု ည ကိုး သု ည လေး ငါး ငါး ရာ ရှစ် ကိုး သုံး,edge,my-MM-ThihaNeural,15,1.189,33.2,2.682
+place_00350,data/tts_place_wavs/place_00350.wav,09200748009,သု ည ကိုး နှစ် ရာ ခု နှစ် လေး ရှစ် ရာ ကိုး,edge,my-MM-ThihaNeural,30,1.293,28.9,2.041
+place_00351,data/tts_place_wavs/place_00351.wav,09600376094,သု ည ကိုး ခြောက် ရာ သုံး ခွင် ခြောက် ဆယ် ကိုး လေး,edge,my-MM-ThihaNeural,20,1.155,21.4,2.366
+place_00352,data/tts_place_wavs/place_00352.wav,09242006350,သု ည ကိုး နှစ် လေး နှစ် ရာ ခြောက် သုံး ငါး ဆယ်,edge,my-MM-NilarNeural,10,1.038,24.5,3.161
+place_00353,data/tts_place_wavs/place_00353.wav,09827900628,သု ည ကိုး ရှစ် နှစ် ခွန် ကိုး ရာ ခြောက် နှစ် ရှစ်,edge,my-MM-ThihaNeural,0,1.126,28.6,2.829
+place_00354,data/tts_place_wavs/place_00354.wav,09812320254,သု ည ကိုး ရှစ် တစ် နှစ် သုံး နှစ် ဆယ် နှစ် ငါး လေး,edge,my-MM-ThihaNeural,-10,1.139,25.8,3.176
+place_00355,data/tts_place_wavs/place_00355.wav,09516328000,သု ည ကိုး ငါး တစ် ခြောက် သုံး နှစ် ရှစ် ထောင်,edge,my-MM-NilarNeural,20,1.255,33.5,2.117
+place_00356,data/tts_place_wavs/place_00356.wav,09960100924,သု ည ကိုး ကိုး ခြောက် ဆယ် တစ် ရာ ကိုး နှစ် လေး,edge,my-MM-NilarNeural,35,1.345,27.0,1.946
+place_00357,data/tts_place_wavs/place_00357.wav,09401843213,သု ည ကိုး လေး ဆယ် တစ် ရှစ် လေး သုံး နှစ် တစ် သုံး,edge,my-MM-ThihaNeural,20,0.859,31.4,3.118
+place_00358,data/tts_place_wavs/place_00358.wav,09340053783,သု ည ကိုး သုံး လေး ရာ ငါး သုံး ခွန် ရှစ် သုံး,edge,my-MM-ThihaNeural,15,1.004,32.3,2.956
+place_00359,data/tts_place_wavs/place_00359.wav,09600074146,သု ည ကိုး ခြောက် ထောင် ခု နှစ် လေး တစ် လေး ခြောက်,edge,my-MM-NilarNeural,10,1.269,22.7,2.379
+place_00360,data/tts_place_wavs/place_00360.wav,09770316000,သု ည ကိုး ခွင် ခွန် သု ည သုံး တစ် ခြောက် ထောင်,edge,my-MM-NilarNeural,20,1.266,24.7,2.457
+place_00361,data/tts_place_wavs/place_00361.wav,09400603753,သု ည ကိုး လေး ရာ ခြောက် သု ည သုံး ခွင် ငါး သုံး,edge,my-MM-NilarNeural,5,1.034,34.1,3.59
+place_00362,data/tts_place_wavs/place_00362.wav,09307623586,သု ည ကိုး သုံး ဆယ် ခွန် ခြောက် နှစ် သုံး ငါး ရှစ် ခြောက်,edge,my-MM-ThihaNeural,5,1.332,21.6,2.574
+place_00363,data/tts_place_wavs/place_00363.wav,09910086700,သု ည ကိုး ကိုး တစ် ရာ ရှစ် ခြောက် ခု နှစ် ရာ,edge,my-MM-ThihaNeural,5,0.964,22.0,3.053
+place_00364,data/tts_place_wavs/place_00364.wav,09760059005,သု ည ကိုး ခု နှစ် ခြောက် ရာ ငါး ကိုး ရာ ငါး,edge,my-MM-NilarNeural,-5,1.255,29.1,3.033
+place_00365,data/tts_place_wavs/place_00365.wav,09300688100,သု ည ကိုး သုံး ရာ ခြောက် ရှစ် ရှစ် တစ် ရာ,edge,my-MM-ThihaNeural,10,0.921,32.6,2.727
+place_00366,data/tts_place_wavs/place_00366.wav,09200020009,သု ည ကိုး နှစ် ထောင် နှစ် ထောင် ကိုး,edge,my-MM-NilarNeural,20,0.975,32.3,2.33
+place_00367,data/tts_place_wavs/place_00367.wav,09900050411,သု ည ကိုး ကိုး ထောင် ငါး ဆယ် လေး တစ် တစ်,edge,my-MM-ThihaNeural,-10,1.219,29.1,2.517
+place_00368,data/tts_place_wavs/place_00368.wav,09206265009,သု ည ကိုး နှစ် ဆယ် ခြောက် နှစ် ခြောက် ငါး ရာ ကိုး,edge,my-MM-ThihaNeural,20,1.145,34.4,2.573
+place_00369,data/tts_place_wavs/place_00369.wav,09001840008,သု ည ကိုး သု ည သု ည တစ် ရှစ် လေး ထောင် ရှစ်,edge,my-MM-ThihaNeural,30,1.153,32.2,2.222
+place_00370,data/tts_place_wavs/place_00370.wav,09135360043,သု ည ကိုး တစ် သုံး ငါး သုံး ခြောက် ရာ လေး သုံး,edge,my-MM-ThihaNeural,0,1.265,20.4,2.578
+place_00371,data/tts_place_wavs/place_00371.wav,09867749402,သု ည ကိုး ရှစ် ခြောက် ခွန် ခု နှစ် လေး ကိုး လေး ဆယ် နှစ်,edge,my-MM-NilarNeural,35,1.245,25.4,2.388
+place_00372,data/tts_place_wavs/place_00372.wav,09738092573,သု ည ကိုး ခွန် သုံး ရှစ် ဆယ် ကိုး နှစ် ငါး ခု နှစ် သုံး,edge,my-MM-NilarNeural,-10,1.31,32.4,3.571
+place_00373,data/tts_place_wavs/place_00373.wav,09710002190,သု ည ကိုး ခု နှစ် တစ် ထောင် နှစ် တစ် ကိုး သု ည,edge,my-MM-ThihaNeural,30,0.919,21.4,2.679
+place_00374,data/tts_place_wavs/place_00374.wav,09547140068,သု ည ကိုး ငါး လေး ခု နှစ် တစ် လေး ရာ ခြောက် ရှစ်,edge,my-MM-ThihaNeural,25,1.25,31.2,2.032
+place_00375,data/tts_place_wavs/place_00375.wav,09904550977,သု ည ကိုး ကိုး ဆယ် လေး ငါး ငါး ဆယ် ကိုး ခွန် ခု နှစ်,edge,my-MM-NilarNeural,-5,1.192,29.1,3.779
+place_00376,data/tts_place_wavs/place_00376.wav,09380078025,သု ည ကိုး သုံး ရှစ် ရာ ခု နှစ် ရှစ် ဆယ် နှစ် ငါး,edge,my-MM-NilarNeural,20,1.1,28.5,2.875
+place_00377,data/tts_place_wavs/place_00377.wav,09570700060,သု ည ကိုး ငါး ခု နှစ် ဆယ် ခု နှစ် ထောင် ခြောက် ဆယ်,edge,my-MM-ThihaNeural,15,0.916,27.9,3.528
+place_00378,data/tts_place_wavs/place_00378.wav,09500068375,သု ည ကိုး ငါး ထောင် ခြောက် ရှစ် သုံး ခု နှစ် ငါး,edge,my-MM-ThihaNeural,-5,1.339,23.9,2.617
+place_00379,data/tts_place_wavs/place_00379.wav,09960009609,သု ည ကိုး ကိုး ခြောက် ထောင် ကိုး ခြောက် ဆယ် ကိုး,edge,my-MM-ThihaNeural,30,1.03,23.6,2.416
+place_00380,data/tts_place_wavs/place_00380.wav,09670784175,သု ည ကိုး ခြောက် ခု နှစ် ဆယ် ခု နစ် ရှစ် လေး တစ် ခု နှစ် ငါး,edge,my-MM-NilarNeural,30,1.093,27.8,2.937
+place_00381,data/tts_place_wavs/place_00381.wav,09805617009,သု ည ကိုး ရှစ် ဆယ် ငါး ခြောက် တစ် ခု နှစ် ရာ ကိုး,edge,my-MM-ThihaNeural,0,1.119,21.4,3.103
+place_00382,data/tts_place_wavs/place_00382.wav,09750003000,သု ည ကိုး ခု နှစ် ငါး ထောင် သုံး ထောင်,edge,my-MM-ThihaNeural,25,0.99,26.9,2.27
+place_00383,data/tts_place_wavs/place_00383.wav,09800667050,သု ည ကိုး ရှစ် ရာ ခြောက် ခြောက် ခု နှစ် သု ည ငါး သု ည,edge,my-MM-ThihaNeural,30,0.887,32.9,3.261
+place_00384,data/tts_place_wavs/place_00384.wav,09300531800,သု ည ကိုး သုံး ရာ ငါး သုံး တစ် ရှစ် ရာ,edge,my-MM-ThihaNeural,30,1.043,26.4,2.202
+place_00385,data/tts_place_wavs/place_00385.wav,09601507340,သု ည ကိုး ခြောက် ဆယ် တစ် ငါး ဆယ် ခု နှစ် သုံး လေး ဆယ်,edge,my-MM-ThihaNeural,0,1.073,32.6,3.349
+place_00386,data/tts_place_wavs/place_00386.wav,09211987400,သု ည ကိုး နှစ် တစ် တစ် ကိုး ရှစ် ခု နှစ် လေး ရာ,edge,my-MM-ThihaNeural,20,1.139,33.4,2.482
+place_00387,data/tts_place_wavs/place_00387.wav,09357601400,သု ည ကိုး သုံး ငါး ခွင် ခြောက် ဆယ် တစ် လေး ရာ,edge,my-MM-NilarNeural,0,1.246,29.8,2.827
+place_00388,data/tts_place_wavs/place_00388.wav,09360623500,သု ည ကိုး သုံး ခြောက် ဆယ် ခြောက် နှစ် သုံး ငါး ရာ,edge,my-MM-NilarNeural,10,0.886,24.3,3.783
+place_00389,data/tts_place_wavs/place_00389.wav,09900606334,သု ည ကိုး ကိုး ရာ ခြောက် သု ည ခြောက် သုံး သုံး လေး,edge,my-MM-ThihaNeural,15,1.149,28.7,2.462
+place_00390,data/tts_place_wavs/place_00390.wav,09600076489,သု ည ကိုး ခြောက် ထောင် ခု နှစ် ခြောက် လေး ရှစ် ကိုး,edge,my-MM-ThihaNeural,-10,0.918,28.6,3.912
+place_00391,data/tts_place_wavs/place_00391.wav,09900070008,သု ည ကိုး ကိုး ထောင် ခု နှစ် ထောင် ရှစ်,edge,my-MM-ThihaNeural,5,1.253,25.3,2.106
+place_00392,data/tts_place_wavs/place_00392.wav,09588801590,သု ည ကိုး ငါး ရှစ် ရှစ် ရှစ် သု ည တစ် ငါး ကိုး ဆယ်,edge,my-MM-ThihaNeural,10,0.889,24.8,3.85
+place_00393,data/tts_place_wavs/place_00393.wav,09239615205,သု ည ကိုး နှစ် သုံး ကိုး ခြောက် တစ် ငါး နှစ် ဆယ် ငါး,edge,my-MM-ThihaNeural,25,0.851,27.6,3.598
+place_00394,data/tts_place_wavs/place_00394.wav,09383057160,သု ည ကိုး သုံး ရှစ် သုံး ဆယ် ငါး ခွန် တစ် ခြောက် ဆယ်,edge,my-MM-NilarNeural,-5,1.153,24.6,3.782
+place_00395,data/tts_place_wavs/place_00395.wav,09606927959,သု ည ကိုး ခြောက် ဆယ် ခြောက် ကိုး နှစ် ခွင် ကိုး ငါး ကိုး,edge,my-MM-NilarNeural,35,0.923,24.6,3.111
+place_00396,data/tts_place_wavs/place_00396.wav,09877099140,သု ည ကိုး ရှစ် ခွင် ခု နှစ် ဆယ် ကိုး ကိုး တစ် လေး ဆယ်,edge,my-MM-ThihaNeural,20,1.334,24.1,2.231
+place_00397,data/tts_place_wavs/place_00397.wav,09602005442,သု ည ကိုး ခြောက် ဆယ် နှစ် ရာ ငါး လေး လေး နှစ်,edge,my-MM-NilarNeural,30,0.864,24.9,3.045
+place_00398,data/tts_place_wavs/place_00398.wav,09924005559,သု ည ကိုး ကိုး နှစ် လေး ရာ ငါး ငါး ငါး ကိုး,edge,my-MM-ThihaNeural,5,1.307,27.5,2.938
+place_00399,data/tts_place_wavs/place_00399.wav,09985120490,သု ည ကိုး ကိုး ရှစ် ငါး တစ် နှစ် ဆယ် လေး ကိုး သု ည,edge,my-MM-ThihaNeural,0,0.875,20.5,4.24
+place_00400,data/tts_place_wavs/place_00400.wav,09780004279,သု ည ကိုး ခု နှစ် ရှစ် ထောင် လေး နှစ် ခွန် ကိုး,edge,my-MM-NilarNeural,5,1.262,33.9,2.585
+place_00401,data/tts_place_wavs/place_00401.wav,09502500823,သု ည ကိုး ငါး သု ည နှစ် ငါး ရာ ရှစ် နှစ် သုံး,edge,my-MM-NilarNeural,20,0.908,30.0,3.583
+place_00402,data/tts_place_wavs/place_00402.wav,09553483530,သု ည ကိုး ငါး ငါး သုံး လေး ရှစ် သုံး ငါး သုံး ဆယ်,edge,my-MM-NilarNeural,-10,0.946,30.3,4.734
+place_00403,data/tts_place_wavs/place_00403.wav,09454670057,သု ည ကိုး လေး ငါး လေး ခြောက် ခု နှစ် ရာ ငါး ခု နှစ်,edge,my-MM-NilarNeural,30,1.197,24.6,2.459
+place_00404,data/tts_place_wavs/place_00404.wav,09508456802,သု ည ကိုး ငါး ဆယ် ရှစ် လေး ငါး ခြောက် ရှစ် ဆယ် နှစ်,edge,my-MM-NilarNeural,25,0.991,26.7,3.116
+place_00405,data/tts_place_wavs/place_00405.wav,09094202307,သု ည ကိုး သု ည ကိုး လေး နှစ် ဆယ် နှစ် သုံး ဆယ် ခွင်,edge,my-MM-NilarNeural,25,1.132,24.4,2.876
+place_00406,data/tts_place_wavs/place_00406.wav,09380100092,သု ည ကိုး သုံး ရှစ် ဆယ် တစ် ထောင် ကိုး နှစ်,edge,my-MM-NilarNeural,15,0.855,23.2,3.302
+place_00407,data/tts_place_wavs/place_00407.wav,09966295043,သု ည ကိုး ကိုး ခြောက် ခြောက် နှစ် ကိုး ငါး ဆယ် လေး သုံး,edge,my-MM-ThihaNeural,25,1.312,21.2,2.231
+place_00408,data/tts_place_wavs/place_00408.wav,09100486504,သု ည ကိုး တစ် ရာ လေး ရှစ် ခြောက် ငါး သု ည လေး,edge,my-MM-ThihaNeural,20,0.958,20.6,2.948
+place_00409,data/tts_place_wavs/place_00409.wav,09176409901,သု ည ကိုး တစ် ခု နှစ် ခြောက် လေး သု ည ကိုး ကိုး ဆယ် တစ်,edge,my-MM-NilarNeural,15,1.106,26.7,3.054
+place_00410,data/tts_place_wavs/place_00410.wav,09002160179,သု ည ကိုး သု ည သု ည နှစ် တစ် ခြောက် ဆယ် တစ် ခု နှစ် ကိုး,edge,my-MM-NilarNeural,-5,1.349,30.5,3.293
+place_00411,data/tts_place_wavs/place_00411.wav,09407091946,သု ည ကိုး လေး ဆယ် ခု နှစ် ဆယ် ကိုး တစ် ကိုး လေး ခြောက်,edge,my-MM-NilarNeural,0,0.916,33.2,4.051
+place_00412,data/tts_place_wavs/place_00412.wav,09074930006,သု ည ကိုး သု ည ခု နှစ် လေး ကိုး သုံး ထောင် ခြောက်,edge,my-MM-NilarNeural,5,1.34,27.3,2.678
+place_00413,data/tts_place_wavs/place_00413.wav,09473803667,သု ည ကိုး လေး ခွန် သုံး ရှစ် ဆယ် သုံး ခြောက် ခြောက် ခွင်,edge,my-MM-NilarNeural,30,1.136,29.0,2.679
+place_00414,data/tts_place_wavs/place_00414.wav,09397886208,သု ည ကိုး သုံး ကိုး ခု နှစ် ရှစ် ရှစ် ခြောက် နှစ် ဆယ် ရှစ်,edge,my-MM-ThihaNeural,0,1.052,27.2,3.438
+place_00415,data/tts_place_wavs/place_00415.wav,09476680081,သု ည ကိုး လေး ခု နှစ် ခြောက် ခြောက် ရှစ် ရာ ရှစ် တစ်,edge,my-MM-ThihaNeural,5,1.207,31.4,2.541
+place_00416,data/tts_place_wavs/place_00416.wav,09604960080,သု ည ကိုး ခြောက် သု ည လေး ကိုး ခြောက် ရာ ရှစ် သု ည,edge,my-MM-ThihaNeural,10,1.037,24.6,3.14
+place_00417,data/tts_place_wavs/place_00417.wav,09600896547,သု ည ကိုး ခြောက် ရာ ရှစ် ကိုး ခြောက် ငါး လေး ခု နှစ်,edge,my-MM-NilarNeural,-5,1.279,22.9,3.071
+place_00418,data/tts_place_wavs/place_00418.wav,09901208659,သု ည ကိုး ကိုး ဆယ် တစ် နှစ် သု ည ရှစ် ခြောက် ငါး ကိုး,edge,my-MM-ThihaNeural,0,1.028,21.6,3.518
+place_00419,data/tts_place_wavs/place_00419.wav,09237700118,သု ည ကိုး နှစ် သုံး ခု နှစ် ခု နှစ် ရာ တစ် တစ် ရှစ်,edge,my-MM-NilarNeural,-5,0.948,31.0,4.067
+place_00420,data/tts_place_wavs/place_00420.wav,09096764203,သု ည ကိုး သု ည ကိုး ခြောက် ခု နှစ် ခြောက် လေး နှစ် ဆယ် သုံး,edge,my-MM-ThihaNeural,0,1.199,33.1,3.16
+place_00421,data/tts_place_wavs/place_00421.wav,09862090001,သု ည ကိုး ရှစ် ခြောက် နှစ် ဆယ် ကိုး သု ည သု ည သု ည တစ်,edge,my-MM-ThihaNeural,30,1.037,27.8,3.072
+place_00422,data/tts_place_wavs/place_00422.wav,09174000600,သု ည ကိုး တစ် ခု နှစ် လေး ထောင် ခြောက် ရာ,edge,my-MM-NilarNeural,-10,1.091,24.6,3.271
+place_00423,data/tts_place_wavs/place_00423.wav,09760007087,သု ည ကိုး ခွင် ခြောက် ထောင် ခု နှစ် ဆယ် ရှစ် ခွင်,edge,my-MM-NilarNeural,30,1.204,24.5,2.271
+place_00424,data/tts_place_wavs/place_00424.wav,09742002008,သု ည ကိုး ခု နှစ် လေး နှစ် ရာ နှစ် ရာ ရှစ်,edge,my-MM-ThihaNeural,35,0.9,26.5,2.603
+place_00425,data/tts_place_wavs/place_00425.wav,09110169630,သု ည ကိုး တစ် တစ် သု ည တစ် ခြောက် ကိုး ခြောက် သုံး ဆယ်,edge,my-MM-ThihaNeural,15,0.859,25.7,3.451
+place_00426,data/tts_place_wavs/place_00426.wav,09200310048,သု ည ကိုး နှစ် ရာ သုံး တစ် ရာ လေး ရှစ်,edge,my-MM-NilarNeural,25,0.938,26.8,2.729
+place_00427,data/tts_place_wavs/place_00427.wav,09701200100,သု ည ကိုး ခု နှစ် ဆယ် တစ် နှစ် ရာ တစ် ရာ,edge,my-MM-NilarNeural,25,1.289,20.2,2.064
+place_00428,data/tts_place_wavs/place_00428.wav,09400880190,သု ည ကိုး လေး ရာ ရှစ် ရှစ် သု ည တစ် ကိုး ဆယ်,edge,my-MM-NilarNeural,30,1.333,32.5,2.121
+place_00429,data/tts_place_wavs/place_00429.wav,09370079001,သု ည ကိုး သုံး ခု နှစ် ရာ ခု နှစ် ကိုး ရာ တစ်,edge,my-MM-NilarNeural,20,1.3,31.1,2.301
+place_00430,data/tts_place_wavs/place_00430.wav,09760001600,သု ည ကိုး ခွင် ခြောက် ထောင် တစ် ခြောက် ရာ,edge,my-MM-ThihaNeural,15,0.977,27.1,2.497
+place_00431,data/tts_place_wavs/place_00431.wav,09500015465,သု ည ကိုး ငါး ထောင် တစ် ငါး လေး ခြောက် ငါး,edge,my-MM-NilarNeural,10,1.045,28.4,2.933
+place_00432,data/tts_place_wavs/place_00432.wav,09308041000,သု ည ကိုး သုံး သု ည ရှစ် သု ည လေး တစ် ထောင်,edge,my-MM-ThihaNeural,5,1.109,25.4,2.809
+place_00433,data/tts_place_wavs/place_00433.wav,09840461007,သု ည ကိုး ရှစ် လေး ဆယ် လေး ခြောက် တစ် ရာ ခွင်,edge,my-MM-NilarNeural,10,1.081,26.9,2.924
+place_00434,data/tts_place_wavs/place_00434.wav,09140053806,သု ည ကိုး တစ် လေး ရာ ငါး သုံး ရှစ် သု ည ခြောက်,edge,my-MM-NilarNeural,5,1.023,31.1,3.418
+place_00435,data/tts_place_wavs/place_00435.wav,09303830200,သု ည ကိုး သုံး ဆယ် သုံး ရှစ် သုံး ဆယ် နှစ် ရာ,edge,my-MM-NilarNeural,15,1.045,34.7,3.047
+place_00436,data/tts_place_wavs/place_00436.wav,09209294022,သု ည ကိုး နှစ် ဆယ် ကိုး နှစ် ကိုး လေး သု ည နှစ် နှစ်,edge,my-MM-NilarNeural,10,0.878,32.0,3.869
+place_00437,data/tts_place_wavs/place_00437.wav,09852738079,သု ည ကိုး ရှစ် ငါး နှစ် ခွင် သုံး ရှစ် ဆယ် ခွင် ကိုး,edge,my-MM-NilarNeural,25,0.99,26.2,3.289
+place_00438,data/tts_place_wavs/place_00438.wav,09600090009,သု ည ကိုး ခြောက် ထောင် ကိုး ထောင် ကိုး,edge,my-MM-ThihaNeural,-10,1.121,32.5,2.671
+place_00439,data/tts_place_wavs/place_00439.wav,09980490961,သု ည ကိုး ကိုး ရှစ် ဆယ် လေး ကိုး ဆယ် ကိုး ခြောက် တစ်,edge,my-MM-NilarNeural,20,0.992,33.8,3.258
+place_00440,data/tts_place_wavs/place_00440.wav,09100896301,သု ည ကိုး တစ် ရာ ရှစ် ကိုး ခြောက် သုံး ဆယ် တစ်,edge,my-MM-ThihaNeural,10,1.095,27.1,2.56
+place_00441,data/tts_place_wavs/place_00441.wav,09041005206,သု ည ကိုး သု ည လေး တစ် ရာ ငါး နှစ် ဆယ် ခြောက်,edge,my-MM-NilarNeural,10,1.164,33.4,2.781
+place_00442,data/tts_place_wavs/place_00442.wav,09782000775,သု ည ကိုး ခု နစ် ရှစ် နှစ် ထောင် ခွင် ခု နှစ် ငါး,edge,my-MM-NilarNeural,5,0.92,30.3,3.851
+place_00443,data/tts_place_wavs/place_00443.wav,09294440309,သု ည ကိုး နှစ် ကိုး လေး လေး လေး ဆယ် သုံး ဆယ် ကိုး,edge,my-MM-ThihaNeural,15,1.237,27.4,2.423
+place_00444,data/tts_place_wavs/place_00444.wav,09033720002,သု ည ကိုး သု ည သုံး သုံး ခွင် နှစ် ထောင် နှစ်,edge,my-MM-NilarNeural,-5,1.046,31.6,3.434
+place_00445,data/tts_place_wavs/place_00445.wav,09738030236,သု ည ကိုး ခု နှစ် သုံး ရှစ် ဆယ် သုံး သု ည နှစ် သုံး ခြောက်,edge,my-MM-ThihaNeural,15,1.283,23.3,2.687
+place_00446,data/tts_place_wavs/place_00446.wav,09813110880,သု ည ကိုး ရှစ် တစ် သုံး တစ် တစ် သု ည ရှစ် ရှစ် ဆယ်,edge,my-MM-NilarNeural,20,1.298,24.6,2.459
+place_00447,data/tts_place_wavs/place_00447.wav,09800710003,သု ည ကိုး ရှစ် ရာ ခု နှစ် တစ် ထောင် သုံး,edge,my-MM-ThihaNeural,20,1.257,32.6,1.907
+place_00448,data/tts_place_wavs/place_00448.wav,09284910003,သု ည ကိုး နှစ် ရှစ် လေး ကိုး တစ် ထောင် သုံး,edge,my-MM-NilarNeural,30,1.1,33.9,2.306
+place_00449,data/tts_place_wavs/place_00449.wav,09501390206,သု ည ကိုး ငါး သု ည တစ် သုံး ကိုး ဆယ် နှစ် ဆယ် ခြောက်,edge,my-MM-NilarNeural,-10,1.34,29.5,3.237
