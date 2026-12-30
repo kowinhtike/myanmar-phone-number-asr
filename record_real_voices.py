@@ -56,7 +56,7 @@ PATTERNS = ["normal", "fast", "repeat"]
 PATTERN_WEIGHTS = [0.70, 0.15, 0.15]
 PATTERN_MY = {"normal": "ပုံမှန်", "fast": "မြန်မြန်", "repeat": "ထပ်ဂဏန်း (လုံး/ခါ)"}
 
-ZERO_AS_WA_PROB = 0.08        # "ဝ" instead of "သုည"
+ZERO_STYLE_WA_PROB = 0.10     # whole number read with "ဝ" for zero (else "သုည" throughout)
 FORMAL7_PROB = 0.04           # "ခု နစ်" instead of "ခု နှစ်"
 REPEAT_MARKER_PROB = 0.30     # "ခါ" instead of "လုံး"
 
@@ -77,9 +77,15 @@ EXT_BY_CT = {
 # ==============================================================================
 # Prompt plan (deterministic per speaker + seed + index)
 # ==============================================================================
-def _digit_syllables(d: int, rng) -> list:
-    """Syllables for one digit, mirroring the TTS dataset distribution."""
-    if d == 0 and rng.random() < ZERO_AS_WA_PROB:
+def _digit_syllables(d: int, rng, zero_style: str = "syllable") -> list:
+    """Syllables for one digit.
+
+    Zero style is chosen ONCE per phone number ("syllable" = သုည everywhere,
+    "wa" = ဝ everywhere) so a prompt never mixes သုည သုည ဝ inside one number.
+    Digit-7 variants (ခွင် / ခွန် / ခု နှစ်) may still vary within a number,
+    which is how people actually read phone numbers.
+    """
+    if d == 0 and zero_style == "wa":
         return ["ဝ"]
     if d == 7 and rng.random() < FORMAL7_PROB:
         return ["ခု", "နစ်"]
@@ -106,22 +112,22 @@ def _inject_repeat_run(digits: str, prefix_len: int, rng):
     return phone, (start, length, d)
 
 
-def _syllables_for(digits: str, rep_run, rng) -> list:
+def _syllables_for(digits: str, rep_run, rng, zero_style: str = "syllable") -> list:
     syllables = []
     if rep_run is None:
         for ch in digits:
-            syllables += _digit_syllables(int(ch), rng)
+            syllables += _digit_syllables(int(ch), rng, zero_style)
         return syllables
     start, length, _ = rep_run
     for idx, ch in enumerate(digits):
         if idx == start:
-            syllables += _digit_syllables(int(ch), rng)
+            syllables += _digit_syllables(int(ch), rng, zero_style)
             syllables += DIGIT_SYLLABLES[length]                  # count 2..5
             syllables.append("ခါ" if rng.random() < REPEAT_MARKER_PROB else "လုံး")
         elif start < idx < start + length:
             continue
         else:
-            syllables += _digit_syllables(int(ch), rng)
+            syllables += _digit_syllables(int(ch), rng, zero_style)
     return syllables
 
 
@@ -140,12 +146,13 @@ def build_prompts(speaker: str, count: int, test_count: int, seed: int) -> list:
         rep_run = None
         if pattern == "repeat":
             digits, rep_run = _inject_repeat_run(digits, 2, rng)
-        syllables = _syllables_for(digits, rep_run, rng)
+        zero_style = "wa" if rng.random() < ZERO_STYLE_WA_PROB else "syllable"
+        syllables = _syllables_for(digits, rep_run, rng, zero_style)
         dec, unknown = tokens_to_digits(syllables)
         if dec != digits or unknown:                              # safety net (should never happen)
             syllables = []
             for ch in digits:
-                syllables += _digit_syllables(int(ch), rng)
+                syllables += _digit_syllables(int(ch), rng, zero_style)
             pattern = "normal"
             assert tokens_to_digits(syllables)[0] == digits
         prompts.append({
