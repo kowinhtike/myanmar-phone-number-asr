@@ -177,10 +177,23 @@ const $ = (id) => document.getElementById(id);
 const MAX_REC_MS = 12000;
 
 const HOWTO = {
-  normal: 'အထက်က စာသားအတိုင်း ပုံမှန် အမြန်နှုန်းနဲ့ ဖတ်ပါ — "သုည" / "ဝ" / "ခွင်" စသဖြင့် ရေးထားတဲ့အတိုင်း အတိအကျ ဖတ်ပါ။',
+  normal: 'အထက်က စာသားအတိုင်း ဖတ်ပါ — "ခွင်" ရေးထားရင် "ခွင်"၊ "ခွန်" ရေးထားရင် "ခွန်"၊ "ခုနှစ်" ရေးထားရင် "ခုနှစ်" လို့ ဖတ်ပါ။',
   fast: 'အထက်က စာသားအတိုင်း မြန်မြန် ဆက်တိုက် ဖတ်ပါ (ရပ်မနေနဲ့)။',
   repeat: 'ထပ်နေတဲ့ ဂဏန်းကို "လုံး / ခါ" နဲ့ ဖတ်ပါ — စာသားအတိုင်း အတိအကျ ဖတ်ပါ။',
 };
+
+// Display-only: join vocab syllables that form one spoken word, so the guide
+// reads naturally (metadata keeps the tokenized form: "သု ည", "ခု နှစ်").
+function displayGuide(syl) {
+  const t = (syl || '').split(/\s+/);
+  const out = [];
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] === 'သု' && t[i + 1] === 'ည') { out.push('သုည'); i++; }
+    else if (t[i] === 'ခု' && (t[i + 1] === 'နှစ်' || t[i + 1] === 'နစ်')) { out.push('ခု' + t[i + 1]); i++; }
+    else out.push(t[i]);
+  }
+  return out.join(' ');
+}
 
 let state = null, cur = 0;
 let stream = null, audioCtx = null, analyser = null, meterTimer = null;
@@ -232,7 +245,7 @@ function render(forcePrompt) {
   pat.className = 'chip p-' + p.pattern;
   $('doneChip').classList.toggle('hidden', !p.done);
   $('phone').textContent = p.phone;
-  $('syllables').textContent = p.syllables;
+  $('syllables').textContent = displayGuide(p.syllables);
   $('howto').textContent = HOWTO[p.pattern] || '';
 
   $('recBtn').classList.remove('hidden', 'recording');
