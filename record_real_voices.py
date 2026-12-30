@@ -52,9 +52,10 @@ DEFAULT_META = ROOT / "data" / "real_metadata.csv"
 META_FIELDS = ["id", "wav", "phone", "syllables", "speaker", "split", "pattern",
                "duration_s", "rms_dbfs", "created_at"]
 
-PATTERNS = ["normal", "fast", "repeat"]
-PATTERN_WEIGHTS = [0.70, 0.15, 0.15]
-PATTERN_MY = {"normal": "ပုံမှန်", "fast": "မြန်မြန်", "repeat": "ထပ်ဂဏန်း (လုံး/ခါ)"}
+PATTERNS = ["normal", "slow", "fast", "repeat"]
+PATTERN_WEIGHTS = [0.55, 0.15, 0.15, 0.15]
+PATTERN_MY = {"normal": "ပုံမှန်", "slow": "တိုးတိုး", "fast": "မြန်မြန်",
+              "repeat": "ထပ်ဂဏန်း (လုံး/ခါ)"}
 
 ZERO_STYLE_WA_PROB = 0.10     # whole number read with "ဝ" for zero (else "သုည" throughout)
 FORMAL7_PROB = 0.04           # "ခု နစ်" instead of "ခု နှစ်"
@@ -211,6 +212,14 @@ class RecorderState:
                 for r in csv.DictReader(f):
                     if r.get("id"):
                         self.rows[r["id"]] = {k: r.get(k, "") for k in META_FIELDS}
+        # Keep already-recorded prompts exactly as they were recorded (the prompt
+        # plan may change between sessions, e.g. new pattern mix or zero style).
+        for p in self.prompts:
+            r = self.rows.get(p["id"])
+            if r:
+                for k in ("phone", "syllables", "pattern", "split"):
+                    if r.get(k):
+                        p[k] = r[k]
 
     def wav_path(self, pid: str) -> Path:
         return self.out_dir / f"{pid}.wav"

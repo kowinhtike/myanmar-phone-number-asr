@@ -31,16 +31,23 @@
   .prompt-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px}
   .chip{font-size:12.5px; padding:4px 12px; border-radius:999px; background:var(--card2); border:1px solid var(--line); color:var(--muted)}
   .chip.num{color:var(--text); font-variant-numeric:tabular-nums}
-  .chip.p-normal{color:#7dd3fc; border-color:rgba(56,189,248,.4); background:rgba(56,189,248,.1)}
-  .chip.p-fast{color:#fbbf24; border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.1)}
-  .chip.p-repeat{color:#c4b5fd; border-color:rgba(167,139,250,.45); background:rgba(167,139,250,.1)}
   .chip.done{color:var(--ok); border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.1)}
+  .speed-row{display:flex; align-items:center; gap:10px; margin:0 0 14px; flex-wrap:wrap}
+  .speed-label{font-size:12px; color:var(--muted); letter-spacing:.5px}
+  .speed-pill{font-size:15px; font-weight:700; padding:6px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card2); color:var(--text)}
+  .speed-pill.p-normal{color:#7dd3fc; border-color:rgba(56,189,248,.45); background:rgba(56,189,248,.12)}
+  .speed-pill.p-slow{color:#86efac; border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.12)}
+  .speed-pill.p-fast{color:#fbbf24; border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.12)}
+  .speed-pill.p-repeat{color:#c4b5fd; border-color:rgba(167,139,250,.45); background:rgba(167,139,250,.12)}
   .label{font-size:11.5px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
   .phone{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:clamp(26px,6vw,38px); font-weight:700;
     letter-spacing:2px; color:var(--text); line-height:1.25; word-break:break-all}
   .guide{margin-top:12px; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
   .syllables{font-size:clamp(20px,4.6vw,27px); line-height:1.95; word-spacing:5px; letter-spacing:.3px}
-  .howto{margin-top:10px; font-size:13px; color:var(--muted); line-height:1.7}
+  .howto-box{margin-top:12px; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:12px 16px}
+  .howto-main{font-size:14.5px; color:var(--text); line-height:1.8}
+  .howto-list{margin:8px 0 0; padding-left:20px; font-size:12.5px; color:var(--muted); line-height:1.95}
+  .howto-list li::marker{color:var(--accent)}
   .rec-row{display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:16px}
   .mic-btn{
     display:flex; align-items:center; gap:12px; border:none; cursor:pointer; color:#fff;
@@ -109,15 +116,27 @@
   <section class="card" id="promptCard">
     <div class="prompt-head">
       <span class="chip num" id="idxChip">#0</span>
-      <span class="chip" id="patChip">—</span>
       <span class="chip done hidden" id="doneChip">✓ သိမ်းပြီး</span>
+    </div>
+    <div class="speed-row">
+      <span class="speed-label">ဖတ်ရန် အမြန်နှုန်း →</span>
+      <span class="speed-pill p-normal" id="patChip">—</span>
     </div>
     <p class="label">ဖုန်းနံပါတ် (digits)</p>
     <div class="phone" id="phone">—</div>
     <div class="guide">
       <p class="label">အသံထွက် ဖတ်ရန် (spoken guide)</p>
       <div class="syllables" id="syllables">—</div>
-      <div class="howto" id="howto"></div>
+    </div>
+    <div class="howto-box">
+      <p class="label">ဘယ်လိုဖတ်ရမယ် (how to read)</p>
+      <div class="howto-main" id="howto"></div>
+      <ul class="howto-list">
+        <li>ဖုန်းပြောသလို သဘာဝအတိုင်း ဖတ်ပါ — ဂဏန်းတွေကို ဆက်တိုက် ဖတ်ပါ</li>
+        <li>Guide စာသားအတိုင်း အတိအကျ — "သုည" / "ဝ" / "ခွင်" / "ခွန်" / "ခုနှစ်" ရေးထားတဲ့အတိုင်း ဖတ်ပါ</li>
+        <li>Mic နဲ့ ၁၅–၂၀ cm အကွာမှာ ရှင်းရှင်းလင်းလင်း ပြောပါ</li>
+        <li>မှားသွားရင် 🔄 ပြန်မှတ်လို့ ရပါတယ်</li>
+      </ul>
     </div>
 
     <div class="rec-row">
@@ -177,9 +196,10 @@ const $ = (id) => document.getElementById(id);
 const MAX_REC_MS = 12000;
 
 const HOWTO = {
-  normal: 'အထက်က စာသားအတိုင်း ဖတ်ပါ — "ခွင်" ရေးထားရင် "ခွင်"၊ "ခွန်" ရေးထားရင် "ခွန်"၊ "ခုနှစ်" ရေးထားရင် "ခုနှစ်" လို့ ဖတ်ပါ။',
-  fast: 'အထက်က စာသားအတိုင်း မြန်မြန် ဆက်တိုက် ဖတ်ပါ (ရပ်မနေနဲ့)။',
-  repeat: 'ထပ်နေတဲ့ ဂဏန်းကို "လုံး / ခါ" နဲ့ ဖတ်ပါ — စာသားအတိုင်း အတိအကျ ဖတ်ပါ။',
+  normal: 'ပုံမှန် — ဖုန်းပြောသလို သဘာဝအတိုင်း၊ ဂဏန်းတွေကို ဆက်တိုက် ဖတ်ပါ (ရပ်မနေနဲ့)။',
+  slow: 'တိုးတိုး — ဂဏန်းတစ်လုံးချင်းစီကို နှေးနှေး၊ ရှင်းရှင်းလင်းလင်း ဖတ်ပါ (ခဏချင်း အနည်းငယ် ခွဲဖတ်ပါ)။',
+  fast: 'မြန်မြန် — ဆက်တိုက် မြန်မြန် ဖတ်ပါ (ရပ်မနေနဲ့)။',
+  repeat: 'ထပ်ဂဏန်း — ထပ်နေတဲ့ ဂဏန်းကို "လုံး / ခါ" နဲ့ ဖတ်ပါ (စာသားအတိုင်း အတိအကျ)။',
 };
 
 // Display-only: join vocab syllables that form one spoken word, so the guide
@@ -242,7 +262,7 @@ function render(forcePrompt) {
   $('idxChip').textContent = '#' + (cur + 1) + ' / ' + total;
   const pat = $('patChip');
   pat.textContent = p.pattern_my || p.pattern;
-  pat.className = 'chip p-' + p.pattern;
+  pat.className = 'speed-pill p-' + p.pattern;
   $('doneChip').classList.toggle('hidden', !p.done);
   $('phone').textContent = p.phone;
   $('syllables').textContent = displayGuide(p.syllables);
