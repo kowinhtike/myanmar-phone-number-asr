@@ -481,3 +481,9 @@ selects its checkpoint by combined exact match on TTS val (382) + TTS place val 
 - Microsoft Edge TTS voices & Google Translate TTS — used as data-generation tools only
 
 *Made in Myanmar 🇲🇲 — questions and issues are welcome.*
+
+## ☕ Support
+
+This project is free and open source (MIT code, Apache-2.0 weights). If it saves you time,
+you can buy me a coffee — totally optional, everything stays free either way:
+https://donate-win.netlify.app/

@@ -63,3 +63,8 @@ mic / file -> Web Audio API -> 16 kHz mono float32
   (`ကိုးဆယ်` 90 · `ရှစ်ရာ` 800 · `ကိုးထောင်` 9000) are supported.
 - Runs in current Chrome / Edge / Firefox / Safari. Microphone requires HTTPS
   (this Space is HTTPS).
+
+## ☕ Support
+
+Free and open source (MIT code, Apache-2.0 weights). If it saves you time, you can
+[buy me a coffee](https://donate-win.netlify.app/) — totally optional.
