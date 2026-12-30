@@ -26,7 +26,9 @@ import torch
 import asr_utils as U
 from phone_rules import PHONE_RE, validate_phone  # noqa: F401  (re-exported for callers)
 
-DEFAULT_CKPT = ROOT / "checkpoints" / "best.pt"
+DEFAULT_CKPT = ROOT / "checkpoints" / "best_v4.pt"          # v4 (real voice + place-value)
+if not DEFAULT_CKPT.exists():                               # fall back to v3 (TTS-only)
+    DEFAULT_CKPT = ROOT / "checkpoints" / "best.pt"
 
 
 # ==============================================================================
