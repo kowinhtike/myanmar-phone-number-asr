@@ -8,19 +8,25 @@
 #  feature extractor, 21-token constrained CTC decoder and Myanmar phone-number
 #  parser are all implemented below.
 #
+# Works with BOTH exported graph variants (auto-detected from the input name):
+#   * raw-audio graph  input "audio"    float32 [1, samples]   -> features are
+#     computed INSIDE the ONNX graph (logmel_cmvn() is not even called)
+#   * features graph   input "features" float32 [1, time, 80]  -> the numpy port
+#     of torchaudio's MelSpectrogram below is used
+#
 #   audio -> 16 kHz mono float32 -> log-mel (80) + CMVN -> ONNX Conformer ->
 #   masked softmax over the 21 allowed tokens -> greedy CTC -> syllable tokens ->
 #   tokens_to_digits() -> validate_phone() -> JSON
 #
-# The feature pipeline is a bit-faithful numpy port of torchaudio's
-# MelSpectrogram (sample_rate=16000, n_fft=400, win_length=400, hop_length=160,
-# n_mels=80, htk mel scale, no slaney norm, reflect padding, periodic Hann,
-# power=2) followed by log(clamp(min=1e-5)) and CMVN from base_model/cmvn.json.
+# The numpy feature pipeline mirrors torchaudio's MelSpectrogram
+# (sample_rate=16000, n_fft=400, win_length=400, hop_length=160, n_mels=80,
+# htk mel scale, no slaney norm, reflect padding, periodic Hann, power=2)
+# followed by log(clamp(min=1e-5)) and CMVN from base_model/cmvn.json.
 #
 # Usage:
 #   python predict_onnx.py clip.wav
 #   python predict_onnx.py clip1.wav clip2.mp3 --json
-#   python predict_onnx.py clip.wav --model checkpoints/myanmar_phone_asr_v3.onnx
+#   python predict_onnx.py clip.wav --model checkpoints/myanmar_phone_asr_v3.audio.int8.onnx
 # ==============================================================================
 import argparse
 import json
@@ -33,7 +39,20 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_ONNX = ROOT / "checkpoints" / "myanmar_phone_asr_v3.onnx"
+ONNX_DIR = ROOT / "checkpoints"
+FEATURES_ONNX = ONNX_DIR / "myanmar_phone_asr_v3.onnx"
+AUDIO_ONNX = ONNX_DIR / "myanmar_phone_asr_v3.audio.onnx"
+FEATURES_INT8_ONNX = ONNX_DIR / "myanmar_phone_asr_v3.int8.onnx"
+AUDIO_INT8_ONNX = ONNX_DIR / "myanmar_phone_asr_v3.audio.int8.onnx"
+DEFAULT_ONNX = FEATURES_ONNX
+
+
+def default_model_path() -> Path:
+    """Pick the most convenient local model: raw-audio int8 -> raw-audio fp32 -> features int8 -> features fp32."""
+    for p in (AUDIO_INT8_ONNX, AUDIO_ONNX, FEATURES_INT8_ONNX, FEATURES_ONNX):
+        if p.exists():
+            return p
+    return FEATURES_ONNX
 
 # ------------------------------------------------------------------------------
 # Audio / feature constants (must match base_model/preprocessor_config.json)
@@ -307,22 +326,30 @@ def decode_logits(logits: np.ndarray) -> dict:
 # Predictor
 # ==============================================================================
 class OnnxPhonePredictor:
-    def __init__(self, model_path=DEFAULT_ONNX, providers=None, lead_pad: float = 0.0):
+    """Runs either graph variant: raw-audio input ("audio") or feature input ("features")."""
+
+    def __init__(self, model_path=None, providers=None, lead_pad: float = 0.0):
         import onnxruntime as ort
 
-        model_path = Path(model_path)
+        model_path = Path(model_path) if model_path else default_model_path()
         if not model_path.exists():
-            raise FileNotFoundError(f"ONNX model not found: {model_path}")
+            raise FileNotFoundError(
+                f"ONNX model not found: {model_path} — download one from "
+                "https://huggingface.co/winhtike/myanmar-phone-number-asr/tree/main/onnx "
+                "or pass --model /path/to/model.onnx"
+            )
         self.model_path = model_path
         self.lead_pad = float(lead_pad)
         self.sess = ort.InferenceSession(str(model_path), providers=providers or ["CPUExecutionProvider"])
         inp = self.sess.get_inputs()[0]
         out = self.sess.get_outputs()[0]
         self.input_name, self.output_name = inp.name, out.name
+        # raw-audio graphs take [batch, samples] (rank 2); feature graphs take [batch, time, 80] (rank 3)
+        self.input_kind = "audio" if (inp.name == "audio" or len(inp.shape) == 2) else "features"
         self.providers = self.sess.get_providers()
 
     def logits(self, feats: np.ndarray) -> np.ndarray:
-        """feats: (1, T, 80) float32 -> (L, vocab) float32 logits."""
+        """feats: (1, T, 80) float32 for feature graphs, or (1, samples) float32 for audio graphs -> (L, vocab)."""
         return self.sess.run([self.output_name], {self.input_name: np.ascontiguousarray(feats, dtype=np.float32)})[0][0]
 
     def predict_array(self, wav: np.ndarray) -> dict:
@@ -334,7 +361,10 @@ class OnnxPhonePredictor:
         if len(wav) < int(MIN_AUDIO_S * SAMPLE_RATE):
             return self._result("", [], [], 0.0, [], duration_s, t0, "audio_too_short")
 
-        logits = self.logits(logmel_cmvn(wav))
+        if self.input_kind == "audio":
+            logits = self.logits(np.ascontiguousarray(wav, dtype=np.float32)[None, :])
+        else:
+            logits = self.logits(logmel_cmvn(wav))
         dec = decode_logits(logits)
         return self._result(dec["digits"], dec["tokens"], dec["unknown"], dec["conf"],
                             dec["confs"], duration_s, t0, "ok")
@@ -368,7 +398,9 @@ class OnnxPhonePredictor:
 def main():
     ap = argparse.ArgumentParser(description="Standalone ONNX phone-number prediction (no PyTorch)")
     ap.add_argument("inputs", nargs="*", help="audio file(s): wav/flac/ogg (or mp3/m4a/webm with ffmpeg)")
-    ap.add_argument("--model", default=str(DEFAULT_ONNX), help="path to the exported .onnx model")
+    ap.add_argument("--model", default=None,
+                    help="path to an exported .onnx model (default: best available file in checkpoints/: "
+                         "raw-audio int8 -> raw-audio fp32 -> features int8 -> features fp32)")
     ap.add_argument("--lead-pad", type=float, default=0.0, help="seconds of leading silence")
     ap.add_argument("--json", action="store_true", help="compact JSON output (one per line)")
     args = ap.parse_args()

@@ -7,8 +7,8 @@ weights used for training are Apache-2.0.
 
 - **Source code** in this repository (`*.py`, `web/index.html`): MIT — see `LICENSE`.
 - **Fine-tuned model weights** (`checkpoints/best.pt`, published on Hugging Face): Apache-2.0,
-  because they are a derivative of `freococo/myanmar_asr` (Apache-2.0). The exported ONNX graph
-  (`onnx/myanmar_phone_asr_v3.onnx` on Hugging Face) contains the same weights and is
+  because they are a derivative of `freococo/myanmar_asr` (Apache-2.0). The exported ONNX graphs
+  (`onnx/*.onnx` on Hugging Face — fp32 and int8 variants) contain the same weights and are
   Apache-2.0 as well.
 
 ## Base ASR model

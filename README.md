@@ -123,7 +123,7 @@ myanmar-phone-number-asr/
 ├── howard_tts.py              # Howard-0.6B TTS wrapper (MLX, Apple Silicon)
 ├── train.py                   # Phase 4 — fine-tune + evaluation (engine/voice/pattern breakdowns)
 ├── predict.py                 # Phase 5 — CLI predictor + phone-number validator
-├── export_onnx.py             # export best.pt -> ONNX (opset 17, dynamic time) + verification
+├── export_onnx.py             # export best.pt -> 4 ONNX builds (fp32/int8 x features/raw-audio) + verification
 ├── predict_onnx.py            # standalone ONNX runtime (onnxruntime + numpy + soundfile, no torch)
 ├── web_app.py                 # local web server (stdlib http.server, 127.0.0.1:8765)
 ├── web/index.html             # mic / file demo UI (dark, Burmese labels)
@@ -161,9 +161,9 @@ mkdir -p checkpoints
 curl -L -o checkpoints/best.pt \
   https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/best.pt
 
-# 3) optional: ONNX model (opset 17, ~74 MB) -> checkpoints/myanmar_phone_asr_v3.onnx
-curl -L -o checkpoints/myanmar_phone_asr_v3.onnx \
-  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/onnx/myanmar_phone_asr_v3.onnx
+# 3) optional: ONNX builds -> checkpoints/  (see "ONNX runtime" below; recommended single file, 28.5 MB)
+curl -L -o checkpoints/myanmar_phone_asr_v3.audio.int8.onnx \
+  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/onnx/myanmar_phone_asr_v3.audio.int8.onnx
 ```
 
 ### Predict a single clip
@@ -219,54 +219,92 @@ to `.cache/web_upload/`.
 
 ### ONNX runtime (no PyTorch)
 
-`checkpoints/myanmar_phone_asr_v3.onnx` is the same v3 model exported with opset 17 and a dynamic
-time axis. `predict_onnx.py` runs it with only `onnxruntime`, `numpy` and `soundfile` — no
-PyTorch, no torchaudio, no repo modules: the mel filterbank + CMVN, the 21-token constrained CTC
-decoder and the Myanmar phone-number parser are all inline in that single file.
+Four ONNX builds of the same v3 model (opset 17, dynamic time axis) are published in
+[🤗 `onnx/`](https://huggingface.co/winhtike/myanmar-phone-number-asr/tree/main/onnx). `predict_onnx.py`
+runs any of them with only `onnxruntime`, `numpy` and `soundfile` — no PyTorch, no torchaudio, no
+repo modules: the 21-token constrained CTC decoder and the Myanmar phone-number parser are inline in
+that single file, and the graph variant (raw audio vs features) is auto-detected from the input name.
+
+| File | Input | Size | Best for |
+|---|---|---|---|
+| `myanmar_phone_asr_v3.audio.int8.onnx` | raw audio `[1, samples]` | **28.5 MB** | mobile / edge — **recommended**: one file, no feature code |
+| `myanmar_phone_asr_v3.audio.onnx` | raw audio `[1, samples]` | 78.2 MB | mobile / edge when you want full fp32 precision |
+| `myanmar_phone_asr_v3.int8.onnx` | features `[1, time, 80]` | 27.8 MB | server / desktop with your own log-mel frontend |
+| `myanmar_phone_asr_v3.onnx` | features `[1, time, 80]` | 77.5 MB | reference fp32 graph |
 
 ```bash
+# download the recommended single-file build
+curl -L -o checkpoints/myanmar_phone_asr_v3.audio.int8.onnx \
+  https://huggingface.co/winhtike/myanmar-phone-number-asr/resolve/main/onnx/myanmar_phone_asr_v3.audio.int8.onnx
 pip install onnxruntime numpy soundfile        # the only requirements on the target device
-python predict_onnx.py clip.wav
+
+python predict_onnx.py clip.wav                # auto-picks the best model present in checkpoints/
 python predict_onnx.py a.wav b.mp3 --json      # same JSON keys as predict.py (+ "backend": "onnxruntime")
+python predict_onnx.py clip.wav --model path/to/any_of_the_four.onnx
 ```
 
 ```python
 from predict_onnx import OnnxPhonePredictor
 
-p = OnnxPhonePredictor("checkpoints/myanmar_phone_asr_v3.onnx")
+p = OnnxPhonePredictor()                       # or OnnxPhonePredictor("myanmar_phone_asr_v3.audio.int8.onnx")
 res = p.predict_file("clip.wav")
 if res["valid"]:
     print(res["phone"], res["confidence"])
 ```
 
-Graph contract: input `features` float32 `[batch, time, 80]` (CMVN-normalized log-mel, `time`
-dynamic), output `logits` float32 `[batch, enc_time, 2566]` (raw CTC logits, `enc_time = ceil(time / 4)`).
-Audio decoding uses `soundfile` for 16 kHz wav/flac/ogg and falls back to the `ffmpeg` CLI for
-mp3/m4a/webm or other sample rates. Mel+CMVN stay outside the graph on purpose — the numpy port
-in `predict_onnx.py` is ~40 lines and avoids exporting STFT ops that mobile runtimes handle poorly.
+**Graph contracts** (all: batch 1, `enc_time = ceil(time / 4)`):
 
-| Check | Result |
-|---|---|
-| Export | opset 17, IR 8, 77.5 MB, `onnx.checker` OK; dynamic `time` tested 0.3 s → 9.4 s |
-| Features: numpy port vs torchaudio | max abs diff 4.2e-05 |
-| Logits: ONNX Runtime vs PyTorch | max abs diff 3.6e-05, cosine 1.000000 |
-| Decoded phone / syllables / confidence | **10 / 10 identical** on held-out validation clips |
-| Full validation split through `predict_onnx.py` | **97.91%** exact (374/382) — same as PyTorch, ~11 ms/clip on CPU |
+- **audio variant** — input `audio` float32 `[batch, samples]`: raw 16 kHz mono waveform in [-1, 1],
+  at least 4,800 samples (0.3 s). Log-mel + CMVN are computed **inside the graph** with a fixed
+  Conv1d STFT (periodic Hann × cos/sin weights) + mel MatMul + `log(clamp(1e-5))` + CMVN — only
+  `Conv / Pad / MatMul / Log` ops, no STFT/DFT op, so it runs on any ONNX Runtime build.
+  Outputs: `logits` float32 `[batch, enc_time, 2566]` (raw CTC logits) and `features`
+  `[batch, time, 80]` (the normalized log-mel, for debugging).
+- **features variant** — input `features` float32 `[batch, time, 80]` (CMVN-normalized log-mel,
+  `time` dynamic), output `logits` `[batch, enc_time, 2566]`. The numpy frontend in `predict_onnx.py`
+  computes the features (matches torchaudio to ≤ 4.2e-05).
 
-Re-export and re-verify after any checkpoint change (`onnx` + `onnxscript` are only needed for
-the export step):
+Audio file decoding uses `soundfile` for 16 kHz wav/flac/ogg and falls back to the `ffmpeg` CLI for
+mp3/m4a/webm or other sample rates.
+
+**Verification** (`export_onnx.py --full-val`, 2026-12-30; 10 held-out clips for the detailed
+checks, all 382 val clips for the split metrics):
+
+| Variant | Size | Features diff vs torchaudio | Logits vs PyTorch | 10 held-out clips | Full val (382) | Same digits as fp32 on val |
+|---|---|---|---|---|---|---|
+| fp32 features | 77.5 MB | 4.2e-05 | ≤ 3.6e-05, cos 1.000000 | 10/10 identical | **97.91%** (374/382) | — (reference) |
+| fp32 audio | 78.2 MB | 1.0e-03 | ≤ 5.6e-04, cos 1.000000 | 10/10 identical | **97.91%** (374/382) | 382/382 |
+| int8 features | 27.8 MB | 4.2e-05 | cos 0.999966 (quantized) | 10/10 identical | **97.91%** (374/382) | 382/382 |
+| int8 audio | 28.5 MB | 1.0e-03 | cos 0.999977 (quantized) | 10/10 identical | **97.91%** (374/382) | 382/382 |
+
+- fp32 "identical" = same phone number, syllable string, validity and confidences as
+  `PhonePredictor` (confidence diff ≤ 5e-05). All four also match the same 374/382 on the full
+  val split, ~9–10 ms/clip (inference only, CPU).
+- **int8 note:** dynamic quantization (QInt8 weights, per-channel, `MatMul/Gemm` only; the STFT Conv
+  and mel MatMul stay fp32). Digits and syllables are identical to fp32 on all 382 val clips, but
+  logits and confidences shift slightly (mean confidence up to ±0.04; on the full split a few
+  near-tie tokens move more, e.g. `7` variants that map to the same digit) — use an fp32 build if
+  you rely on confidence thresholds.
+- Only the CPU execution provider was tested (no CoreML / NNAPI / XNNPACK build yet).
+
+Re-export and re-verify after any checkpoint change (`onnx` + `onnxscript` are only needed for the
+export step):
 
 ```bash
 pip install onnx onnxscript onnxruntime
-python export_onnx.py                  # -> checkpoints/myanmar_phone_asr_v3.onnx + .meta.json
-python export_onnx.py --skip-export    # re-verify an existing .onnx (default: 10 val clips)
+python export_onnx.py                  # -> 4 .onnx files + one .meta.json each
+python export_onnx.py --full-val       # + full 382-clip metrics recorded in the .meta.json files
+python export_onnx.py --skip-export    # re-verify existing files only
+python export_onnx.py --no-int8        # fp32 builds only
 ```
 
 `export_onnx.py` exits non-zero unless all checks pass: embedded constants in `predict_onnx.py`
-match `base_model/vocab.json` + `cmvn.json` + `phone_rules.py`, features match torchaudio,
-logits match PyTorch within tolerance, and every verified clip decodes to the identical phone
-number, syllable string and confidence. The `.meta.json` records the SHA-256, graph signature,
-allowed token ids, checkpoint metrics and per-clip verification numbers.
+match `base_model/vocab.json` + `cmvn.json` + `phone_rules.py`; fp32 builds match torchaudio
+features and PyTorch logits within tolerance and decode every verified clip to the identical phone
+number, syllable string and confidence; int8 builds must decode every clip to the identical phone
+number, syllables and validity. Each `.meta.json` records the SHA-256, graph signature, quantization
+settings, checkpoint metrics, per-clip verification numbers and (with `--full-val`) the full-split
+metrics.
 
 ## Dataset
 
@@ -330,9 +368,11 @@ clips), so it is the fair benchmark; v2's 100% was on an easier edge/nara-only s
   vocab; English "zero" is not supported.
 - One real microphone clip flips between `…140` and `…141` because of a final-syllable
   `ဆယ်`/`တစ်` ambiguity.
-- **ONNX build:** only the Conformer graph is exported; feature extraction (log-mel + CMVN) must
-  be reproduced on the target device (numpy reference in `predict_onnx.py`). Only the CPU
-  execution provider was tested (no CoreML / NNAPI / XNNPACK / int8-quantized build yet).
+- **ONNX build:** feature extraction is either inside the graph (raw-audio variants, Conv1d STFT) or
+  must be reproduced on the target device (features variants — numpy reference in `predict_onnx.py`).
+  Only the CPU execution provider was tested (no CoreML / NNAPI / XNNPACK build yet); int8 is dynamic
+  weight quantization only — digits are identical to fp32 on the whole val split but confidences
+  shift slightly.
 
 ## License
 
