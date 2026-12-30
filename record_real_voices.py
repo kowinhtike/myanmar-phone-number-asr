@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from phone_rules import (  # noqa: E402  (torch-free)
+    DIGIT7_VARIANT_WEIGHTS,
     DIGIT_SYLLABLES,
     SAMPLE_RATE,
     sample_digit_syllables,
@@ -113,22 +114,43 @@ def _inject_repeat_run(digits: str, prefix_len: int, rng):
     return phone, (start, length, d)
 
 
+def _force_7_variant(rng) -> list:
+    """7 spoken as ခွင် / ခွန် (used when the next digit is 2 = နှစ်, so the guide
+    never reads 'ခုနှစ် နှစ်' which looks like a duplicated word)."""
+    names = list(DIGIT7_VARIANT_WEIGHTS)
+    weights = [DIGIT7_VARIANT_WEIGHTS[n] for n in names]
+    return [rng.choices(names, weights=weights, k=1)[0]]
+
+
+def _digit_for_guide(d: int, next_d, rng, zero_style: str) -> list:
+    """Syllables for one digit; 7 before 2 uses a variant to avoid 'ခုနှစ် နှစ်'."""
+    if d == 7 and next_d == 2:
+        return _force_7_variant(rng)
+    return _digit_syllables(d, rng, zero_style)
+
+
 def _syllables_for(digits: str, rep_run, rng, zero_style: str = "syllable") -> list:
     syllables = []
     if rep_run is None:
-        for ch in digits:
-            syllables += _digit_syllables(int(ch), rng, zero_style)
+        for idx, ch in enumerate(digits):
+            next_d = int(digits[idx + 1]) if idx + 1 < len(digits) else None
+            syllables += _digit_for_guide(int(ch), next_d, rng, zero_style)
         return syllables
     start, length, _ = rep_run
     for idx, ch in enumerate(digits):
         if idx == start:
-            syllables += _digit_syllables(int(ch), rng, zero_style)
+            next_d = int(digits[idx + 1]) if idx + 1 < len(digits) else None
+            if int(ch) == 7 and length == 2:
+                syllables += _force_7_variant(rng)              # count 2 = နှစ်
+            else:
+                syllables += _digit_for_guide(int(ch), next_d, rng, zero_style)
             syllables += DIGIT_SYLLABLES[length]                  # count 2..5
             syllables.append("ခါ" if rng.random() < REPEAT_MARKER_PROB else "လုံး")
         elif start < idx < start + length:
             continue
         else:
-            syllables += _digit_syllables(int(ch), rng, zero_style)
+            next_d = int(digits[idx + 1]) if idx + 1 < len(digits) else None
+            syllables += _digit_for_guide(int(ch), next_d, rng, zero_style)
     return syllables
 
 
