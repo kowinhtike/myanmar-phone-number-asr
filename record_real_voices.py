@@ -70,7 +70,8 @@ def group_phone(phone: str, pattern: str):
         return f"{phone[:4]} {phone[4:8]} {phone[8:]}"
     return None
 
-ZERO_STYLE_WA_PROB = 0.10     # whole number read with "ဝ" for zero (else "သုည" throughout)
+ZERO_STYLE_WA_PROB = 0.0      # 0 = always သုည (user preference 12:19: never ask for ဝ in real-voice prompts;
+                              # v4 still sees "ဝ" from the TTS training data)
 FORMAL7_PROB = 0.04           # "ခု နစ်" instead of "ခု နှစ်"
 REPEAT_MARKER_PROB = 0.30     # "ခါ" instead of "လုံး"
 
