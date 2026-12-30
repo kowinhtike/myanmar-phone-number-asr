@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>အသံဖမ်း စုဆောင်းမှု — real-voice recorder</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#111a2e; --card2:#16223a; --line:#22314f;
+    --text:#e8eefc; --muted:#8ea2c4; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b; --accent:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; background:radial-gradient(1200px 600px at 50% -100px, #16294a 0%, var(--bg) 60%);
+    color:var(--text); font-family:"Noto Sans Myanmar","Padauk","Myanmar Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  .app{max-width:720px; margin:0 auto; padding:24px 16px 60px}
+  header{display:flex; align-items:center; gap:14px; margin-bottom:14px}
+  .logo{width:50px; height:50px; border-radius:16px; background:linear-gradient(135deg,#0ea5e9,#6366f1);
+    display:flex; align-items:center; justify-content:center; font-size:25px; flex:none;
+    box-shadow:0 8px 24px rgba(14,165,233,.35)}
+  h1{font-size:19px; margin:0; line-height:1.35}
+  .sub{margin:3px 0 0; color:var(--muted); font-size:13px; letter-spacing:.2px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; margin-top:14px}
+  .topbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .speaker{font-size:13px; color:var(--muted)}
+  .speaker b{color:var(--text)}
+  .prog-text{font-variant-numeric:tabular-nums; font-size:14px; color:var(--muted); margin-left:auto}
+  .prog{flex-basis:100%; height:8px; border-radius:999px; background:var(--card2); overflow:hidden}
+  .prog-fill{height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#0ea5e9,#22c55e); transition:width .3s ease}
+  .prompt-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  .chip{font-size:12.5px; padding:4px 12px; border-radius:999px; background:var(--card2); border:1px solid var(--line); color:var(--muted)}
+  .chip.num{color:var(--text); font-variant-numeric:tabular-nums}
+  .chip.p-normal{color:#7dd3fc; border-color:rgba(56,189,248,.4); background:rgba(56,189,248,.1)}
+  .chip.p-fast{color:#fbbf24; border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.1)}
+  .chip.p-repeat{color:#c4b5fd; border-color:rgba(167,139,250,.45); background:rgba(167,139,250,.1)}
+  .chip.done{color:var(--ok); border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.1)}
+  .label{font-size:11.5px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
+  .phone{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:clamp(26px,6vw,38px); font-weight:700;
+    letter-spacing:2px; color:var(--text); line-height:1.25; word-break:break-all}
+  .guide{margin-top:12px; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
+  .syllables{font-size:clamp(20px,4.6vw,27px); line-height:1.95; word-spacing:5px; letter-spacing:.3px}
+  .howto{margin-top:10px; font-size:13px; color:var(--muted); line-height:1.7}
+  .rec-row{display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:16px}
+  .mic-btn{
+    display:flex; align-items:center; gap:12px; border:none; cursor:pointer; color:#fff;
+    background:linear-gradient(135deg,#0ea5e9,#2563eb); padding:16px 32px; border-radius:999px;
+    font-size:17px; font-family:inherit; font-weight:600; box-shadow:0 10px 30px rgba(37,99,235,.35);
+    transition:transform .12s ease, box-shadow .2s ease;
+  }
+  .mic-btn:hover{transform:translateY(-1px)}
+  .mic-btn:active{transform:scale(.98)}
+  .mic-btn:disabled{opacity:.55; cursor:wait}
+  .mic-btn .dot{width:13px; height:13px; border-radius:50%; background:#fff}
+  .mic-btn.recording{background:linear-gradient(135deg,#ef4444,#b91c1c); box-shadow:0 10px 30px rgba(239,68,68,.4)}
+  .mic-btn.recording .dot{animation:pulse 1s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+  .timer{font-variant-numeric:tabular-nums; font-size:14px; color:var(--muted); letter-spacing:1px}
+  .timer.near{color:var(--warn)}
+  .meter{width:100%; max-width:320px; height:8px; border-radius:999px; background:var(--card2); overflow:hidden}
+  .meter-fill{height:100%; width:0%; background:linear-gradient(90deg,#22c55e,#facc15,#ef4444); transition:width .08s linear}
+  .player{width:100%; height:38px; margin-top:2px}
+  .actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+  .btn{cursor:pointer; font-family:inherit; font-size:14.5px; font-weight:600; padding:11px 20px; border-radius:12px;
+    border:1px solid var(--line); background:var(--card2); color:var(--text); transition:border-color .15s ease, transform .1s ease}
+  .btn:hover{border-color:var(--accent)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.5; cursor:wait}
+  .btn.primary{background:linear-gradient(135deg,#16a34a,#15803d); border-color:transparent; color:#fff}
+  .btn.ghost{background:transparent; color:var(--muted)}
+  .btn.sm{font-size:12.5px; padding:7px 12px; border-radius:10px}
+  .status{min-height:22px; margin-top:10px; text-align:center; font-size:13.5px; color:var(--accent); line-height:1.6}
+  .status.err{color:var(--bad)}
+  .status.ok{color:var(--ok)}
+  .hidden{display:none !important}
+  .grid{display:flex; flex-wrap:wrap; gap:5px}
+  .cell{width:30px; height:26px; border-radius:7px; display:flex; align-items:center; justify-content:center;
+    font-size:10.5px; font-variant-numeric:tabular-nums; cursor:pointer; background:var(--card2);
+    border:1px solid var(--line); color:var(--muted); user-select:none}
+  .cell.done{background:rgba(34,197,94,.18); border-color:rgba(34,197,94,.5); color:var(--ok)}
+  .cell.cur{outline:2px solid var(--accent); outline-offset:1px; color:var(--text)}
+  details{margin-top:2px}
+  summary{cursor:pointer; font-size:12.5px; color:var(--muted); letter-spacing:.5px}
+  .keys{margin-top:14px; font-size:12px; color:var(--muted); text-align:center; line-height:1.9}
+  kbd{font-family:inherit; font-size:11px; padding:1px 6px; border-radius:5px; border:1px solid var(--line); background:var(--card2); color:var(--text)}
+  .done-big{text-align:center; padding:24px 10px}
+  .done-big .big{font-size:22px; margin-bottom:8px}
+  .done-big .sub2{font-size:13.5px; color:var(--muted); line-height:1.9}
+</style>
+</head>
+<body>
+<main class="app">
+  <header>
+    <div class="logo">🎙</div>
+    <div>
+      <h1>အသံဖမ်း စုဆောင်းမှု — real-voice dataset</h1>
+      <p class="sub">Myanmar phone-number ASR · v4 data collection · localhost only</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="topbar">
+      <span class="speaker">Speaker: <b id="spk">—</b></span>
+      <span class="prog-text" id="progText">0 / 0</span>
+      <div class="prog"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+  </section>
+
+  <section class="card" id="promptCard">
+    <div class="prompt-head">
+      <span class="chip num" id="idxChip">#0</span>
+      <span class="chip" id="patChip">—</span>
+      <span class="chip done hidden" id="doneChip">✓ သိမ်းပြီး</span>
+    </div>
+    <p class="label">ဖုန်းနံပါတ် (digits)</p>
+    <div class="phone" id="phone">—</div>
+    <div class="guide">
+      <p class="label">အသံထွက် ဖတ်ရန် (spoken guide)</p>
+      <div class="syllables" id="syllables">—</div>
+      <div class="howto" id="howto"></div>
+    </div>
+
+    <div class="rec-row">
+      <button id="recBtn" class="mic-btn" type="button">
+        <span class="dot"></span><span id="recLabel">မှတ်ရန် နှိပ်ပါ</span>
+      </button>
+      <div id="timer" class="timer">00:00 / 00:12</div>
+      <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+    </div>
+
+    <div id="pendingBox" class="rec-row hidden">
+      <audio id="pendingPlayer" class="player" controls></audio>
+      <div class="actions">
+        <button id="saveBtn" class="btn primary" type="button">✅ သိမ်းမယ် (Enter)</button>
+        <button id="redoBtn" class="btn" type="button">🔄 ပြန်မှတ်မယ် (R)</button>
+      </div>
+    </div>
+
+    <div id="savedBox" class="rec-row hidden">
+      <audio id="savedPlayer" class="player" controls></audio>
+      <div class="actions">
+        <button id="againBtn" class="btn sm" type="button">🔄 ဒီအသံကို ပြန်မှတ်မယ်</button>
+      </div>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="actions" style="margin-top:6px">
+      <button id="prevBtn" class="btn ghost sm" type="button">◀ ရှေ့သို့</button>
+      <button id="nextBtn" class="btn ghost sm" type="button">နောက်သို့ ▶</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="doneCard">
+    <div class="done-big">
+      <div class="big">🎉 အားလုံး မှတ်ပြီးသွားပါပြီ</div>
+      <div class="sub2" id="doneSub"></div>
+      <div class="actions" style="margin-top:14px">
+        <button id="reviewBtn" class="btn" type="button">အသံတွေ ပြန်စစ်ရန်</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>အားလုံးကြည့်ရန် (prompt grid — ပြီးတာ အစိမ်း)</summary>
+      <div class="grid" id="grid" style="margin-top:10px"></div>
+    </details>
+    <div class="keys">
+      <kbd>Space</kbd> မှတ်/ရပ် · <kbd>Enter</kbd> သိမ်း · <kbd>R</kbd> ပြန်မှတ် · <kbd>←</kbd> <kbd>→</kbd> ရွှေ့
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const MAX_REC_MS = 12000;
+
+const HOWTO = {
+  normal: 'အထက်က စာသားအတိုင်း ပုံမှန် အမြန်နှုန်းနဲ့ ဖတ်ပါ — "သုည" / "ဝ" / "ခွင်" စသဖြင့် ရေးထားတဲ့အတိုင်း အတိအကျ ဖတ်ပါ။',
+  fast: 'အထက်က စာသားအတိုင်း မြန်မြန် ဆက်တိုက် ဖတ်ပါ (ရပ်မနေနဲ့)။',
+  repeat: 'ထပ်နေတဲ့ ဂဏန်းကို "လုံး / ခါ" နဲ့ ဖတ်ပါ — စာသားအတိုင်း အတိအကျ ဖတ်ပါ။',
+};
+
+let state = null, cur = 0;
+let stream = null, audioCtx = null, analyser = null, meterTimer = null;
+let mediaRecorder = null, chunks = [], recording = false, recStart = 0, recTimer = null, autoStopId = null;
+let pendingBlob = null, pendingUrl = null, saving = false;
+
+function setStatus(msg, cls) {
+  const el = $('status');
+  el.textContent = msg || '';
+  el.className = 'status' + (cls ? ' ' + cls : '');
+}
+
+function fmt(ms) {
+  const s = Math.floor(ms / 1000);
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function doneCount() { return state.prompts.filter(p => p.done).length; }
+
+async function load() {
+  try {
+    const r = await fetch('/api/state');
+    state = await r.json();
+  } catch (e) {
+    setStatus('Server နဲ့ မချိတ်ဆက်နိုင်ပါ: ' + e.message, 'err');
+    return;
+  }
+  $('spk').textContent = state.speaker;
+  const firstUndone = state.prompts.findIndex(p => !p.done);
+  cur = firstUndone >= 0 ? firstUndone : 0;
+  render();
+}
+
+function render(forcePrompt) {
+  if (!state) return;
+  clearPending();
+  const total = state.prompts.length;
+  const done = doneCount();
+  $('progText').textContent = done + ' / ' + total;
+  $('progFill').style.width = (total ? (done / total * 100) : 0) + '%';
+  if (done === total && !forcePrompt) { showDone(); return; }
+
+  $('doneCard').classList.add('hidden');
+  $('promptCard').classList.remove('hidden');
+  const p = state.prompts[cur];
+  $('idxChip').textContent = '#' + (cur + 1) + ' / ' + total;
+  const pat = $('patChip');
+  pat.textContent = p.pattern_my || p.pattern;
+  pat.className = 'chip p-' + p.pattern;
+  $('doneChip').classList.toggle('hidden', !p.done);
+  $('phone').textContent = p.phone;
+  $('syllables').textContent = p.syllables;
+  $('howto').textContent = HOWTO[p.pattern] || '';
+
+  $('recBtn').classList.remove('hidden', 'recording');
+  $('recLabel').textContent = p.done ? 'ပြန်မှတ်ရန် နှိပ်ပါ' : 'မှတ်ရန် နှိပ်ပါ';
+  $('timer').textContent = '00:00 / ' + fmt(MAX_REC_MS);
+  $('timer').classList.remove('near');
+  $('meterFill').style.width = '0%';
+
+  const sb = $('savedBox');
+  if (p.done) {
+    sb.classList.remove('hidden');
+    $('savedPlayer').src = '/api/audio?id=' + encodeURIComponent(p.id) + '&t=' + Date.now();
+  } else {
+    sb.classList.add('hidden');
+    $('savedPlayer').removeAttribute('src');
+  }
+  renderGrid();
+  setStatus(p.done ? '✓ ဒီအသံ သိမ်းပြီးသား — နောက်တစ်ခုကို သွားလို့ရပါပြီ' : '');
+}
+
+function showDone() {
+  $('promptCard').classList.add('hidden');
+  $('doneCard').classList.remove('hidden');
+  $('doneSub').textContent = state.prompts.length + ' ခွန်း အားလုံး သိမ်းပြီးပါပြီ · data/real_wavs/' +
+    state.speaker + '_*.wav · data/real_metadata.csv — နောက်တစ်ဆင့်: .venv/bin/python eval_real.py';
+  renderGrid();
+}
+
+function renderGrid() {
+  const g = $('grid');
+  g.innerHTML = '';
+  state.prompts.forEach((p, i) => {
+    const c = document.createElement('span');
+    c.className = 'cell' + (p.done ? ' done' : '') + (i === cur ? ' cur' : '');
+    c.textContent = i + 1;
+    c.title = p.phone;
+    c.addEventListener('click', () => goTo(i));
+    g.appendChild(c);
+  });
+}
+
+function goTo(i) {
+  if (recording || pendingBlob || saving) {
+    setStatus('အရင် မှတ်နေတာ သိမ်း/ပြန်မှတ် ရွေးပါ', 'err');
+    return;
+  }
+  const n = state.prompts.length;
+  cur = ((i % n) + n) % n;
+  render(true);
+}
+
+/* ---------------- recording ---------------- */
+async function ensureStream() {
+  if (stream && stream.active) return true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    setStatus('ဒီ browser မှာ mic မရပါ — http://127.0.0.1:8766/ ကနေ ဖွင့်ပါ (localhost/HTTPS လိုတယ်)', 'err');
+    return false;
+  }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    });
+  } catch (e) {
+    setStatus('Mic permission မရပါ / mic မတွေ့ပါ: ' + e.message, 'err');
+    return false;
+  }
+  return true;
+}
+
+function startMeter() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const src = audioCtx.createMediaStreamSource(stream);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 1024;
+    src.connect(analyser);
+    const buf = new Float32Array(analyser.fftSize);
+    meterTimer = setInterval(() => {
+      analyser.getFloatTimeDomainData(buf);
+      let s = 0;
+      for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+      const rms = Math.sqrt(s / buf.length);
+      $('meterFill').style.width = Math.min(100, rms * 400).toFixed(0) + '%';
+    }, 80);
+  } catch (e) { /* level meter is best-effort */ }
+}
+
+function stopMeter() {
+  clearInterval(meterTimer); meterTimer = null;
+  $('meterFill').style.width = '0%';
+  if (analyser) { try { analyser.disconnect(); } catch (e) {} analyser = null; }
+}
+
+async function startRec() {
+  if (recording || saving) return;
+  if (pendingBlob) { setStatus('အရင် နားထောင်ပြီး ✅ သိမ်းမယ် / 🔄 ပြန်မှတ်မယ် ရွေးပါ', 'err'); return; }
+  if (!(await ensureStream())) return;
+  const mimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+  const mime = mimes.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+  try {
+    mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+  } catch (e) {
+    setStatus('MediaRecorder error: ' + e.message, 'err');
+    return;
+  }
+  chunks = [];
+  mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+  mediaRecorder.onstop = onRecStop;
+  mediaRecorder.start();
+  recording = true;
+  recStart = Date.now();
+  $('recBtn').classList.add('recording');
+  $('recLabel').textContent = 'ရပ်ရန် နှိပ်ပါ (Space)';
+  $('savedBox').classList.add('hidden');
+  $('pendingBox').classList.add('hidden');
+  $('timer').textContent = '00:00 / ' + fmt(MAX_REC_MS);
+  $('timer').classList.remove('near');
+  startMeter();
+  recTimer = setInterval(() => {
+    const el = Date.now() - recStart;
+    $('timer').textContent = fmt(el) + ' / ' + fmt(MAX_REC_MS);
+    if (el >= MAX_REC_MS - 2500) $('timer').classList.add('near');
+  }, 100);
+  autoStopId = setTimeout(() => {
+    if (recording) { stopRec(); setStatus('⏱ ၁၂ စက္ကန့် ပြည့်လို့ အလိုလိုရပ်လိုက်တယ်'); }
+  }, MAX_REC_MS);
+  setStatus('🔴 မှတ်နေပါတယ်… ဖုန်းနံပါတ်ကို ဖတ်ပါ');
+}
+
+function stopRec() {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+  recording = false;
+  clearInterval(recTimer);
+  clearTimeout(autoStopId);
+  stopMeter();
+  $('recBtn').classList.remove('recording');
+  $('recLabel').textContent = 'မှတ်ရန် နှိပ်ပါ';
+  $('timer').classList.remove('near');
+}
+
+function onRecStop() {
+  const blob = new Blob(chunks, { type: (mediaRecorder && mediaRecorder.mimeType) || 'audio/webm' });
+  chunks = [];
+  if (blob.size < 800) { setStatus('အသံ မရဘူး — ပြန်စမ်းပါ', 'err'); return; }
+  clearPending();
+  pendingBlob = blob;
+  pendingUrl = URL.createObjectURL(blob);
+  $('pendingPlayer').src = pendingUrl;
+  $('pendingBox').classList.remove('hidden');
+  $('savedBox').classList.add('hidden');
+  $('recBtn').classList.add('hidden');
+  setStatus('နားထောင်ကြည့်ပြီး ✅ သိမ်းမယ် (Enter) / 🔄 ပြန်မှတ်မယ် (R) ရွေးပါ');
+}
+
+function clearPending() {
+  pendingBlob = null;
+  if (pendingUrl) { URL.revokeObjectURL(pendingUrl); pendingUrl = null; }
+  $('pendingBox').classList.add('hidden');
+  $('pendingPlayer').removeAttribute('src');
+  $('recBtn').classList.remove('hidden');
+}
+
+function redoPending() {
+  if (saving) return;
+  clearPending();
+  setStatus('🔄 ပြန်မှတ်ရန် — မှတ်ရန် နှိပ်ပါ (Space)');
+}
+
+async function savePending() {
+  if (!pendingBlob || saving) return;
+  saving = true;
+  $('saveBtn').disabled = true;
+  $('redoBtn').disabled = true;
+  setStatus('⏳ သိမ်းနေပါတယ်…');
+  const p = state.prompts[cur];
+  try {
+    const res = await fetch('/api/record?id=' + encodeURIComponent(p.id), {
+      method: 'POST',
+      headers: { 'Content-Type': pendingBlob.type || 'audio/webm' },
+      body: pendingBlob,
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      setStatus('❌ ' + (data.error || 'save failed'), 'err');
+      return;
+    }
+    p.done = true;
+    p.duration_s = data.duration_s;
+    clearPending();
+    const n = state.prompts.length;
+    let nxt = -1;
+    for (let k = 1; k <= n; k++) {
+      const j = (cur + k) % n;
+      if (!state.prompts[j].done) { nxt = j; break; }
+    }
+    if (nxt >= 0) cur = nxt;
+    saving = false;
+    render();
+    if (nxt >= 0) setStatus('✓ သိမ်းပြီး (' + Number(data.duration_s).toFixed(1) + 's) — နောက်တစ်ခု', 'ok');
+  } catch (e) {
+    setStatus('Server error: ' + e.message, 'err');
+  } finally {
+    saving = false;
+    $('saveBtn').disabled = false;
+    $('redoBtn').disabled = false;
+  }
+}
+
+/* ---------------- wiring ---------------- */
+$('recBtn').addEventListener('click', () => { recording ? stopRec() : startRec(); });
+$('saveBtn').addEventListener('click', savePending);
+$('redoBtn').addEventListener('click', redoPending);
+$('againBtn').addEventListener('click', () => { if (!recording && !pendingBlob) startRec(); });
+$('prevBtn').addEventListener('click', () => goTo(cur - 1));
+$('nextBtn').addEventListener('click', () => goTo(cur + 1));
+$('reviewBtn').addEventListener('click', () => { cur = 0; render(true); });
+
+document.addEventListener('keydown', (e) => {
+  if (!state) return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    if (recording) stopRec();
+    else if (!pendingBlob) startRec();
+  } else if (e.key === 'Enter') {
+    if (pendingBlob) { e.preventDefault(); savePending(); }
+  } else if (e.key === 'r' || e.key === 'R') {
+    if (pendingBlob) redoPending();
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault(); goTo(cur + 1);
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault(); goTo(cur - 1);
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+});
+
+load();
+</script>
+</body>
+</html>

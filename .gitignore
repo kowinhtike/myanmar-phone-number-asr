@@ -16,6 +16,7 @@ checkpoints/
 
 # --- Dataset binaries, feature cache, scratch ---
 data/tts_wavs/
+data/real_wavs/
 data/features_tts.pt
 .cache/
 logs/

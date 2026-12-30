@@ -131,6 +131,9 @@ myanmar-phone-number-asr/
 ├── space/                     # static Hugging Face Space (in-browser ONNX demo: index.html, app.js, examples/)
 ├── web_app.py                 # local web server (stdlib http.server, 127.0.0.1:8765)
 ├── web/index.html             # mic / file demo UI (dark, Burmese labels)
+├── record_real_voices.py      # real-voice dataset recorder (localhost:8766, prompts + wav + CSV)
+├── web/recorder.html          # recorder UI (one prompt at a time, Burmese spoken guide)
+├── eval_real.py               # real-voice accuracy report on recorded clips (ONNX, no torch)
 ├── docs/demo.png              # demo screenshot
 ├── MODEL_CARD.md              # Hugging Face model card
 ├── DATASET_CARD.md            # Hugging Face dataset card
@@ -141,8 +144,8 @@ myanmar-phone-number-asr/
 ```
 
 Not in git (see `.gitignore`): `base_model/`, `models/`, `checkpoints/`, `data/tts_wavs/`,
-`data/features_tts.pt`, `.cache/`, `logs/` — weights live on Hugging Face, audio on the
-dataset repo.
+`data/real_wavs/`, `data/features_tts.pt`, `.cache/`, `logs/` — weights live on Hugging Face,
+audio on the dataset repo.
 
 ## Quick start
 
@@ -340,6 +343,28 @@ training and later removed from the published dataset as well.
 Metadata manifest: [`data/tts_metadata.csv`](data/tts_metadata.csv) (3,823 rows).
 Audio + manifest: [🤗 winhtike/myanmar-phone-number-tts](https://huggingface.co/datasets/winhtike/myanmar-phone-number-tts).
 See [DATASET_CARD.md](DATASET_CARD.md).
+
+### Real-voice data collection (v4)
+
+All training audio above is TTS, so real-microphone accuracy is the next gap to close.
+`record_real_voices.py` is a local recorder (no model needed) that shows one prompt at a
+time — phone digits, the exact spoken syllable guide (`သုည` / `ဝ` / `ခွင်` / `လုံး` forms)
+and a speaking mode (`ပုံမှန်`, `မြန်မြန်`, `ထပ်ဂဏန်း`) — records from the mic, converts to
+16 kHz mono WAV with ffmpeg and saves `data/real_wavs/<speaker>_<idx>.wav` +
+`data/real_metadata.csv`.
+
+```bash
+# recorder UI -> http://127.0.0.1:8766/  (prompts are deterministic; pause/resume any time)
+python record_real_voices.py --speaker winhtike --count 120 --test-count 20
+
+# check files + metadata, then measure real-voice accuracy with the ONNX model
+python record_real_voices.py --verify
+python eval_real.py --split test --show-misses
+```
+
+The last `--test-count` prompts of each speaker are marked `split=test` and never used for
+training, so `eval_real.py` reports honest real-voice accuracy (exact match, SER, per
+pattern) next to the TTS validation numbers. Real recordings are kept local, not published.
 
 ## Training
 
