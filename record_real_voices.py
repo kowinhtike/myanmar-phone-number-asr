@@ -536,7 +536,7 @@ def verify(meta_path: Path) -> bool:
             problems.append(f"{rid}: syllables -> {dec} != phone {r.get('phone')} (unknown={unknown})")
         if r.get("split") not in ("train", "test"):
             problems.append(f"{rid}: bad split {r.get('split')!r}")
-        if r.get("pattern") not in PATTERNS:
+        if r.get("pattern") not in PATTERN_MY:
             problems.append(f"{rid}: bad pattern {r.get('pattern')!r}")
         durs.append(info["duration_s"])
         rmss.append(info["rms_dbfs"])
