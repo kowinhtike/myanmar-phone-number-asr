@@ -51,7 +51,7 @@ def main():
     ap.add_argument("--meta", default=str(ROOT / "data" / "real_metadata.csv"))
     ap.add_argument("--speaker", default=None, help="only this speaker (default: all)")
     ap.add_argument("--split", default="all", choices=["all", "train", "test"])
-    ap.add_argument("--pattern", default=None, choices=["normal", "slow", "fast", "repeat", "grouped3", "grouped4"])
+    ap.add_argument("--pattern", default=None, choices=["normal", "slow", "fast", "repeat", "grouped3", "grouped4", "place"])
     ap.add_argument("--model", default=None, help="ONNX model path (default: best in checkpoints/)")
     ap.add_argument("--show-misses", action="store_true", help="list every miss with reference/heard syllables")
     args = ap.parse_args()
@@ -106,7 +106,7 @@ def main():
 
     groups = ["ALL"]
     groups += [f"split={s}" for s in ("train", "test") if f"split={s}" in stats]
-    groups += [f"pattern={p}" for p in ("normal", "slow", "fast", "repeat", "grouped3", "grouped4") if f"pattern={p}" in stats]
+    groups += [f"pattern={p}" for p in ("normal", "slow", "fast", "repeat", "grouped3", "grouped4", "place") if f"pattern={p}" in stats]
     groups += [f"speaker={s}" for s in sorted({r.get("speaker") for r, _ in rows})]
     print(f"{'group':<26}{'n':>5}{'exact':>8}{'valid':>8}{'SER':>8}{'conf':>7}{'ms':>6}")
     print("-" * 68)

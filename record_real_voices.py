@@ -40,6 +40,7 @@ sys.path.insert(0, str(ROOT))
 from phone_rules import (  # noqa: E402  (torch-free)
     DIGIT7_VARIANT_WEIGHTS,
     DIGIT_SYLLABLES,
+    PLACE_SUFFIX_ZEROS,
     SAMPLE_RATE,
     sample_digit_syllables,
     tokens_to_digits,
@@ -58,7 +59,15 @@ PATTERN_WEIGHTS = [0.30, 0.08, 0.08, 0.14, 0.20, 0.20]
 PATTERN_MY = {"normal": "ပုံမှန်", "slow": "တိုးတိုး", "fast": "မြန်မြန်",
               "repeat": "ထပ်ဂဏန်း (လုံး/ခါ)",
               "grouped3": "အုပ်စုခွဲ (၃ လုံးတစ်ဖျက်)",
-              "grouped4": "အုပ်စုခွဲ (၄ လုံးတစ်ဖြတ်)"}
+              "grouped4": "အုပ်စုခွဲ (၄ လုံးတစ်ဖြတ်)",
+              "place": "အခေါ်အဝေါ် (ဆယ်/ရာ/ထောင်)"}
+
+# Batch 2 (indices >= PLACE_BATCH_START): place-value readings such as
+# "ကိုးဆယ်" (90), "ရှစ်ရာ" (800), "ကိုးထောင်" (9000). The TTS dataset has no
+# place-value clips at all, so v4 needs real-voice examples of these forms.
+PLACE_BATCH_START = 120
+PLACE_SUFFIX_WEIGHTS = {"ဆယ်": 0.40, "ရာ": 0.35, "ထောင်": 0.25}
+PLACE_CHUNK_COUNT_WEIGHTS = {1: 0.55, 2: 0.35, 3: 0.10}
 
 
 def group_phone(phone: str, pattern: str):
@@ -167,8 +176,83 @@ def _syllables_for(digits: str, rep_run, rng, zero_style: str = "syllable") -> l
     return syllables
 
 
+def _place_tail(rng):
+    """Build the 9 digits after "09" with 1-3 place-value chunks.
+
+    A chunk is a leading digit + trailing zeros spoken with a place suffix:
+        d + "0"   -> "d ဆယ်"   (90)
+        d + "00"  -> "d ရာ"    (800)
+        d + "000" -> "d ထောင်"  (9000)
+    Returns (digits, syllables, chunks_meta).
+    """
+    tail_len = 9
+    n_chunks = rng.choices(list(PLACE_CHUNK_COUNT_WEIGHTS),
+                           weights=list(PLACE_CHUNK_COUNT_WEIGHTS.values()), k=1)[0]
+    chunks = []
+    for _ in range(n_chunks):
+        suffix = rng.choices(list(PLACE_SUFFIX_WEIGHTS),
+                             weights=list(PLACE_SUFFIX_WEIGHTS.values()), k=1)[0]
+        length = 1 + len(PLACE_SUFFIX_ZEROS[suffix])          # 2, 3, or 4 digits
+        # ဆယ်: 2..9 (avoid "တစ်ဆယ်"); ရာ/ထောင်: 1..9 ("တစ်ရာ", "တစ်ထောင်" are natural)
+        lead = rng.randint(2, 9) if suffix == "ဆယ်" else rng.randint(1, 9)
+        chunks.append((lead, suffix, length))
+    while sum(c[2] for c in chunks) > tail_len - 1 and len(chunks) > 1:
+        chunks.pop()
+
+    # Lay out chunks in random order with random gaps of single digits between
+    # them (guaranteed to fit: total chunk digits <= tail_len - 1).
+    rng.shuffle(chunks)
+    n_rand = tail_len - sum(c[2] for c in chunks)
+    cuts = sorted(rng.randint(0, n_rand) for _ in range(len(chunks)))
+    gaps = [cuts[0]] + [cuts[k] - cuts[k - 1] for k in range(1, len(chunks))] + [n_rand - cuts[-1]]
+
+    slots = []
+    for k, gap in enumerate(gaps):
+        for j in range(gap):
+            # keep random zeros away from place chunks so the reading stays natural
+            touch_chunk = (j == gap - 1 and k < len(chunks)) or (j == 0 and k > 0)
+            lo = 1 if touch_chunk else 0
+            slots.append(("digit", rng.randint(lo, 9)))
+        if k < len(chunks):
+            lead, suffix, length = chunks[k]
+            slots.append(("place", lead, suffix, length))
+            for _ in range(length - 1):
+                slots.append(("zero",))
+
+    digits, syllables, parts = "09", ["သု", "ည", "ကိုး"], [("d", "09")]
+    for idx, it in enumerate(slots):
+        if it[0] == "digit":
+            digits += str(it[1])
+            parts.append(("d", str(it[1])))
+            nxt = None
+            for j in range(idx + 1, len(slots)):
+                if slots[j][0] in ("digit", "place"):
+                    nxt = slots[j][1]
+                    break
+            syllables += _digit_for_guide(it[1], nxt, rng, "syllable")
+        elif it[0] == "place":
+            _, lead, suffix, length = it
+            chunk = str(lead) + "0" * (length - 1)
+            digits += chunk
+            parts.append(("p", chunk))
+            syllables += DIGIT_SYLLABLES[lead] + [suffix]
+    # display hint: merge consecutive single digits, keep each place chunk separate
+    segs = []
+    for kind, text in parts:
+        if kind == "d" and segs and segs[-1][0] == "d":
+            segs[-1] = ("d", segs[-1][1] + text)
+        else:
+            segs.append((kind, text))
+    return digits, syllables, [t for _, t in segs]
+
+
 def build_prompts(speaker: str, count: int, test_count: int, seed: int) -> list:
-    """Build the deterministic prompt list for one speaker."""
+    """Build the deterministic prompt list for one speaker.
+
+    Indices < PLACE_BATCH_START follow the base plan (normal/slow/fast/repeat/
+    grouped3/grouped4). Indices >= PLACE_BATCH_START are the place-value batch
+    (ဆယ်/ရာ/ထောင်), e.g. 096690800 -> "သုည ကိုး ခြောက် ခြောက် ကိုးဆယ် ရှစ်ရာ".
+    """
     if count < 1:
         raise ValueError("--count must be >= 1")
     if not (0 <= test_count < count):
@@ -177,6 +261,20 @@ def build_prompts(speaker: str, count: int, test_count: int, seed: int) -> list:
     for i in range(count):
         rng = random.Random(f"real:{speaker}:{seed}:{i}")
         split = "test" if i >= count - test_count else "train"
+        if i >= PLACE_BATCH_START:
+            digits, syllables, segs = _place_tail(rng)
+            dec, unknown = tokens_to_digits(syllables)
+            assert dec == digits and not unknown, (digits, syllables, dec, unknown)
+            prompts.append({
+                "id": f"{speaker}_{i:03d}",
+                "idx": i,
+                "phone": digits,
+                "syllables": " ".join(syllables),
+                "pattern": "place",
+                "group": " ".join(segs),          # display hint: 09 4000 3 3000
+                "split": split,
+            })
+            continue
         pattern = rng.choices(PATTERNS, weights=PATTERN_WEIGHTS, k=1)[0]
         digits = "09" + "".join(str(rng.randrange(10)) for _ in range(9))
         rep_run = None

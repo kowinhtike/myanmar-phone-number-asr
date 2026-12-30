@@ -41,6 +41,7 @@
   .speed-pill.p-repeat{color:#c4b5fd; border-color:rgba(167,139,250,.45); background:rgba(167,139,250,.12)}
   .speed-pill.p-grouped3{color:#fdba74; border-color:rgba(249,115,22,.5); background:rgba(249,115,22,.12)}
   .speed-pill.p-grouped4{color:#f9a8d4; border-color:rgba(236,72,153,.5); background:rgba(236,72,153,.12)}
+  .speed-pill.p-place{color:#5eead4; border-color:rgba(20,184,166,.5); background:rgba(20,184,166,.12)}
   .grouped{margin-top:8px; font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:clamp(17px,4vw,22px);
     letter-spacing:2px; color:var(--accent); word-spacing:10px}
   .label{font-size:11.5px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
@@ -123,7 +124,7 @@
       <span class="chip done hidden" id="doneChip">✓ သိမ်းပြီး</span>
     </div>
     <div class="speed-row">
-      <span class="speed-label">ဖတ်ရန် အမြန်နှုန်း →</span>
+      <span class="speed-label">ဖတ်ရန် ပုံစံ →</span>
       <span class="speed-pill p-normal" id="patChip">—</span>
     </div>
     <p class="label">ဖုန်းနံပါတ် (digits)</p>
@@ -138,7 +139,7 @@
       <div class="howto-main" id="howto"></div>
       <ul class="howto-list">
         <li>ဖုန်းပြောသလို သဘာဝအတိုင်း ဖတ်ပါ — လူတွေတကယ်ပြောသလို အုပ်စုခွဲတာ/ခဏရပ်တာ လွတ်လပ်စွာ လုပ်လို့ရတယ်</li>
-        <li>Guide စာသားအတိုင်း အတိအကျ — "သုည" / "ခွင်" / "ခွန်" / "ခုနှစ်" ရေးထားတဲ့အတိုင်း ဖတ်ပါ</li>
+        <li>Guide စာသားအတိုင်း အတိအကျ — "သုည" / "ခွင်" / "ခွန်" / "ခုနှစ်" / "ကိုးဆယ်" ရေးထားတဲ့အတိုင်း ဖတ်ပါ</li>
         <li>Mic နဲ့ ၁၅–၂၀ cm အကွာမှာ ရှင်းရှင်းလင်းလင်း ပြောပါ</li>
         <li>မှားသွားရင် 🔄 ပြန်မှတ်လို့ ရပါတယ်</li>
       </ul>
@@ -207,6 +208,7 @@ const HOWTO = {
   repeat: 'ထပ်ဂဏန်း — ထပ်နေတဲ့ ဂဏန်းကို "လုံး / ခါ" နဲ့ ဖတ်ပါ (စာသားအတိုင်း အတိအကျ)။',
   grouped3: 'အုပ်စုခွဲ (၃ လုံးတစ်ဖျက်) — အောက်က အုပ်စုအတိုင်း ၃ လုံးစီ ခွဲပြီး အုပ်စုကြားမှာ ခဏရပ်ကာ ဖတ်ပါ။',
   grouped4: 'အုပ်စုခွဲ (၄ လုံးတစ်ဖြတ်) — အောက်က အုပ်စုအတိုင်း ၄ လုံးစီ ခွဲပြီး အုပ်စုကြားမှာ ခဏရပ်ကာ ဖတ်ပါ။',
+  place: 'အခေါ်အဝေါ် — "ဆယ် / ရာ / ထောင်" ပါတဲ့ ဂဏန်းတွဲတွေကို စကားလုံးအတိုင်း တစ်ဆက်တည်း ဖတ်ပါ။ ဥပမာ "ကိုးဆယ်" = 90၊ "ရှစ်ရာ" = 800၊ "ကိုးထောင်" = 9000 — ဂဏန်းတစ်လုံးချင်းစီ ခွဲမဖတ်ဘဲ စာသားအတိုင်း အတိအကျ ဖတ်ပါ။',
 };
 
 // Display-only: join vocab syllables that form one spoken word, so the guide
@@ -219,7 +221,13 @@ function displayGuide(syl) {
     else if (t[i] === 'ခု' && (t[i + 1] === 'နှစ်' || t[i + 1] === 'နစ်')) { out.push('ခု' + t[i + 1]); i++; }
     else out.push(t[i]);
   }
-  return out.join(' ');
+  // join place-value suffixes onto the preceding digit word: "ကိုး ဆယ်" -> "ကိုးဆယ်"
+  const joined = [];
+  for (const w of out) {
+    if ((w === 'ဆယ်' || w === 'ရာ' || w === 'ထောင်') && joined.length) joined[joined.length - 1] += w;
+    else joined.push(w);
+  }
+  return joined.join(' ');
 }
 
 let state = null, cur = 0;

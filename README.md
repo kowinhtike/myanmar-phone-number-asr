@@ -348,14 +348,20 @@ See [DATASET_CARD.md](DATASET_CARD.md).
 
 All training audio above is TTS, so real-microphone accuracy is the next gap to close.
 `record_real_voices.py` is a local recorder (no model needed) that shows one prompt at a
-time — phone digits, the exact spoken syllable guide (`သုည` / `ဝ` / `ခွင်` / `လုံး` forms)
-and a speaking mode (`ပုံမှန်`, `မြန်မြန်`, `ထပ်ဂဏန်း`) — records from the mic, converts to
+time — phone digits, the exact spoken syllable guide (`သုည` / `ခွင်` / `လုံး` / `ကိုးဆယ်`
+forms) and a reading mode (`ပုံမှန်`, `တိုးတိုး`, `မြန်မြန်`, `ထပ်ဂဏန်း (လုံး/ခါ)`,
+`အုပ်စုခွဲ (၃/၄ လုံး)`, `အခေါ်အဝေါ် (ဆယ်/ရာ/ထောင်)`) — records from the mic, converts to
 16 kHz mono WAV with ffmpeg and saves `data/real_wavs/<speaker>_<idx>.wav` +
 `data/real_metadata.csv`.
 
+Indices `< 120` use the base plan; indices `>= 120` are the **place-value batch**
+(`အခေါ်အဝေါ်`): 1–3 chunks read with `ဆယ်` / `ရာ` / `ထောင်` (e.g. `096690800` →
+`သုည ကိုး ခြောက် ခြောက် ကိုးဆယ် ရှစ်ရာ`), because the TTS dataset has no place-value
+clips at all.
+
 ```bash
 # recorder UI -> http://127.0.0.1:8766/  (prompts are deterministic; pause/resume any time)
-python record_real_voices.py --speaker winhtike --count 120 --test-count 20
+python record_real_voices.py --speaker winhtike --count 200 --test-count 20
 
 # check files + metadata, then measure real-voice accuracy with the ONNX model
 python record_real_voices.py --verify
