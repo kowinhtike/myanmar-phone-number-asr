@@ -53,10 +53,22 @@ DEFAULT_META = ROOT / "data" / "real_metadata.csv"
 META_FIELDS = ["id", "wav", "phone", "syllables", "speaker", "split", "pattern",
                "duration_s", "rms_dbfs", "created_at"]
 
-PATTERNS = ["normal", "slow", "fast", "repeat"]
-PATTERN_WEIGHTS = [0.55, 0.15, 0.15, 0.15]
+PATTERNS = ["normal", "slow", "fast", "repeat", "grouped3", "grouped4"]
+PATTERN_WEIGHTS = [0.30, 0.08, 0.08, 0.14, 0.20, 0.20]
 PATTERN_MY = {"normal": "ပုံမှန်", "slow": "တိုးတိုး", "fast": "မြန်မြန်",
-              "repeat": "ထပ်ဂဏန်း (လုံး/ခါ)"}
+              "repeat": "ထပ်ဂဏန်း (လုံး/ခါ)",
+              "grouped3": "အုပ်စုခွဲ (၃ လုံးတစ်ဖျက်)",
+              "grouped4": "အုပ်စုခွဲ (၄ လုံးတစ်ဖြတ်)"}
+
+
+def group_phone(phone: str, pattern: str):
+    """Suggested chunking for grouped readings (display only; digits unchanged).
+    grouped3: 09 807 256 605 (2+3+3+3)   grouped4: 0980 7256 605 (4+4+3)"""
+    if pattern == "grouped3" and len(phone) == 11:
+        return f"{phone[:2]} {phone[2:5]} {phone[5:8]} {phone[8:]}"
+    if pattern == "grouped4" and len(phone) == 11:
+        return f"{phone[:4]} {phone[4:8]} {phone[8:]}"
+    return None
 
 ZERO_STYLE_WA_PROB = 0.10     # whole number read with "ဝ" for zero (else "သုည" throughout)
 FORMAL7_PROB = 0.04           # "ခု နစ်" instead of "ခု နှစ်"
@@ -184,6 +196,7 @@ def build_prompts(speaker: str, count: int, test_count: int, seed: int) -> list:
             "phone": digits,
             "syllables": " ".join(syllables),
             "pattern": pattern,
+            "group": group_phone(digits, pattern),
             "split": split,
         })
     return prompts
@@ -242,6 +255,7 @@ class RecorderState:
                 for k in ("phone", "syllables", "pattern", "split"):
                     if r.get(k):
                         p[k] = r[k]
+                p["group"] = group_phone(p["phone"], p["pattern"])
 
     def wav_path(self, pid: str) -> Path:
         return self.out_dir / f"{pid}.wav"

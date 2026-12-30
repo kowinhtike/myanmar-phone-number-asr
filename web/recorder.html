@@ -39,6 +39,10 @@
   .speed-pill.p-slow{color:#86efac; border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.12)}
   .speed-pill.p-fast{color:#fbbf24; border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.12)}
   .speed-pill.p-repeat{color:#c4b5fd; border-color:rgba(167,139,250,.45); background:rgba(167,139,250,.12)}
+  .speed-pill.p-grouped3{color:#fdba74; border-color:rgba(249,115,22,.5); background:rgba(249,115,22,.12)}
+  .speed-pill.p-grouped4{color:#f9a8d4; border-color:rgba(236,72,153,.5); background:rgba(236,72,153,.12)}
+  .grouped{margin-top:8px; font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:clamp(17px,4vw,22px);
+    letter-spacing:2px; color:var(--accent); word-spacing:10px}
   .label{font-size:11.5px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
   .phone{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:clamp(26px,6vw,38px); font-weight:700;
     letter-spacing:2px; color:var(--text); line-height:1.25; word-break:break-all}
@@ -124,6 +128,7 @@
     </div>
     <p class="label">ဖုန်းနံပါတ် (digits)</p>
     <div class="phone" id="phone">—</div>
+    <div class="grouped hidden" id="grouped"></div>
     <div class="guide">
       <p class="label">အသံထွက် ဖတ်ရန် (spoken guide)</p>
       <div class="syllables" id="syllables">—</div>
@@ -132,7 +137,7 @@
       <p class="label">ဘယ်လိုဖတ်ရမယ် (how to read)</p>
       <div class="howto-main" id="howto"></div>
       <ul class="howto-list">
-        <li>ဖုန်းပြောသလို သဘာဝအတိုင်း ဖတ်ပါ — ဂဏန်းတွေကို ဆက်တိုက် ဖတ်ပါ</li>
+        <li>ဖုန်းပြောသလို သဘာဝအတိုင်း ဖတ်ပါ — လူတွေတကယ်ပြောသလို အုပ်စုခွဲတာ/ခဏရပ်တာ လွတ်လပ်စွာ လုပ်လို့ရတယ်</li>
         <li>Guide စာသားအတိုင်း အတိအကျ — "သုည" / "ဝ" / "ခွင်" / "ခွန်" / "ခုနှစ်" ရေးထားတဲ့အတိုင်း ဖတ်ပါ</li>
         <li>Mic နဲ့ ၁၅–၂၀ cm အကွာမှာ ရှင်းရှင်းလင်းလင်း ပြောပါ</li>
         <li>မှားသွားရင် 🔄 ပြန်မှတ်လို့ ရပါတယ်</li>
@@ -196,10 +201,12 @@ const $ = (id) => document.getElementById(id);
 const MAX_REC_MS = 12000;
 
 const HOWTO = {
-  normal: 'ပုံမှန် — ဖုန်းပြောသလို သဘာဝအတိုင်း၊ ဂဏန်းတွေကို ဆက်တိုက် ဖတ်ပါ (ရပ်မနေနဲ့)။',
-  slow: 'တိုးတိုး — ဂဏန်းတစ်လုံးချင်းစီကို နှေးနှေး၊ ရှင်းရှင်းလင်းလင်း ဖတ်ပါ (ခဏချင်း အနည်းငယ် ခွဲဖတ်ပါ)။',
+  normal: 'ပုံမှန် — ဖုန်းပြောသလို သဘာဝအတိုင်း ဖတ်ပါ (လူတွေပြောသလို ခဏရပ်တာမျိုး ပါနိုင်တယ်)။',
+  slow: 'တိုးတိုး — ဂဏန်းတစ်လုံးချင်းစီကို နှေးနှေး၊ ရှင်းရှင်းလင်းလင်း ဖတ်ပါ။',
   fast: 'မြန်မြန် — ဆက်တိုက် မြန်မြန် ဖတ်ပါ (ရပ်မနေနဲ့)။',
   repeat: 'ထပ်ဂဏန်း — ထပ်နေတဲ့ ဂဏန်းကို "လုံး / ခါ" နဲ့ ဖတ်ပါ (စာသားအတိုင်း အတိအကျ)။',
+  grouped3: 'အုပ်စုခွဲ (၃ လုံးတစ်ဖျက်) — အောက်က အုပ်စုအတိုင်း ၃ လုံးစီ ခွဲပြီး အုပ်စုကြားမှာ ခဏရပ်ကာ ဖတ်ပါ။',
+  grouped4: 'အုပ်စုခွဲ (၄ လုံးတစ်ဖြတ်) — အောက်က အုပ်စုအတိုင်း ၄ လုံးစီ ခွဲပြီး အုပ်စုကြားမှာ ခဏရပ်ကာ ဖတ်ပါ။',
 };
 
 // Display-only: join vocab syllables that form one spoken word, so the guide
@@ -265,6 +272,9 @@ function render(forcePrompt) {
   pat.className = 'speed-pill p-' + p.pattern;
   $('doneChip').classList.toggle('hidden', !p.done);
   $('phone').textContent = p.phone;
+  const grp = $('grouped');
+  if (p.group) { grp.textContent = p.group; grp.classList.remove('hidden'); }
+  else { grp.textContent = ''; grp.classList.add('hidden'); }
   $('syllables').textContent = displayGuide(p.syllables);
   $('howto').textContent = HOWTO[p.pattern] || '';
 
